@@ -93,6 +93,7 @@ class GachaTierListApp {
   setLanguage(lang){
     currentLanguage = (lang === 'zh') ? 'zh' : 'en';
     applyStaticTranslations();
+    this.themeController.apply();
     this.charactersLegendView.render();
     this.tierListLegendView.render();
     this.applyTierListMode(this.tierListModeSwitch.mode);

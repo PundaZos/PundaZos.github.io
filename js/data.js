@@ -10,8 +10,9 @@ const CHARACTER_IMAGE_CONFIG = {
 // ROSTER DATA — this is the "backend". Add, edit, or remove
 // characters here directly.
 //
-//   imageKey : filename (no extension) shared by both art folders,
-//              matches `name` exactly.
+//   imageKey : filename (no extension) shared by both art folders.
+//              Usually the same as `name`, but must match the image
+//              file's spelling exactly (case-sensitive on the live site).
 //
 //   a0 / highAwaken : each is a fully independent rating object.
 //     visible : whether this character appears in that system's
@@ -21,11 +22,10 @@ const CHARACTER_IMAGE_CONFIG = {
 //     (the rest of each object's fields are documented next to
 //     A0_RATING_FIELDS / HIGH_AWAKEN_RATING_FIELDS above)
 //
-// NOTE: every character below currently has PLACEHOLDER a0/highAwaken
-// data (tier: 'C', role: 'TBD', notes reading "not yet written") so
-// the site has something real to render end-to-end. Replace these
-// with actual ratings whenever they're ready — nothing else needs
-// to change structurally.
+// NOTE: A0 ratings are real for every listed character. The
+// highAwaken objects are still PLACEHOLDER data (tier: 'C',
+// role: 'TBD', notes reading "not yet written"); that list shows an
+// "Upcoming Content" notice until real ratings are filled in.
 // ============================================================
 const CHARACTER_ROSTER = [
   {
