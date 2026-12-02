@@ -63,7 +63,13 @@ class GachaTierListApp {
     );
 
     // ---------- Search ----------
-    searchInputElement.addEventListener('input', () => this.characterTableView.render());
+    // The last search is remembered across reloads; it's restored
+    // here, before the first render below reads the input's value.
+    searchInputElement.value = loadPreference('search') || '';
+    searchInputElement.addEventListener('input', () => {
+      savePreference('search', searchInputElement.value);
+      this.characterTableView.render();
+    });
 
     // ---------- Theme ----------
     this.themeController = new ThemeController(

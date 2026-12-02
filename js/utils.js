@@ -2,7 +2,8 @@
 // Utilities
 // ============================================================
 
-// Remembered visitor preferences (theme, language, collab toggle). Storage can be
+// Remembered visitor preferences (theme, language, collab
+// toggle, search box). Storage can be
 // unavailable or throw (private browsing, blocked site data,
 // sandboxed previews), so failures fall back to defaults silently.
 const PREFERENCE_KEY_PREFIX = 'gachaTierList.';
