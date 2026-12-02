@@ -63,11 +63,12 @@ class GachaTierListApp {
     );
 
     // ---------- Search ----------
-    // The last search is remembered across reloads; it's restored
-    // here, before the first render below reads the input's value.
-    searchInputElement.value = loadPreference('search') || '';
+    // The last search survives a reload but only while this tab
+    // stays open, so a new visit always starts with the full list.
+    // Restored here, before the first render below reads the value.
+    searchInputElement.value = loadPreference('search', { session: true }) || '';
     searchInputElement.addEventListener('input', () => {
-      savePreference('search', searchInputElement.value);
+      savePreference('search', searchInputElement.value, { session: true });
       this.characterTableView.render();
     });
 

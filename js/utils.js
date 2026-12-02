@@ -2,23 +2,29 @@
 // Utilities
 // ============================================================
 
-// Remembered visitor preferences (theme, language, collab
-// toggle, search box). Storage can be
+// Remembered visitor preferences. Most (theme, language, collab
+// toggle) use localStorage and are kept across visits. Pass
+// { session: true } for ones that should only last while the tab
+// is open (the search box), via sessionStorage. Storage can be
 // unavailable or throw (private browsing, blocked site data,
 // sandboxed previews), so failures fall back to defaults silently.
 const PREFERENCE_KEY_PREFIX = 'gachaTierList.';
 
-function loadPreference(name){
+function getPreferenceStorage(options){
+  return (options && options.session) ? sessionStorage : localStorage;
+}
+
+function loadPreference(name, options){
   try {
-    return localStorage.getItem(PREFERENCE_KEY_PREFIX + name);
+    return getPreferenceStorage(options).getItem(PREFERENCE_KEY_PREFIX + name);
   } catch (error) {
     return null;
   }
 }
 
-function savePreference(name, value){
+function savePreference(name, value, options){
   try {
-    localStorage.setItem(PREFERENCE_KEY_PREFIX + name, value);
+    getPreferenceStorage(options).setItem(PREFERENCE_KEY_PREFIX + name, value);
   } catch (error) {
     // no-op: the preference just won't survive a reload here
   }
