@@ -25,10 +25,13 @@ class GachaTierListApp {
     // (Future-character toggle removed for now — focusing on current
     // characters only. showFutureCharacters stays false, permanently
     // hiding that group until this is revisited.)
+    // Remembered across reloads, like theme and language.
+    if (loadPreference('showCollab') === 'true') showCollabCharacters = true;
     this.collabToggleElement = document.getElementById('collabToggle');
     this.collabToggleElement.checked = showCollabCharacters;
     this.collabToggleElement.addEventListener('change', () => {
       showCollabCharacters = this.collabToggleElement.checked;
+      savePreference('showCollab', String(showCollabCharacters));
       this.rerenderVisibleData();
     });
 
