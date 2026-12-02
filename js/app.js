@@ -5,6 +5,10 @@ class GachaTierListApp {
   constructor(){
     this.characterRepository = new CharacterRepository(CHARACTER_ROSTER);
     this.imageResolver = new CharacterImageResolver(CHARACTER_IMAGE_CONFIG);
+    // Theme, language and collab are kept across visits; the search
+    // box only while the tab is open.
+    this.persistentPreferences = new PreferenceStore(() => window.localStorage, 'gachaTierList.');
+    this.sessionPreferences = new PreferenceStore(() => window.sessionStorage, 'gachaTierList.');
   }
 
   init(){
@@ -14,26 +18,25 @@ class GachaTierListApp {
     const searchInputElement = document.getElementById('searchInput');
 
     // ---------- Language (apply before anything else renders) ----------
-    const savedLanguage = loadPreference('language');
-    if (savedLanguage === 'en' || savedLanguage === 'zh') currentLanguage = savedLanguage;
+    this.languageController = new LanguageController(
+      document.getElementById('langSelect'), this.persistentPreferences,
+      language => this.setLanguage(language)
+    );
+    currentLanguage = this.languageController.language;
     applyStaticTranslations();
-    this.langSelectElement = document.getElementById('langSelect');
-    this.langSelectElement.value = currentLanguage;
-    this.langSelectElement.addEventListener('change', () => this.setLanguage(this.langSelectElement.value));
 
     // ---------- Collab visibility toggle ----------
     // (Future-character toggle removed for now — focusing on current
     // characters only. showFutureCharacters stays false, permanently
     // hiding that group until this is revisited.)
-    // Remembered across reloads, like theme and language.
-    if (loadPreference('showCollab') === 'true') showCollabCharacters = true;
-    this.collabToggleElement = document.getElementById('collabToggle');
-    this.collabToggleElement.checked = showCollabCharacters;
-    this.collabToggleElement.addEventListener('change', () => {
-      showCollabCharacters = this.collabToggleElement.checked;
-      savePreference('showCollab', String(showCollabCharacters));
-      this.rerenderVisibleData();
-    });
+    this.collabToggleController = new CollabToggleController(
+      document.getElementById('collabToggle'), this.persistentPreferences,
+      isEnabled => {
+        showCollabCharacters = isEnabled;
+        this.rerenderVisibleData();
+      }
+    );
+    showCollabCharacters = this.collabToggleController.isEnabled;
 
     // ---------- Views ----------
     this.charactersLegendView = new LegendView(document.getElementById('charactersLegend'));
@@ -63,18 +66,17 @@ class GachaTierListApp {
     );
 
     // ---------- Search ----------
-    // The last search survives a reload but only while this tab
-    // stays open, so a new visit always starts with the full list.
-    // Restored here, before the first render below reads the value.
-    searchInputElement.value = loadPreference('search', { session: true }) || '';
-    searchInputElement.addEventListener('input', () => {
-      savePreference('search', searchInputElement.value, { session: true });
-      this.characterTableView.render();
-    });
+    // Created before the first render below, so a restored search
+    // is already in the box when the table first draws.
+    this.searchController = new SearchController(
+      searchInputElement, this.sessionPreferences,
+      () => this.characterTableView.render()
+    );
 
     // ---------- Theme ----------
     this.themeController = new ThemeController(
-      document.getElementById('themeToggle'), document.getElementById('themeLabel')
+      document.getElementById('themeToggle'), document.getElementById('themeLabel'),
+      this.persistentPreferences
     );
     this.themeController.apply();
 
@@ -102,9 +104,8 @@ class GachaTierListApp {
     window.addEventListener('hashchange', () => this.applyUrlHash());
   }
 
-  setLanguage(lang){
-    currentLanguage = (lang === 'zh') ? 'zh' : 'en';
-    savePreference('language', currentLanguage);
+  setLanguage(language){
+    currentLanguage = language;
     applyStaticTranslations();
     this.themeController.apply();
     this.charactersLegendView.render();

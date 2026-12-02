@@ -3,12 +3,13 @@
 // made is remembered across reloads; otherwise follows the system.
 // ============================================================
 class ThemeController {
-  constructor(toggleButtonElement, labelElement){
+  constructor(toggleButtonElement, labelElement, preferenceStore){
     this.toggleButtonElement = toggleButtonElement;
     this.labelElement = labelElement;
+    this.preferenceStore = preferenceStore;
     this.htmlElement = document.documentElement;
 
-    const savedTheme = loadPreference('theme');
+    const savedTheme = preferenceStore.get('theme');
     if (savedTheme === 'light' || savedTheme === 'dark'){
       this.currentTheme = savedTheme;
     } else {
@@ -32,7 +33,7 @@ class ThemeController {
 
   toggle(){
     this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
-    savePreference('theme', this.currentTheme);
+    this.preferenceStore.set('theme', this.currentTheme);
     this.apply();
   }
 }
