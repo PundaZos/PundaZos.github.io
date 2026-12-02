@@ -14,6 +14,8 @@ class GachaTierListApp {
     const searchInputElement = document.getElementById('searchInput');
 
     // ---------- Language (apply before anything else renders) ----------
+    const savedLanguage = loadPreference('language');
+    if (savedLanguage === 'en' || savedLanguage === 'zh') currentLanguage = savedLanguage;
     applyStaticTranslations();
     this.langSelectElement = document.getElementById('langSelect');
     this.langSelectElement.value = currentLanguage;
@@ -92,6 +94,7 @@ class GachaTierListApp {
 
   setLanguage(lang){
     currentLanguage = (lang === 'zh') ? 'zh' : 'en';
+    savePreference('language', currentLanguage);
     applyStaticTranslations();
     this.themeController.apply();
     this.charactersLegendView.render();

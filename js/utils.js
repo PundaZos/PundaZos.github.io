@@ -1,6 +1,28 @@
 // ============================================================
 // Utilities
 // ============================================================
+
+// Remembered visitor preferences (theme, language). Storage can be
+// unavailable or throw (private browsing, blocked site data,
+// sandboxed previews), so failures fall back to defaults silently.
+const PREFERENCE_KEY_PREFIX = 'gachaTierList.';
+
+function loadPreference(name){
+  try {
+    return localStorage.getItem(PREFERENCE_KEY_PREFIX + name);
+  } catch (error) {
+    return null;
+  }
+}
+
+function savePreference(name, value){
+  try {
+    localStorage.setItem(PREFERENCE_KEY_PREFIX + name, value);
+  } catch (error) {
+    // no-op: the preference just won't survive a reload here
+  }
+}
+
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'

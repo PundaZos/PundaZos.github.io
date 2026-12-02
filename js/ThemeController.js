@@ -1,5 +1,6 @@
 // ============================================================
-// ThemeController — day/night mode toggle.
+// ThemeController — day/night mode toggle. A choice the visitor
+// made is remembered across reloads; otherwise follows the system.
 // ============================================================
 class ThemeController {
   constructor(toggleButtonElement, labelElement){
@@ -7,9 +8,14 @@ class ThemeController {
     this.labelElement = labelElement;
     this.htmlElement = document.documentElement;
 
-    const systemPrefersLight = window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: light)').matches;
-    this.currentTheme = systemPrefersLight ? 'light' : 'dark';
+    const savedTheme = loadPreference('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark'){
+      this.currentTheme = savedTheme;
+    } else {
+      const systemPrefersLight = window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: light)').matches;
+      this.currentTheme = systemPrefersLight ? 'light' : 'dark';
+    }
 
     this.toggleButtonElement.addEventListener('click', () => this.toggle());
   }
@@ -26,6 +32,7 @@ class ThemeController {
 
   toggle(){
     this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+    savePreference('theme', this.currentTheme);
     this.apply();
   }
 }
