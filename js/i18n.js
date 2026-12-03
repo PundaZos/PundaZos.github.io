@@ -50,11 +50,14 @@ const TRANSLATIONS = {
     'shared.provisionalShort': 'PROV.',
     'shared.provisionalTitle': 'Provisional — inferred from the supporting ratings, not yet a confirmed editorial verdict.',
     'shared.provisionalSuffix': ' (provisional)',
-    'shared.collab': 'Collab',
     'shared.upcomingContent': 'Upcoming Content',
     'shared.upcomingNote': 'This list is still being prepared. Check back soon.',
-    'shared.collabTitle': 'Show collaboration characters.',
     'shared.collabBadge': 'Collaboration character',
+
+    'settings.title': 'Settings',
+    'settings.collab': 'Show collab characters',
+    'settings.theme': 'Theme',
+    'settings.language': 'Language',
 
     'grade.excellent': 'Must Have',
     'grade.strong': 'Strong',
@@ -141,11 +144,14 @@ const TRANSLATIONS = {
     'shared.provisionalShort': '暂定',
     'shared.provisionalTitle': '暂定评级——由辅助评分自动推算，尚未经过人工最终确认。',
     'shared.provisionalSuffix': '（暂定）',
-    'shared.collab': '联动',
     'shared.upcomingContent': '敬请期待',
     'shared.upcomingNote': '本榜单仍在准备中，请稍后再来查看。',
-    'shared.collabTitle': '显示联动角色。',
     'shared.collabBadge': '联动角色',
+
+    'settings.title': '设置',
+    'settings.collab': '显示联动角色',
+    'settings.theme': '主题',
+    'settings.language': '语言',
 
     'grade.excellent': '必抽',
     'grade.strong': '强力',

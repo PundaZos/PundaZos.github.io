@@ -73,6 +73,11 @@ class GachaTierListApp {
       () => this.characterTableView.render()
     );
 
+    // ---------- Settings menu (holds collab, theme, language) ----------
+    this.settingsMenuController = new SettingsMenuController(
+      document.getElementById('settingsButton'), document.getElementById('settingsPanel')
+    );
+
     // ---------- Theme ----------
     this.themeController = new ThemeController(
       document.getElementById('themeToggle'), document.getElementById('themeLabel'),

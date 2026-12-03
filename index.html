@@ -16,19 +16,37 @@
       <button type="button" class="topbar-tab" data-target="characters-section" data-i18n="nav.characters">Characters</button>
     </div>
     <div class="topbar-controls">
-      <label class="mini-toggle" id="collabToggleWrap" data-i18n-title="shared.collabTitle" title="Show collaboration characters.">
-        <input type="checkbox" id="collabToggle">
-        <span data-i18n="shared.collab">Collab</span>
-        <span class="track"><span class="thumb"></span></span>
-      </label>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle day and night mode" type="button">
-        <span id="themeLabel">Night</span>
-        <span class="track"><span class="thumb"></span></span>
-      </button>
-      <select class="lang-select" id="langSelect" aria-label="Choose language">
-        <option value="en">EN</option>
-        <option value="zh">简体中文</option>
-      </select>
+      <div class="settings">
+        <button type="button" class="settings-button" id="settingsButton" aria-expanded="false" aria-controls="settingsPanel" data-i18n-title="settings.title" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4-2-1.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="visually-hidden" data-i18n="settings.title">Settings</span>
+        </button>
+        <div class="settings-panel" id="settingsPanel" role="group" aria-labelledby="settingsTitle" hidden>
+          <div class="settings-title" id="settingsTitle" data-i18n="settings.title">Settings</div>
+          <label class="settings-row mini-toggle" id="collabToggleWrap">
+            <span class="settings-label" data-i18n="settings.collab">Show collab characters</span>
+            <input type="checkbox" id="collabToggle">
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+          <div class="settings-row">
+            <span class="settings-label" id="themeRowLabel" data-i18n="settings.theme">Theme</span>
+            <button class="theme-toggle" id="themeToggle" aria-labelledby="themeRowLabel themeLabel" type="button">
+              <span id="themeLabel">Night</span>
+              <span class="track"><span class="thumb"></span></span>
+            </button>
+          </div>
+          <div class="settings-row">
+            <label class="settings-label" for="langSelect" data-i18n="settings.language">Language</label>
+            <select class="lang-select" id="langSelect">
+              <option value="en">EN</option>
+              <option value="zh">简体中文</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -150,6 +168,7 @@
 <script src="js/LanguageController.js"></script>
 <script src="js/CollabToggleController.js"></script>
 <script src="js/SearchController.js"></script>
+<script src="js/SettingsMenuController.js"></script>
 
 <!-- URL <-> app-state helpers -->
 <script src="js/urlState.js"></script>
