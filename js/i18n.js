@@ -58,6 +58,8 @@ const TRANSLATIONS = {
     'settings.collab': 'Show collab characters',
     'settings.theme': 'Theme',
     'settings.language': 'Language',
+    'settings.on': 'On',
+    'settings.off': 'Off',
 
     'grade.excellent': 'Must Have',
     'grade.strong': 'Strong',
@@ -152,6 +154,8 @@ const TRANSLATIONS = {
     'settings.collab': '显示联动角色',
     'settings.theme': '主题',
     'settings.language': '语言',
+    'settings.on': '开',
+    'settings.off': '关',
 
     'grade.excellent': '必抽',
     'grade.strong': '强力',

@@ -26,21 +26,27 @@
         </button>
         <div class="settings-panel" id="settingsPanel" role="group" aria-labelledby="settingsTitle" hidden>
           <div class="settings-title" id="settingsTitle" data-i18n="settings.title">Settings</div>
-          <label class="settings-row mini-toggle" id="collabToggleWrap">
+          <!-- All three controls share .settings-control: same size,
+               text on the left, switch or arrow on the right. -->
+          <label class="settings-row" id="collabToggleWrap">
             <span class="settings-label" data-i18n="settings.collab">Show collab characters</span>
-            <input type="checkbox" id="collabToggle">
-            <span class="track"><span class="thumb"></span></span>
+            <span class="settings-control switch-control">
+              <input type="checkbox" class="switch-input" id="collabToggle">
+              <span class="switch-text switch-text-off" data-i18n="settings.off">Off</span>
+              <span class="switch-text switch-text-on" data-i18n="settings.on">On</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
           </label>
           <div class="settings-row">
             <span class="settings-label" id="themeRowLabel" data-i18n="settings.theme">Theme</span>
-            <button class="theme-toggle" id="themeToggle" aria-labelledby="themeRowLabel themeLabel" type="button">
-              <span id="themeLabel">Night</span>
-              <span class="track"><span class="thumb"></span></span>
+            <button class="settings-control switch-control theme-toggle" id="themeToggle" aria-labelledby="themeRowLabel themeLabel" type="button">
+              <span class="switch-text" id="themeLabel">Night</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
             </button>
           </div>
           <div class="settings-row">
             <label class="settings-label" for="langSelect" data-i18n="settings.language">Language</label>
-            <select class="lang-select" id="langSelect">
+            <select class="settings-control lang-select" id="langSelect">
               <option value="en">EN</option>
               <option value="zh">简体中文</option>
             </select>
