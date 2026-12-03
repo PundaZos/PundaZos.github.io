@@ -483,6 +483,7 @@ const CHARACTER_ROSTER = [
     name: 'Slokai',
     nameZh: '斯洛卡伊',
     imageKey: 'Slokai',
+    isCollab: true,
     a0: {
       visible: true,
       tier: 'A',
