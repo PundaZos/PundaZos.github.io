@@ -1,6 +1,7 @@
 // ============================================================
 // ModeSwitchController — the [A0] [High Awaken] segmented control.
-// One instance per page that needs it (Tier List, Characters).
+// One instance per page that needs it (Tier List, Characters). The
+// selected option is marked with aria-pressed as well as its look.
 // ============================================================
 class ModeSwitchController {
   constructor(containerElement, onChange){
@@ -19,7 +20,9 @@ class ModeSwitchController {
     const silent = options && options.silent;
     this.mode = mode;
     this.containerElement.querySelectorAll('.mode-switch-btn').forEach(buttonElement => {
-      buttonElement.classList.toggle('active', buttonElement.dataset.mode === mode);
+      const isActive = buttonElement.dataset.mode === mode;
+      buttonElement.classList.toggle('active', isActive);
+      buttonElement.setAttribute('aria-pressed', String(isActive));
     });
     if (!silent) this.onChange(mode);
   }

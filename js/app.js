@@ -39,6 +39,8 @@ class GachaTierListApp {
 
     // ---------- Views ----------
     this.charactersLegendView = new LegendView(document.getElementById('charactersLegend'));
+    this.tierListUpdatedView = new LastUpdatedView(document.getElementById('tierListUpdated'));
+    this.charactersUpdatedView = new LastUpdatedView(document.getElementById('charactersUpdated'));
     this.tierListLegendView = new LegendView(document.getElementById('tierListLegend'));
     this.tierDefinitionsView = new ModeDefinitionsView(document.getElementById('tierFactorDefinitions'));
     this.charactersDefinitionsView = new ModeDefinitionsView(document.getElementById('charactersFactorDefinitions'));
@@ -107,14 +109,14 @@ class GachaTierListApp {
     );
     this.characterTableView.onRendered = () => this.tableLayoutController.update();
 
-    // ---------- Settings menu (holds collab, theme, language) ----------
+    // ---------- Settings menu (holds collab and language) ----------
     this.settingsMenuController = new SettingsMenuController(
       document.getElementById('settingsButton'), document.getElementById('settingsPanel')
     );
 
     // ---------- Theme ----------
     this.themeController = new ThemeController(
-      document.getElementById('themeToggle'), document.getElementById('themeLabel'),
+      document.getElementById('themeToggle'), document.getElementById('themeIcon'),
       this.persistentPreferences
     );
     this.themeController.apply();
@@ -122,8 +124,14 @@ class GachaTierListApp {
     // ---------- Tabs ----------
     this.tabController = new TabController(
       Array.from(document.querySelectorAll('.topbar-tab')),
-      tabId => writeUrlHash(tabId, this.getModeForTab(tabId))
+      tabId => this.navigateTo(tabId)
     );
+    // The brand returns Home (a real link to #home, like the Home tab).
+    document.getElementById('brandLink').addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      this.navigateTo('home-section');
+    });
 
     // ---------- Home: tier list entry cards ----------
     this.homeEntryController = new HomeEntryController(
@@ -138,14 +146,17 @@ class GachaTierListApp {
     );
 
     // ---------- Restore state from the URL, then render ----------
+    // A link to one list opens both pages on that list.
     const initial = parseUrlHash();
     this.tierListModeSwitch.setMode(initial.mode || 'a0', { silent: true });
     this.charactersModeSwitch.setMode(initial.mode || 'a0', { silent: true });
     this.applyTierListMode(this.tierListModeSwitch.mode);
     this.applyCharactersMode(this.charactersModeSwitch.mode);
-    this.tabController.showTab(initial.tab, { silent: true });
-    writeUrlHash(initial.tab, this.getModeForTab(initial.tab));
+    this.tabController.showTab(initial.tab);
+    this.syncUrl({ push: false });
 
+    // Back / Forward, and a hash typed or pasted into the address bar.
+    window.addEventListener('popstate', () => this.applyUrlHash());
     window.addEventListener('hashchange', () => this.applyUrlHash());
   }
 
@@ -157,6 +168,7 @@ class GachaTierListApp {
     this.tierListLegendView.render();
     this.applyTierListMode(this.tierListModeSwitch.mode);
     this.applyCharactersMode(this.charactersModeSwitch.mode);
+    this.updateDocumentTitle();
   }
 
   // Re-renders the two views whose content depends on which
@@ -174,35 +186,95 @@ class GachaTierListApp {
     return null;
   }
 
+  // ---------- Navigation and the URL ----------
+
+  // Writes the current view into the URL and brings everything that
+  // describes it up to date: the navigation links' targets and the
+  // browser tab's title. push adds a history entry (a visitor moved);
+  // otherwise the current entry is corrected in place.
+  syncUrl(options){
+    const activeTabId = this.tabController.activeTabId;
+    writeUrlHash(activeTabId, this.getModeForTab(activeTabId), options);
+    this.tabController.setHref('home-section', buildUrlHash('home-section', null));
+    this.tabController.setHref('tier-list-section', buildUrlHash('tier-list-section', this.tierListModeSwitch.mode));
+    this.tabController.setHref('characters-section', buildUrlHash('characters-section', this.charactersModeSwitch.mode));
+    this.updateDocumentTitle();
+  }
+
+  updateDocumentTitle(){
+    const tabId = this.tabController.activeTabId;
+    const isHighAwaken = this.getModeForTab(tabId) === 'highAwaken';
+    let key = 'pageTitle.home';
+    if (tabId === 'tier-list-section') key = isHighAwaken ? 'pageTitle.tierListHighAwaken' : 'pageTitle.tierListA0';
+    if (tabId === 'characters-section') key = isHighAwaken ? 'pageTitle.charactersHighAwaken' : 'pageTitle.charactersA0';
+    document.title = t(key);
+  }
+
+  // Shows a page. A different page starts at the top, the way a new
+  // page would.
+  showPage(tabId){
+    if (this.tabController.showTab(tabId)) window.scrollTo(0, 0);
+  }
+
+  // A click on the brand or a navigation link: a new history entry.
+  navigateTo(tabId){
+    this.showPage(tabId);
+    this.syncUrl({ push: true });
+  }
+
+  // The URL changed under the app (Back / Forward, or an edited hash):
+  // show what it names. Unknown pages fall back to Home and unknown
+  // lists to the one already shown; the URL is then corrected.
   applyUrlHash(){
     const { tab, mode } = parseUrlHash();
     if (mode){
-      if (tab === 'tier-list-section') this.tierListModeSwitch.setMode(mode);
-      if (tab === 'characters-section') this.charactersModeSwitch.setMode(mode);
+      if (tab === 'tier-list-section' && mode !== this.tierListModeSwitch.mode){
+        this.tierListModeSwitch.setMode(mode, { silent: true });
+        this.applyTierListMode(mode);
+      }
+      if (tab === 'characters-section' && mode !== this.charactersModeSwitch.mode){
+        this.charactersModeSwitch.setMode(mode, { silent: true });
+        this.applyCharactersMode(mode);
+      }
     }
-    this.tabController.showTab(tab, { silent: true });
-    writeUrlHash(tab, this.getModeForTab(tab));
+    this.showPage(tab);
+    this.syncUrl({ push: false });
   }
 
   // Opens the Tier List view with the given mode selected (used by the
-  // Home page cards). Same path as choosing the tab, then the mode.
+  // Home page cards).
   openTierList(mode){
-    this.tierListModeSwitch.setMode(mode, { silent: true });
-    this.applyTierListMode(mode);
-    this.tabController.showTab('tier-list-section');
+    if (mode !== this.tierListModeSwitch.mode){
+      this.tierListModeSwitch.setMode(mode, { silent: true });
+      this.applyTierListMode(mode);
+    }
+    this.navigateTo('tier-list-section');
     window.scrollTo(0, 0);
     // The card that had focus is now hidden; move focus to the new view.
     document.getElementById('tierListTitle').focus({ preventScroll: true });
   }
 
+  // The A0 / High Awaken selector on the Tier List page.
   setTierListMode(mode){
     this.applyTierListMode(mode);
-    writeUrlHash(this.tabController.activeTabId, this.getModeForTab(this.tabController.activeTabId));
+    this.syncUrl({ push: true });
+  }
+
+  // Replays a short fade on the content that changed with the list, so
+  // a switch reads as a change of view (opacity only; nothing moves).
+  playFade(element){
+    element.classList.remove('is-view-entering');
+    void element.offsetWidth;
+    element.classList.add('is-view-entering');
   }
 
   applyTierListMode(mode){
     const config = MODE_CONFIG[mode];
+    if (this.renderedTierListMode && this.renderedTierListMode !== mode) this.playFade(document.getElementById('tierBoard'));
+    this.renderedTierListMode = mode;
     document.getElementById('tierListModeExplainer').textContent = t(config.explainerKey);
+    this.tierListUpdatedView.setMode(mode);
+    this.tierListUpdatedView.render();
     this.tierDefinitionsView.setMode(mode);
     this.tierDefinitionsView.render();
     this.tierBoardView.setMode(mode);
@@ -210,14 +282,20 @@ class GachaTierListApp {
     this.cardTooltipController.setMode(mode);
   }
 
+  // The A0 / High Awaken selector on the Characters page (and a review's
+  // link to the other list).
   setCharactersMode(mode){
     this.applyCharactersMode(mode);
-    writeUrlHash(this.tabController.activeTabId, this.getModeForTab(this.tabController.activeTabId));
+    this.syncUrl({ push: true });
   }
 
   applyCharactersMode(mode){
     const config = MODE_CONFIG[mode];
+    if (this.renderedCharactersMode && this.renderedCharactersMode !== mode) this.playFade(document.getElementById('charactersTableWrap'));
+    this.renderedCharactersMode = mode;
     document.getElementById('charactersModeExplainer').textContent = t(config.explainerKey);
+    this.charactersUpdatedView.setMode(mode);
+    this.charactersUpdatedView.render();
     this.charactersDefinitionsView.setMode(mode);
     this.charactersDefinitionsView.render();
     this.characterToolbarController.setMode(mode);

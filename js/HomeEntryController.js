@@ -1,6 +1,6 @@
 // ============================================================
 // HomeEntryController — the two tier-list cards on the Home page.
-// Each card is a real link (#tier-list/a0, #tier-list/highAwaken), so
+// Each card is a real link (#tier-list/a0, #tier-list/high-awaken), so
 // it is keyboard-accessible and can be opened in a new tab. A plain
 // click is handled in place instead: onSelect(mode) switches to the
 // Tier List view with that mode selected, without reloading the page.

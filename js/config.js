@@ -40,6 +40,15 @@ function isA0TierProvisional(character){
   return !character.a0.tierIsManual;
 }
 
+// When each list's evaluations were last revised, shown as "Last
+// updated: …" on the Tier List and Characters pages. Write the date the
+// author confirms as 'YYYY-MM-DD' (e.g. '2026-12-04'). While a value is
+// null the line is hidden: the page never shows today's date instead.
+const UPDATE_METADATA = {
+  a0: null,
+  highAwaken: null
+};
+
 const GRADE_TO_COLOR_VAR = {
   S: '--s-vivid', A: '--a-vivid', B: '--b-vivid', C: '--c-vivid', D: '--d-vivid'
 };

@@ -8,6 +8,17 @@
 const TRANSLATIONS = {
   en: {
     'nav.brand': 'Gacha Tier List',
+    'nav.brandGame': 'Resonance Solstice',
+    'nav.brandHome': 'Resonance Solstice Gacha Tier List — Home',
+    'nav.mainLabel': 'Main',
+    'theme.toLight': 'Switch to light theme',
+    'theme.toDark': 'Switch to dark theme',
+    'updated.label': 'Last updated: {date}',
+    'pageTitle.home': 'Resonance Solstice Gacha Tier List',
+    'pageTitle.tierListA0': 'A0 Tier List | Resonance Solstice',
+    'pageTitle.tierListHighAwaken': 'High Awaken Tier List | Resonance Solstice',
+    'pageTitle.charactersA0': 'A0 Characters | Resonance Solstice',
+    'pageTitle.charactersHighAwaken': 'High Awaken Characters | Resonance Solstice',
     'nav.home': 'Home',
     'nav.tierList': 'Tier List',
     'nav.characters': 'Characters',
@@ -53,8 +64,6 @@ const TRANSLATIONS = {
     'shared.tierLabelHighAwaken': 'High Awaken Tier',
     'shared.noCharactersYet': 'No characters in this list yet.',
     'shared.tier': 'TIER',
-    'shared.day': 'Day',
-    'shared.night': 'Night',
     'shared.provisionalShort': 'PROV.',
     'shared.provisionalTitle': 'Provisional — inferred from the supporting ratings, not yet a confirmed editorial verdict.',
     'shared.provisionalSuffix': ' (provisional)',
@@ -62,7 +71,6 @@ const TRANSLATIONS = {
 
     'settings.title': 'Settings',
     'settings.collab': 'Show collab characters',
-    'settings.theme': 'Theme',
     'settings.language': 'Language',
     'settings.on': 'On',
     'settings.off': 'Off',
@@ -149,6 +157,17 @@ const TRANSLATIONS = {
   },
   zh: {
     'nav.brand': '抽卡梯队榜',
+    'nav.brandGame': 'Resonance Solstice',
+    'nav.brandHome': 'Resonance Solstice 抽卡梯队榜 — 首页',
+    'nav.mainLabel': '主导航',
+    'theme.toLight': '切换到浅色主题',
+    'theme.toDark': '切换到深色主题',
+    'updated.label': '最后更新：{date}',
+    'pageTitle.home': 'Resonance Solstice 抽卡梯队榜',
+    'pageTitle.tierListA0': '0觉榜 | Resonance Solstice',
+    'pageTitle.tierListHighAwaken': '高追榜 | Resonance Solstice',
+    'pageTitle.charactersA0': '0觉角色 | Resonance Solstice',
+    'pageTitle.charactersHighAwaken': '高追角色 | Resonance Solstice',
     'nav.home': '首页',
     'nav.tierList': '梯队榜',
     'nav.characters': '角色',
@@ -194,8 +213,6 @@ const TRANSLATIONS = {
     'shared.tierLabelHighAwaken': '高追评级',
     'shared.noCharactersYet': '该榜单暂无角色。',
     'shared.tier': '级',
-    'shared.day': '日间',
-    'shared.night': '夜间',
     'shared.provisionalShort': '暂定',
     'shared.provisionalTitle': '暂定评级——由辅助评分自动推算，尚未经过人工最终确认。',
     'shared.provisionalSuffix': '（暂定）',
@@ -203,7 +220,6 @@ const TRANSLATIONS = {
 
     'settings.title': '设置',
     'settings.collab': '显示联动角色',
-    'settings.theme': '主题',
     'settings.language': '语言',
     'settings.on': '开',
     'settings.off': '关',
@@ -330,10 +346,13 @@ function getLocalizedField(data, key){
 // HTML (paragraphs that contain a <strong>), input placeholders,
 // tooltips and accessible names, since each needs a different DOM
 // property set.
+// The page title is set by the app for the current view (pageTitle.*).
 function applyStaticTranslations(){
-  document.title = t('tierList.title');
   document.querySelectorAll('[data-i18n]').forEach(element => {
-    element.textContent = t(element.dataset.i18n);
+    const text = t(element.dataset.i18n);
+    element.textContent = text;
+    // data-text keeps a copy for CSS (e.g. reserving a label's bold width).
+    if (element.hasAttribute('data-text')) element.setAttribute('data-text', text);
   });
   document.querySelectorAll('[data-i18n-html]').forEach(element => {
     element.innerHTML = t(element.dataset.i18nHtml);

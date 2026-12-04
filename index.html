@@ -3,32 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gacha Recommendation Tier List</title>
+<title>Resonance Solstice Gacha Tier List</title>
+<meta name="description" content="A fan-made, community Resonance Solstice character investment guide: A0 and High Awaken tier lists with written reviews.">
 <!-- Self-hosted fonts: preload the two used above the fold on every page. -->
 <link rel="preload" href="db/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="db/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="topbar">
+<!-- Navigation bar: brand (links Home) · the three pages · theme and
+     settings. Sticky at the top of every page. -->
+<header class="topbar">
   <div class="topbar-inner">
-    <span class="topbar-brand" data-i18n="nav.brand">Gacha Tier List</span>
-    <div class="topbar-tabs" id="topbarTabs">
-      <button type="button" class="topbar-tab" data-target="home-section" data-i18n="nav.home">Home</button>
-      <button type="button" class="topbar-tab" data-target="tier-list-section" data-i18n="nav.tierList">Tier List</button>
-      <button type="button" class="topbar-tab" data-target="characters-section" data-i18n="nav.characters">Characters</button>
-    </div>
+    <a class="topbar-brand" href="#home" id="brandLink" data-i18n-aria-label="nav.brandHome" aria-label="Resonance Solstice Gacha Tier List — Home">
+      <span class="brand-primary" data-i18n="nav.brandGame">Resonance Solstice</span>
+      <span class="brand-secondary" data-i18n="nav.brand">Gacha Tier List</span>
+    </a>
+    <nav class="topbar-tabs" id="topbarTabs" data-i18n-aria-label="nav.mainLabel" aria-label="Main">
+      <a class="topbar-tab" href="#home" data-target="home-section"><span class="topbar-tab-label" data-i18n="nav.home" data-text="Home">Home</span></a>
+      <a class="topbar-tab" href="#tier-list/a0" data-target="tier-list-section"><span class="topbar-tab-label" data-i18n="nav.tierList" data-text="Tier List">Tier List</span></a>
+      <a class="topbar-tab" href="#characters/a0" data-target="characters-section"><span class="topbar-tab-label" data-i18n="nav.characters" data-text="Characters">Characters</span></a>
+    </nav>
     <div class="topbar-controls">
+      <button type="button" class="nav-icon-button theme-button" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
+        <span class="icon icon-sun" id="themeIcon" aria-hidden="true"></span>
+      </button>
       <div class="settings">
-        <button type="button" class="settings-button" id="settingsButton" aria-expanded="false" aria-controls="settingsPanel" data-i18n-title="settings.title" title="Settings">
-          <!-- Gear icon (db/icons/settings.svg); the button itself is the filled circle. -->
+        <button type="button" class="nav-icon-button settings-button" id="settingsButton" aria-expanded="false" aria-controls="settingsPanel" data-i18n-title="settings.title" title="Settings">
+          <!-- Gear icon (db/icons/settings.svg). -->
           <span class="icon icon-settings" aria-hidden="true"></span>
           <span class="visually-hidden" data-i18n="settings.title">Settings</span>
         </button>
         <div class="settings-panel" id="settingsPanel" role="group" aria-labelledby="settingsTitle" hidden>
           <div class="settings-title" id="settingsTitle" data-i18n="settings.title">Settings</div>
-          <!-- All three controls share .settings-control: same size,
-               text on the left, switch or arrow on the right. -->
+          <!-- Both controls share .settings-control: same size, text on
+               the left, switch or arrow on the right. (The theme has its
+               own button in the navigation bar.) -->
           <label class="settings-row" id="collabToggleWrap">
             <span class="settings-label" data-i18n="settings.collab">Show collab characters</span>
             <span class="settings-control switch-control">
@@ -38,13 +48,6 @@
               <span class="switch-track"><span class="switch-thumb"></span></span>
             </span>
           </label>
-          <div class="settings-row">
-            <span class="settings-label" id="themeRowLabel" data-i18n="settings.theme">Theme</span>
-            <button class="settings-control switch-control theme-toggle" id="themeToggle" aria-labelledby="themeRowLabel themeLabel" type="button">
-              <span class="switch-text" id="themeLabel">Night</span>
-              <span class="switch-track"><span class="switch-thumb"></span></span>
-            </button>
-          </div>
           <div class="settings-row">
             <label class="settings-label" for="langSelect" data-i18n="settings.language">Language</label>
             <select class="settings-control lang-select" id="langSelect">
@@ -56,7 +59,7 @@
       </div>
     </div>
   </div>
-</nav>
+</header>
 <div class="app">
 
   <section class="tab-panel home" id="home-section">
@@ -87,7 +90,7 @@
           <span class="entry-card-cta"><span data-i18n="home.a0Cta">Explore A0 Rankings</span><span class="icon icon-arrow-right entry-card-arrow" aria-hidden="true"></span></span>
         </span>
       </a>
-      <a class="entry-card entry-card-high-awaken" href="#tier-list/highAwaken" data-mode="highAwaken">
+      <a class="entry-card entry-card-high-awaken" href="#tier-list/high-awaken" data-mode="highAwaken">
         <img class="entry-card-art" src="db/characters/HalfBodyArt/Ushana.png" alt="" width="250" height="430">
         <span class="entry-card-body">
           <span class="entry-card-eyebrow" data-i18n="home.highAwakenEyebrow">Advanced investment</span>
@@ -134,10 +137,11 @@
     <div class="tier-intro">
       <h1 id="tierListTitle" tabindex="-1" data-i18n="tierList.title">Gacha Recommendation Tier List</h1>
       <div class="mode-switch" data-scope="tier-list" id="tierListModeSwitch">
-        <button type="button" class="mode-switch-btn" data-mode="a0" data-i18n="shared.modeA0Full">A0 Tier List</button>
-        <button type="button" class="mode-switch-btn" data-mode="highAwaken" data-i18n="shared.modeHighAwakenFull">High Awaken Tier List</button>
+        <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="a0" data-i18n="shared.modeA0Full">A0 Tier List</button>
+        <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="highAwaken" data-i18n="shared.modeHighAwakenFull">High Awaken Tier List</button>
       </div>
       <p class="lede mode-explainer" id="tierListModeExplainer"></p>
+      <p class="last-updated" id="tierListUpdated" hidden></p>
       <div class="legend" id="tierListLegend"></div>
       <details class="factor-definitions-toggle">
         <summary data-i18n="shared.whatDoTheseMean">What do these ratings mean?</summary>
@@ -150,10 +154,11 @@
   <section class="panel tab-panel" id="characters-section">
     <h2 data-i18n="characters.title">Characters</h2>
     <div class="mode-switch" data-scope="characters" id="charactersModeSwitch">
-      <button type="button" class="mode-switch-btn" data-mode="a0" data-i18n="shared.modeA0Short">A0</button>
-      <button type="button" class="mode-switch-btn" data-mode="highAwaken" data-i18n="shared.modeHighAwakenShort">High Awaken</button>
+      <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="a0" data-i18n="shared.modeA0Short">A0</button>
+      <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="highAwaken" data-i18n="shared.modeHighAwakenShort">High Awaken</button>
     </div>
     <p class="panel-sub mode-explainer" id="charactersModeExplainer"></p>
+    <p class="last-updated" id="charactersUpdated" hidden></p>
     <div class="legend" id="charactersLegend"></div>
 
     <button type="button" class="def-toggle" id="charactersDefToggle">
@@ -210,6 +215,7 @@
 <!-- View classes -->
 <script src="js/LegendView.js"></script>
 <script src="js/ModeDefinitionsView.js"></script>
+<script src="js/LastUpdatedView.js"></script>
 <script src="js/CharacterQuery.js"></script>
 <script src="js/CharacterReviewView.js"></script>
 <script src="js/CharacterTableView.js"></script>

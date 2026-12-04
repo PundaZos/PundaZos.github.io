@@ -54,6 +54,18 @@
 
   /* Solid tier colours: tier plaques, overall tier badges, legend and
      card diamonds. */
+  /* Stacking order, lowest to highest. Table layers only matter inside
+     the table; the navigation sits above all page content; its own
+     menu sits inside it; tooltips float above everything. */
+  --z-table-column: 1;
+  --z-table-header: 2;
+  --z-table-corner: 3;
+  --z-navigation: 100;
+  --z-menu: 10;
+  --z-tooltip: 200;
+  --nav-transition: 150ms ease;
+  --view-fade-duration: 150ms;
+
   --s-vivid: #F2AD48;
   --a-vivid: #BC91E6;
   --b-vivid: #75B9E4;
@@ -200,61 +212,161 @@ body::before{
 }
 .app{max-width: 1300px; margin: 0 auto; padding-top: 28px;}
 
+/* ------------------------------------------------------------
+   Navigation bar: brand on the left, the three pages in the centre,
+   theme and settings on the right. Sticky on every page; its height
+   is published as --topbar-height (TableLayoutController) so sticky
+   table headers stop just under it.
+   ------------------------------------------------------------ */
 .topbar{
-  position: sticky; top: 0; z-index: 50;
-  margin: 0 -20px 0;
-  padding: 0 20px;
+  --nav-height: 64px;
+  --nav-gutter: 20px;             /* matches the body's side padding     */
+  --nav-region-gap: 24px;
+  --nav-item-gap: 12px;
+  --nav-item-height: 40px;
+  --nav-item-padding-x: 14px;
+  --nav-item-radius: 6px;
+  --nav-active-indicator-height: 2px;
+  --nav-accent: var(--s-vivid);   /* muted gold, the S colour            */
+  --nav-control-size: 38px;
+  --nav-control-radius: 8px;
+  --brand-primary-size: 1.1875rem;   /* 19px */
+  --brand-secondary-size: 0.6875rem; /* 11px */
+  position: sticky; top: 0; z-index: var(--z-navigation);
+  margin: 0 calc(-1 * var(--nav-gutter));
+  padding: 0 var(--nav-gutter);
   background: var(--panel);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
 }
+[data-theme="light"] .topbar{ --nav-accent: var(--s); }
 .topbar-inner{
-  /* Same width as .app, so the brand and the settings gear line up
-     with the left and right edges of the Tier List / Characters panels. */
-  max-width: 1300px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items:center;
-  gap: 16px; padding: 13px 0;
+  /* Same width as .app, so the brand and the controls line up with the
+     left and right edges of the page panels. The two outer columns
+     share the spare width equally, which keeps the pages centred. */
+  max-width: 1300px; margin: 0 auto; min-height: var(--nav-height);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 8px var(--nav-region-gap);
 }
-.topbar-brand{ justify-self: start; }
-.topbar-tabs{ justify-self: center; }
-.topbar-controls{
-  justify-self: end;
-  display:flex; align-items:center; gap: 12px; flex-shrink:0;
-}
+
+/* Brand: the game's name, then what the site is. A text mark only, so
+   nothing suggests an official logo. */
 .topbar-brand{
-  font-family: var(--font-display); font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-lg); line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-brand); color: var(--ink); white-space:nowrap;
+  justify-self: start; min-width: 0;
+  display: inline-flex; flex-direction: column; gap: 4px;
+  padding: 4px 0; border-radius: 4px;
+  color: var(--ink); text-decoration: none;
 }
-.topbar-tabs{ display:flex; gap: 4px; }
-.topbar-tab{
+.brand-primary{
+  font-family: var(--font-display); font-weight: var(--font-weight-bold);
+  font-size: var(--brand-primary-size); line-height: 1.1;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.brand-secondary{
   font-family: var(--font-body); font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm); color: var(--ink-dim); text-decoration:none;
-  padding: 7px 14px; border-radius: 999px; cursor:pointer;
-  border: 1px solid transparent;
-  background: none; -webkit-appearance:none; appearance:none;
-  line-height: normal;
+  font-size: var(--brand-secondary-size); line-height: 1.2;
+  letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink-dim); transition: color var(--nav-transition);
+}
+.topbar-brand:hover .brand-secondary{ color: var(--ink); }
+
+/* Pages: secondary text at rest; the current one in primary text,
+   a step bolder, on a quiet surface with a thin gold line. */
+.topbar-tabs{ justify-self: center; display: flex; gap: var(--nav-item-gap); }
+.topbar-tab{
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--nav-item-height); padding: 0 var(--nav-item-padding-x);
+  border-radius: var(--nav-item-radius);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm); line-height: 1.2;
+  color: var(--ink-dim); text-decoration: none; white-space: nowrap;
+  transition: color var(--nav-transition), background-color var(--nav-transition);
+  -webkit-tap-highlight-color: transparent;
+}
+/* The label also lays out an invisible bold copy of itself, so the
+   link is always as wide as its bold version and nothing shifts when
+   the current page changes. */
+.topbar-tab-label{ display: inline-grid; }
+.topbar-tab-label::after{
+  content: attr(data-text); height: 0; overflow: hidden; visibility: hidden;
+  font-weight: var(--font-weight-semibold); pointer-events: none; user-select: none;
 }
 .topbar-tab:hover{ color: var(--ink); background: var(--surface-hover); }
-.topbar-tab.active{ color: var(--bg); background: var(--ink); }
+.topbar-tab[aria-current="page"]{
+  color: var(--ink); background: var(--surface);
+  font-weight: var(--font-weight-semibold);
+}
+.topbar-tab[aria-current="page"]::after{
+  content: ''; position: absolute;
+  left: var(--nav-item-padding-x); right: var(--nav-item-padding-x); bottom: 0;
+  height: var(--nav-active-indicator-height); border-radius: 2px 2px 0 0;
+  background: var(--nav-accent);
+}
 
-@media (max-width: 560px){
+/* Theme and settings: two matching square buttons. */
+.topbar-controls{
+  justify-self: end;
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.nav-icon-button{
+  display: flex; align-items: center; justify-content: center;
+  width: var(--nav-control-size); height: var(--nav-control-size); padding: 0;
+  border: 1px solid var(--line); border-radius: var(--nav-control-radius);
+  background: transparent; color: var(--ink-dim);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color var(--nav-transition), background-color var(--nav-transition), border-color var(--nav-transition);
+}
+.nav-icon-button:hover, .nav-icon-button[aria-expanded="true"]{
+  color: var(--ink); background: var(--surface-hover); border-color: var(--ink-faint);
+}
+.theme-button .icon{ width: 18px; height: 18px; }
+
+/* Tablet: the brand needs its width, so the pages take the middle
+   column's space instead of the exact centre. */
+@media (max-width: 960px){
+  .topbar{ --nav-region-gap: 16px; --nav-item-gap: 4px; --nav-item-padding-x: 12px; --brand-primary-size: 1.0625rem; }
+  .topbar-inner{ grid-template-columns: auto 1fr auto; }
+}
+/* Phone: brand and controls on the first line, the three pages
+   across the second. */
+@media (max-width: 640px){
+  .topbar{
+    --nav-height: 0px;
+    --nav-item-height: 40px;
+    --nav-item-padding-x: 10px;
+    --brand-primary-size: 0.9375rem;   /* 15px */
+    --brand-secondary-size: 0.625rem;  /* 10px */
+  }
   .topbar-inner{
-    padding: 10px 0; gap: 8px 16px;
-    grid-template-columns: 1fr auto;
+    padding: 10px 0 6px; gap: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "brand controls" "tabs tabs";
   }
   .topbar-brand{ grid-area: brand; }
-  .topbar-controls{
-    grid-area: controls; flex-wrap: wrap; justify-content: flex-end;
-    row-gap: 8px; max-width: 220px;
-  }
-  .topbar-tabs{ grid-area: tabs; justify-self: center; }
-  .topbar-tab{ padding: 6px 11px; font-size: var(--font-size-badge); }
+  .topbar-controls{ grid-area: controls; }
+  .topbar-tabs{ grid-area: tabs; justify-self: stretch; justify-content: space-between; }
+  .topbar-tab{ flex: 1 1 0; }
+  .brand-secondary{ letter-spacing: 0.16em; }
+}
+/* Very narrow phones: a smaller brand and controls so both fit on
+   the first line. */
+@media (max-width: 379px){
+  .topbar{ --brand-primary-size: 0.8125rem; --nav-control-size: 36px; --nav-item-padding-x: 6px; }
+  .brand-primary{ letter-spacing: 0.04em; }
+  .topbar-controls{ gap: 6px; }
 }
 
 .tab-panel{ display:none; }
-.tab-panel.active{ display:block; }
+.tab-panel.active{ display:block; animation: view-fade-in var(--view-fade-duration) ease-out; }
+/* Page and list changes: a short fade, opacity only, so nothing moves
+   or resizes. A list change fades just the board or table. */
+@keyframes view-fade-in{ from{ opacity: 0; } }
+.is-view-entering{ animation: view-fade-in var(--view-fade-duration) ease-out; }
+@media (prefers-reduced-motion: reduce){
+  .tab-panel.active, .is-view-entering{ animation: none; }
+}
+/* Anything brought into view by focus or scrolling clears the bar. */
+html{ scroll-padding-top: calc(var(--topbar-height, 64px) + 12px); }
 
 ::selection{background: var(--ink); color: var(--bg);}
 /* Form controls don't inherit the page font by default. */
@@ -277,6 +389,8 @@ strong, b{ font-weight: var(--font-weight-semibold); }
   -webkit-mask-size: contain; mask-size: contain;
 }
 .icon-settings{ -webkit-mask-image: url('db/icons/settings.svg'); mask-image: url('db/icons/settings.svg'); }
+.icon-sun{ -webkit-mask-image: url('db/icons/sun.svg'); mask-image: url('db/icons/sun.svg'); }
+.icon-moon{ -webkit-mask-image: url('db/icons/moon.svg'); mask-image: url('db/icons/moon.svg'); }
 .icon-arrow-right{ -webkit-mask-image: url('db/icons/arrow-right.svg'); mask-image: url('db/icons/arrow-right.svg'); }
 .icon-search{ -webkit-mask-image: url('db/icons/search.svg'); mask-image: url('db/icons/search.svg'); }
 .icon-chevron-right{ -webkit-mask-image: url('db/icons/chevron-right.svg'); mask-image: url('db/icons/chevron-right.svg'); }
@@ -436,9 +550,6 @@ h1{
 .switch-input:not(:checked) ~ .switch-text-on{ display: none; }
 .switch-input:checked ~ .switch-track{ border-color: var(--ink-faint); }
 .switch-input:checked ~ .switch-track .switch-thumb{ transform: translateX(16px); background: var(--accent); }
-/* Theme: same switch — thumb on the right for Day, left for Night. */
-.theme-toggle .switch-thumb{ background: var(--accent); }
-[data-theme="light"] .theme-toggle .switch-thumb{ transform: translateX(16px); }
 
 .lang-select{
   -webkit-appearance:none; appearance:none;
@@ -452,20 +563,12 @@ h1{
 /* Settings menu — gear button in the topbar opening a small panel
    that holds the collab, theme and language controls. */
 .settings{ position: relative; }
-/* Filled circle in the same colours as the active tab pill (dark in
-   Day, light in Night), with the gear drawn in the page colour. */
-.settings-button{
-  display:flex; align-items:center; justify-content:center;
-  width: 36px; height: 36px; padding: 0; border-radius: 999px;
-  background: var(--ink); border: none; color: var(--bg);
-  cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: box-shadow .2s ease, background-color .2s ease, color .2s ease;
-}
-.settings-button:hover, .settings-button[aria-expanded="true"]{ box-shadow: 0 0 0 3px var(--accent-soft); }
-.settings-button .icon{ width: 100%; height: 100%; transition: transform .3s ease; }
+/* The gear fills its 36px drawing box, like before; the button
+   frame comes from .nav-icon-button. */
+.settings-button .icon{ width: 36px; height: 36px; transition: transform .3s ease; }
 .settings-button[aria-expanded="true"] .icon{ transform: rotate(45deg); }
 .settings-panel{
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: var(--z-menu);
   width: 320px; max-width: calc(100vw - 32px);
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0,0,0,.28);
@@ -868,7 +971,7 @@ h1.home-title{
 .char-table thead th:first-child{ border-top-left-radius: 3px; }
 .char-table thead th:last-child{ border-top-right-radius: 3px; }
 .table-wrap.fits .char-table thead th{
-  position: sticky; top: var(--topbar-height, 0px); z-index: 2;
+  position: sticky; top: var(--topbar-height, 0px); z-index: var(--z-table-header);
 }
 .char-table .col-awaken, .char-table .col-primary, .char-table .col-rating{ text-align: center; }
 .char-table th.col-identity{ width: var(--table-col-identity); }
@@ -916,8 +1019,8 @@ h1.home-title{
 .char-row:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Pinned character column while the table scrolls sideways. */
-.table-wrap:not(.fits) .char-table .col-identity{ position: sticky; left: 0; z-index: 1; }
-.table-wrap:not(.fits) .char-table thead th.col-identity{ z-index: 3; }
+.table-wrap:not(.fits) .char-table .col-identity{ position: sticky; left: 0; z-index: var(--z-table-column); }
+.table-wrap:not(.fits) .char-table thead th.col-identity{ z-index: var(--z-table-corner); }
 .table-wrap.is-scrolled .char-table .col-identity{
   box-shadow: 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
 }
@@ -1600,7 +1703,7 @@ button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); ba
 }
 
 .chip-tooltip{
-  position: fixed; z-index: 200; display:none;
+  position: fixed; z-index: var(--z-tooltip); display:none;
   background: var(--panel); border: 1px solid var(--line);
   /* Concentric with the 5px badges in its corners:
      5px + 12px padding + 1px border = 18px. */
@@ -1644,24 +1747,47 @@ button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); ba
 /* ============================================================
    V2 — Mode switch (A0 / High Awaken segmented control)
    ============================================================ */
+/* A0 / High Awaken: one neutral track; the chosen list is a raised
+   tile with primary text and a thin line in its accent (gold for A0,
+   light blue for High Awaken). 3px inside the 8px track: 5px tiles. */
 .mode-switch{
-  display:inline-flex; gap:4px; padding:4px;
-  background: var(--surface); border:1px solid var(--line); border-radius:999px;
+  display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
   margin: 4px 0 16px;
 }
 .mode-switch-btn{
+  --mode-accent: var(--s-vivid);
+  position: relative;
   font-family: var(--font-body); font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-sm); line-height: var(--line-height-badge);
-  padding:8px 16px; border-radius:999px; border:none; cursor:pointer;
-  background:none; color:var(--ink-dim);
+  min-height: 36px; padding: 8px 14px; border-radius: 5px; border: 1px solid transparent; cursor: pointer;
+  background: none; color: var(--ink-dim);
+  transition: color var(--nav-transition), background-color var(--nav-transition), border-color var(--nav-transition);
 }
-.mode-switch-btn:hover{ color: var(--ink); }
-.mode-switch-btn.active{ background: var(--ink); color: var(--bg); }
-/* Night theme: hovered controls step up to the hover surface. The Day
-   theme keeps its original hover (text colour only). */
-:root:not([data-theme="light"]) .mode-switch-btn:not(.active):hover,
+.mode-switch-btn[data-mode="highAwaken"]{ --mode-accent: var(--b-vivid); }
+[data-theme="light"] .mode-switch-btn{ --mode-accent: var(--s); }
+[data-theme="light"] .mode-switch-btn[data-mode="highAwaken"]{ --mode-accent: var(--b); }
+.mode-switch-btn:hover{ color: var(--ink); background: var(--surface-hover); }
+.mode-switch-btn.active{
+  color: var(--ink); background: var(--panel); border-color: var(--line);
+  box-shadow: inset 0 calc(-1 * var(--nav-active-indicator-height, 2px)) 0 var(--mode-accent);
+}
+.mode-switch-btn.active:hover{ background: var(--panel); }
+.mode-switch-btn:focus-visible{ outline-offset: 1px; }
+
+/* Night theme: hovered settings controls step up to the hover surface.
+   The Day theme keeps its original hover (text colour only). */
 :root:not([data-theme="light"]) .settings-row:hover .settings-control,
 :root:not([data-theme="light"]) .settings-control:hover{ background: var(--surface-hover); }
+
+/* "Last updated: …" under a page's description (hidden without a date). */
+.last-updated{
+  margin: -8px 0 16px;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-normal);
+  color: var(--ink-dim);
+}
+.last-updated[hidden]{ display: none; }
 
 .mode-explainer{
   font-size: var(--font-size-base); color:var(--ink-dim); line-height: var(--line-height-normal); margin: 0 0 16px; max-width:none;
