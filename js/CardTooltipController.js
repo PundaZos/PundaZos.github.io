@@ -36,9 +36,10 @@ class CardTooltipController {
     const displayedTier = entry.tier;
     const provisionalSuffix = entry.isProvisional ? t('shared.provisionalSuffix') : '';
 
-    const tierLabel = this.mode === 'highAwaken'
-      ? `${t(config.tierLabelKey)} (${entry.awakenLabel})`
-      : `${t(config.tierLabelKey)}${provisionalSuffix}`;
+    const tierLabel = `${t(config.tierLabelKey)}${provisionalSuffix}`;
+    const awakenBadge = this.mode === 'highAwaken'
+      ? `<span class="awaken-badge">${escapeHtml(entry.awakenLabel)}</span>`
+      : '';
 
     const headlineRow = `
       <div class="tt-row tt-row-overall">
@@ -56,7 +57,7 @@ class CardTooltipController {
         <span class="tt-badge" data-grade="${data[field.key]}">${data[field.key]}</span>
       </div>`).join('');
 
-    this.tooltipElement.innerHTML = `<div class="tt-name">${escapeHtml(getDisplayName(character))}</div>${headlineRow}${roleRow}${statRows}`;
+    this.tooltipElement.innerHTML = `<div class="tt-name"><span>${escapeHtml(getDisplayName(character))}</span>${awakenBadge}</div>${headlineRow}${roleRow}${statRows}`;
   }
 
   show(cardElement){
