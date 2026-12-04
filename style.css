@@ -552,7 +552,10 @@ h1.home-title{
 .entry-card-high-awaken{ --entry-accent: var(--b); }
 .entry-card{
   position: relative; overflow: hidden;
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(104px, 34%, 210px);
+  /* --entry-art-width reserves the right-hand column for the artwork;
+     the text column never extends into it. */
+  --entry-art-width: clamp(104px, 34%, 210px);
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--entry-art-width);
   min-height: 300px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
   color: inherit; text-decoration: none; cursor: pointer;
@@ -567,14 +570,18 @@ h1.home-title{
   background: var(--panel-2);
   border-color: color-mix(in srgb, var(--entry-accent) 55%, var(--line));
 }
+/* Pinned to the card's right edge, out of the grid flow, so it always
+   fills the full height and reaches the edge in every browser, and the
+   card's text alone decides how tall the card is. It starts 24px left of
+   its column (under the text column's padding) but that strip is fully
+   transparent, so the visible fade happens inside the art column. */
 .entry-card-art{
-  grid-column: 2; grid-row: 1;
-  /* height 0 + min-height 100%: the image fills the row but never sets
-     its height, so the card's text decides how tall the card is. */
-  width: calc(100% + 40px); height: 0; min-height: 100%; margin-left: -40px;
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: calc(var(--entry-art-width) + 24px); height: 100%;
+  max-width: none; margin: 0;
   object-fit: cover; object-position: 50% 6%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  -webkit-mask-image: linear-gradient(to right, transparent 24px, #000 60%);
+          mask-image: linear-gradient(to right, transparent 24px, #000 60%);
   pointer-events: none;
 }
 .entry-card-body{
@@ -659,14 +666,14 @@ h1.home-title{
   .home-entries{ gap: 20px; }
   /* Narrower art column so each card's action stays on one line and
      the two actions line up. */
-  .entry-card{ grid-template-columns: minmax(0, 1fr) clamp(88px, 26%, 180px); }
+  .entry-card{ --entry-art-width: clamp(88px, 26%, 180px); }
   .entry-card-body{ padding: 24px 20px 20px; }
 }
 /* Below 840px the two cards no longer fit side by side with the action
    on one line: stack them, A0 first. */
 @media (max-width: 840px){
   .home-entries{ grid-template-columns: 1fr; gap: 16px; }
-  .entry-card{ min-height: 0; grid-template-columns: minmax(0, 1fr) clamp(104px, 30%, 200px); }
+  .entry-card{ min-height: 0; --entry-art-width: clamp(104px, 30%, 200px); }
 }
 @media (max-width: 680px){
   .home-guidelines{ grid-template-columns: 1fr; }
@@ -678,7 +685,7 @@ h1.home-title{
      fades out behind the text, so the text gets the full card width. */
   .entry-card{ grid-template-columns: 1fr; grid-template-rows: 136px auto; }
   .entry-card-art{
-    grid-column: 1; grid-row: 1;
+    position: static; grid-column: 1; grid-row: 1;
     width: 100%; height: 100%; margin: 0;
     object-position: 50% 14%;
     -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
