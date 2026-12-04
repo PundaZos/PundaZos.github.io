@@ -883,8 +883,38 @@ tbody tr:last-child td{ border-bottom:none; }
   /* Name size and inset are paired with each card width so the longest
      names (e.g. "Shizuru the Summer Chaser") fit in two lines. */
   --character-name-size: var(--font-size-badge);
-  --character-name-inset: 6px;    /* name's distance from the card's sides and bottom */
+  --character-name-inset: 6px;    /* name's distance from the card's sides */
+  /* Character card look (Task 5). */
+  --character-card-radius: 8px;
+  --character-card-border-width: 1px;
+  --character-card-border-opacity: 40%;        /* tier colour at rest */
+  --character-card-border-opacity-active: 100%;/* hovered or focused */
+  --character-card-shadow: none;
+  --character-card-shadow-hover: 0 4px 10px rgba(0,0,0,.4);
+  --character-card-hover-offset: -2px;
+  --character-card-transition: 160ms ease;
+  --character-card-overlay-height: 42%;
+  --character-card-name-padding: 8px;          /* name's distance from the bottom */
+  --character-card-name-color: #F4F5F7;
+  --character-card-name-backing: rgba(0,0,0,.6);
+  --character-card-name-fade: 14px;            /* backing fades in above the name */
+  /* Corner markers: badges sit 4px in from the card's outer edge with
+     4px corners, so 4 + 4 = the card's 8px (concentric). The diamond
+     is centred on the badge's middle line. */
+  --character-card-marker-inset: 4px;
+  --character-card-marker-center: 13px;        /* 4px inset + half of an 18px badge */
+  --character-card-diamond-size: 9px;
+  --character-card-badge-size: var(--font-size-xs);
+  --character-card-badge-padding: 3px 6px;
+  --character-card-badge-radius: 4px;
   display: flex; flex-direction: column; gap: var(--tier-row-gap);
+}
+/* Day theme: the tier colour needs more strength to show against the
+   pale page, and cards get a faint resting shadow to lift them off it. */
+[data-theme="light"] #tierBoard{
+  --character-card-border-opacity: 65%;
+  --character-card-shadow: 0 1px 2px rgba(28,27,25,.10);
+  --character-card-shadow-hover: 0 4px 10px rgba(28,27,25,.18);
 }
 /* Label on the left, cards on the right. The label is a grid item, so
    it stretches to the row's full height however many lines of cards
@@ -929,22 +959,55 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 /* An empty tier keeps its row but only needs room for one line of text. */
 .tier-chips.is-empty{ grid-template-columns: minmax(0, 1fr); align-content: center; }
+/* ---- Character cards (both tier boards share these rules) ----
+   Layers, back to front: artwork, bottom overlay, name; then the
+   markers along the top edge (tier diamond left, awaken or provisional
+   badge right, collab mark next to the diamond). The border carries
+   the row's tier colour. */
+.tier-row[data-tier="S"]{ --card-tier-color: var(--s-vivid); }
+.tier-row[data-tier="A"]{ --card-tier-color: var(--a-vivid); }
+.tier-row[data-tier="B"]{ --card-tier-color: var(--b-vivid); }
+.tier-row[data-tier="C"]{ --card-tier-color: var(--c-vivid); }
+.tier-row[data-tier="D"]{ --card-tier-color: var(--d-vivid); }
 .tier-card{
   position: relative;
   /* Minimum size comes from --character-card-width; the column may make
      it slightly wider and the height follows at 3:4. */
   width: 100%; aspect-ratio: 3 / 4;
   box-sizing: border-box;
-  /* Row radius 10px minus the 12px padding to the row edge is below
-     zero: soft 4px. */
-  border-radius: 4px; overflow: hidden;
-  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: var(--character-card-radius); overflow: hidden;
+  /* The border is see-through, so it is laid over the row background,
+     not over the card's own fill. */
+  background: var(--panel-2); background-clip: padding-box;
+  border: var(--character-card-border-width) solid var(--line);
+  border-color: color-mix(in srgb, var(--card-tier-color) var(--character-card-border-opacity), transparent);
+  box-shadow: var(--character-card-shadow);
   cursor: default;
-  transition: border-color .15s ease, transform .15s ease;
+  transition:
+    transform var(--character-card-transition),
+    border-color var(--character-card-transition),
+    box-shadow var(--character-card-transition);
 }
-.tier-card:hover, .tier-card:focus-visible{
-  border-color: var(--ink-faint); transform: translateY(-2px);
+/* Lift on hover only where there is a real pointer; keyboard focus gets
+   the same look plus an outline in the tier colour. Only transform and
+   paint change, so nothing around the card moves. */
+@media (hover: hover){
+  .tier-card:hover{
+    transform: translateY(var(--character-card-hover-offset));
+    border-color: color-mix(in srgb, var(--card-tier-color) var(--character-card-border-opacity-active), transparent);
+    box-shadow: var(--character-card-shadow-hover);
+  }
 }
+.tier-card:focus-visible{
+  transform: translateY(var(--character-card-hover-offset));
+  border-color: color-mix(in srgb, var(--card-tier-color) var(--character-card-border-opacity-active), transparent);
+  box-shadow: var(--character-card-shadow-hover);
+  outline: 2px solid var(--card-tier-color); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce){
+  .tier-card:hover, .tier-card:focus-visible{ transform: none; }
+}
+.tier-card.is-provisional{ border-style: dashed; }
 .tier-card-img{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit: cover; object-position: center 12%;
@@ -954,22 +1017,45 @@ tbody tr:last-child td{ border-bottom:none; }
   font-family: var(--font-display); font-weight: var(--font-weight-bold); font-size: 3rem;
   color: var(--ink-faint); background: var(--bg);
 }
+/* Dark in both themes, so the name is always light on dark. */
 .tier-card-scrim{
-  position:absolute; left:0; right:0; bottom:0; height: 52%;
-  background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 100%);
+  position:absolute; left:0; right:0; bottom:0; height: var(--character-card-overlay-height);
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.9) 100%);
   pointer-events: none;
 }
 .tier-card-name{
   position:absolute; z-index:2;
-  left: var(--character-name-inset); right: var(--character-name-inset); bottom: var(--character-name-inset);
-  color:#fff; font-weight: var(--font-weight-semibold); font-size: var(--character-name-size); line-height:1.25;
-  text-align:center; text-shadow: 0 1px 4px rgba(0,0,0,.7);
+  left: var(--character-name-inset); right: var(--character-name-inset);
+  bottom: var(--character-card-name-padding);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--character-name-size); line-height: 1.25;
+  color: var(--character-card-name-color);
+  text-align:center; text-shadow: 0 1px 2px rgba(0,0,0,.6);
   overflow-wrap: break-word;
 }
+/* A soft dark backing that hugs the name, fading in over 14px above
+   its first line. The overlay above has a fixed height, so this is what
+   keeps a long name that climbs higher (e.g. "Shizuru the Summer Chaser"
+   on three lines on phones) readable on pale artwork, while short names
+   leave the artwork almost untouched. */
+.tier-card-name::before{
+  content:''; position:absolute; z-index:-1;
+  left: calc(-1 * var(--character-name-inset)); right: calc(-1 * var(--character-name-inset));
+  bottom: calc(-1 * var(--character-card-name-padding));
+  top: calc(-1 * var(--character-card-name-fade));
+  background: linear-gradient(to bottom, rgba(0,0,0,0), var(--character-card-name-backing) var(--character-card-name-fade));
+  pointer-events: none;
+}
+/* Tier diamond, centred on the same line as the badge opposite it. */
 .tier-card-grade{
-  position:absolute; top:7px; left:7px; z-index:2;
-  width:9px; height:9px; border-radius:2.5px; transform:rotate(45deg);
-  box-shadow: 0 0 0 2px rgba(0,0,0,.35);
+  position:absolute; z-index:2;
+  width: var(--character-card-diamond-size); height: var(--character-card-diamond-size);
+  top: calc(var(--character-card-marker-center) - var(--character-card-border-width) - var(--character-card-diamond-size) / 2);
+  left: calc(var(--character-card-marker-center) - var(--character-card-border-width) - var(--character-card-diamond-size) / 2);
+  border-radius: 2px; transform: rotate(45deg);
+  background: var(--card-tier-color);
+  /* Dark edge and a soft shadow keep it visible on bright artwork. */
+  box-shadow: 0 0 0 1.5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45);
 }
 .tier-empty{
   color: var(--ink-faint);
@@ -1010,6 +1096,14 @@ tbody tr:last-child td{ border-bottom:none; }
     --tier-letter-size: 1.5rem;
     --character-card-width: 80px;
     --character-card-gap: 6px;
+    /* Smaller badges and diamond on the smaller cards; corners stay
+       concentric (4px inset + 4px badge corners = 8px). */
+    --character-card-marker-center: 11.5px;    /* 4px inset + half of a 15px badge */
+    --character-card-diamond-size: 8px;
+    --character-card-badge-size: var(--font-size-2xs);
+    --character-card-badge-padding: 2px 5px;
+    --character-card-overlay-height: 45%;
+    --character-card-name-padding: 6px;
   }
   .tier-plaque small{ font-size: 0.5625rem; }
 }
@@ -1110,36 +1204,29 @@ tbody tr:last-child td{ border-bottom:none; }
   font-size: var(--font-size-xs); line-height: var(--line-height-badge);
   letter-spacing: var(--letter-spacing-badge);
 }
-/* On card art: a solid fill with a shadow, so it stands out on any
-   image in both themes. */
-.tier-card-breakpoint{
-  position:absolute; top:6px; right:6px; z-index:2;
-  /* 13px rather than 12px: it sits on character art and has to read at
-     a glance. */
+/* Badges on card art (awaken level on High Awaken, "PROV." on A0):
+   same size, corner and position, a solid fill with a thin dark edge
+   and a small shadow so they read on any artwork in both themes. */
+.tier-card-breakpoint, .tier-card-provisional{
+  position:absolute; z-index:2;
+  top: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+  right: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
   font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-badge); line-height: 1;
+  font-size: var(--character-card-badge-size); line-height: 1;
   letter-spacing: var(--letter-spacing-badge);
-  color: var(--awaken-ink); background: var(--awaken-bg);
-  /* Card radius 4px minus the 7px inset (6px + 1px border) is below
-     zero: soft 2px. */
-  border-radius: 2px; padding: 5px 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  border-radius: var(--character-card-badge-radius);
+  padding: var(--character-card-badge-padding);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.45);
 }
-/* Smaller badge on the smaller mobile cards. */
-@media (max-width: 767px){
-  .tier-card-breakpoint{ top: 5px; right: 5px; font-size: var(--font-size-xs); padding: 4px 6px; }
-}
-.tier-card-provisional{
-  position:absolute; top:7px; right:7px; z-index:2;
-  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-2xs); letter-spacing: var(--letter-spacing-badge);
-  color: var(--plaque-ink); background: var(--s-vivid); border-radius:2px; padding:2px 6px;
-  cursor: default;
-}
-.tier-card.is-provisional{ border-style: dashed; }
+.tier-card-breakpoint{ color: var(--awaken-ink); background: var(--awaken-bg); }
+.tier-card-provisional{ color: var(--plaque-ink); background: var(--s-vivid); cursor: default; }
+/* Collab mark: on the top line, just right of the tier diamond. */
 .tier-card-collab{
-  position:absolute; bottom:26px; right:6px; z-index:2;
-  color:#fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7));
+  position:absolute; z-index:2;
+  top: calc(var(--character-card-marker-center) - var(--character-card-border-width) - 5px);
+  left: calc(var(--character-card-marker-center) * 2 - var(--character-card-border-width));
+  color: var(--character-card-name-color);
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.8)) drop-shadow(0 1px 2px rgba(0,0,0,.7));
   cursor: default; line-height: 0;
 }
 .tier-card-collab .icon{ width:16px; height:10px; }

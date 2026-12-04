@@ -25,7 +25,7 @@ class TierBoardView {
     return buckets;
   }
 
-  renderChip(entry, grade){
+  renderChip(entry){
     const character = entry.character;
     const artSrc = this.imageResolver.getHalfBodyArtSrc(character);
     const initial = this.imageResolver.getInitial(character);
@@ -40,10 +40,12 @@ class TierBoardView {
     const collabIcon = character.isCollab
       ? `<span class="tier-card-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
       : '';
+    // The tier diamond takes its colour from the row (--card-tier-color
+    // in style.css), as does the card border.
     return `
       <div class="tier-card${provisionalClass}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
         <img class="tier-card-img" src="${escapeHtml(artSrc)}" alt="" data-initial="${escapeHtml(initial)}">
-        <span class="tier-card-grade" style="background:var(${GRADE_TO_COLOR_VAR[grade]})"></span>
+        <span class="tier-card-grade"></span>
         ${breakpointBadge}
         ${provisionalBadge}
         ${collabIcon}
@@ -58,7 +60,7 @@ class TierBoardView {
     const isEmpty = entries.length === 0;
     const chipsHtml = isEmpty
       ? `<span class="tier-empty">${escapeHtml(t('tierList.emptyTier'))}</span>`
-      : entries.map(entry => this.renderChip(entry, grade)).join('');
+      : entries.map(entry => this.renderChip(entry)).join('');
     return `
     <div class="tier-row" data-tier="${grade}">
       <div class="tier-plaque">${grade}<small>${escapeHtml(t('shared.tier'))}</small></div>
