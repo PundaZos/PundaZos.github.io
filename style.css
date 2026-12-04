@@ -1,37 +1,53 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root{
-  --bg:        #121212;
-  --panel:     #1A1A1A;
-  --panel-2:   #202020;
-  --line:      #333333;
-  --ink:       #F2F2F0;
-  --ink-dim:   #A3A19E;
-  --ink-faint: #706E6B;
+  /* Night theme: Industrial Minimalism. Surfaces step up in brightness
+     from the page (darkest) to panels, then interactive controls, then
+     hover. */
+  --bg:            #101114; /* page background (darkest)                 */
+  --panel:         #191B20; /* content panels and the navigation bar     */
+  --panel-end:     #191B20; /* bottom of the panel fill (flat at night)  */
+  --panel-2:       #24272E; /* raised areas inside panels: home cards,
+                               expanded character details               */
+  --surface:       #24272E; /* interactive controls at rest: search,
+                               mode switch, settings controls, tags      */
+  --surface-hover: #2C3038; /* hover surfaces                            */
+  --line:          #32353D; /* borders and dividers                      */
+  --ink:           #EAECEF; /* primary text                              */
+  --ink-dim:       #A0A6B0; /* secondary text: descriptions, reviews     */
+  --ink-faint:     #9197A2; /* tertiary text: column headers, labels,
+                               placeholders (>= 4.5:1 on every surface)  */
 
-  --s: #F0A63C;
-  --a: #B98CE8;
-  --b: #6FB8E8;
-  --c: #7FC98F;
-  --d: #8A8698;
+  /* Solid tier colours: tier plaques, overall tier badges, legend and
+     card diamonds. */
+  --s-vivid: #F2AD48;
+  --a-vivid: #BC91E6;
+  --b-vivid: #75B9E4;
+  --c-vivid: #83C99C;
+  --d-vivid: #91909F;
 
-  /* Fixed, vivid tier colors — stay bright in both day and night mode.
-     Used for the solid tier plaques / overall badges. */
-  --s-vivid: #F0A63C;
-  --a-vivid: #B98CE8;
-  --b-vivid: #6FB8E8;
-  --c-vivid: #7FC98F;
-  --d-vivid: #8A8698;
+  /* Text on the tinted rating badges. Same hues; A and D are a shade
+     lighter so they stay above 4.5:1 on their tint. */
+  --s: #F2AD48;
+  --a: #C7A3EC;
+  --b: #75B9E4;
+  --c: #83C99C;
+  --d: #ADACBA;
+
+  /* Tinted rating badges: a wash and an edge of the solid tier colour. */
+  --tint-fill: 16%;
+  --tint-edge: 40%;
 
   --plaque-ink: #16131F;
 
-  --bg-glow:  #1D1D1D;
+  --bg-glow:  #15171B;
   --h1-g1:    #FFFFFF;
-  --h1-g2:    #D6D4D0;
-  --h1-g3:    #8C8A86;
-  --row-hover: rgba(255,255,255,0.03);
-  --accent:   #F2F2F0;
-  --accent-soft: rgba(255,255,255,.16);
+  --h1-g2:    #D5D8DE;
+  --h1-g3:    #8F95A0;
+  --row-hover: #24272E;
+  --row-expanded: #24272E;
+  --accent:   #EAECEF;
+  --accent-soft: rgba(234,236,239,.16);
 
   color-scheme: dark;
 }
@@ -45,11 +61,22 @@
   --ink-dim:   #5F5D59;
   --ink-faint: #8C8A85;
 
+  --panel-end: #F0EFEC;
+  --surface:   #F5F4F2;
+  --surface-hover: #F0EFEC;
+
   --s: #B87418;
   --a: #7A4FC2;
   --b: #206FA8;
   --c: #2F8A4C;
   --d: #6B6478;
+
+  /* The Day theme keeps its original tier colours. */
+  --s-vivid: #F0A63C;
+  --a-vivid: #B98CE8;
+  --b-vivid: #6FB8E8;
+  --c-vivid: #7FC98F;
+  --d-vivid: #8A8698;
 
   --plaque-ink: #16131F;
 
@@ -58,6 +85,7 @@
   --h1-g2:    #3D3B38;
   --h1-g3:    #706E69;
   --row-hover: rgba(0,0,0,0.02);
+  --row-expanded: transparent;
   --accent:   #1C1B19;
   --accent-soft: rgba(0,0,0,.1);
 
@@ -122,7 +150,7 @@ body::before{
   background: none; -webkit-appearance:none; appearance:none;
   line-height: normal;
 }
-.topbar-tab:hover{ color: var(--ink); background: var(--panel-2); }
+.topbar-tab:hover{ color: var(--ink); background: var(--surface-hover); }
 .topbar-tab.active{ color: var(--bg); background: var(--ink); }
 
 @media (max-width: 560px){
@@ -264,7 +292,7 @@ h1{
   /* The settings panel is 12px and these sit 15px inside its corner,
      so 12 - 15 < 0: soft 4px edge (matches the tier cards). */
   padding: 0 8px 0 12px; border-radius: 4px;
-  background: var(--bg); border: 1px solid var(--line); color: var(--ink-dim);
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim);
   font-family:'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -345,7 +373,7 @@ label.settings-row{ cursor: pointer; }
 }
 
 .panel{
-  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  background: linear-gradient(180deg, var(--panel), var(--panel-end));
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 22px 22px 26px;
@@ -406,7 +434,7 @@ h2{
   width: 15px; height: 15px; color: var(--ink-faint); pointer-events:none;
 }
 #searchInput{
-  background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
   padding: 8px 12px 8px 32px; border-radius: 9px; font-family:'Manrope';
   font-size: 14.5px; width: 210px;
 }
@@ -466,6 +494,7 @@ tbody tr:last-child td{ border-bottom:none; }
   color: var(--ink-dim); background: var(--panel-2);
 }
 .char-row{ cursor: pointer; }
+.char-row.expanded{ background: var(--row-expanded); }
 .char-row:hover{ background: var(--row-hover); }
 .char-chevron{
   display:inline-flex; align-items:center; justify-content:center;
@@ -490,7 +519,7 @@ tbody tr:last-child td{ border-bottom:none; }
 .grade-badge{ width: 30px; border: 1px solid transparent; }
 .level-badge{
   min-width: 30px; padding: 0 9px; box-sizing:border-box;
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink-dim);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-dim);
 }
 
 .char-detail-row td{ padding: 0; border-bottom: 1px solid var(--line); }
@@ -511,11 +540,17 @@ tbody tr:last-child td{ border-bottom:none; }
   .char-detail{ grid-template-columns: 1fr; }
 }
 
-[data-grade="S"]{ background-color: rgba(240,166,60,.16); color: var(--s); border-color: rgba(240,166,60,.4);}
-[data-grade="A"]{ background-color: rgba(185,140,232,.16); color: var(--a); border-color: rgba(185,140,232,.4);}
-[data-grade="B"]{ background-color: rgba(111,184,232,.16); color: var(--b); border-color: rgba(111,184,232,.4);}
-[data-grade="C"]{ background-color: rgba(127,201,143,.16); color: var(--c); border-color: rgba(127,201,143,.4);}
-[data-grade="D"]{ background-color: rgba(138,134,152,.18); color: var(--d); border-color: rgba(138,134,152,.4);}
+/* Tinted rating badges: a wash and an edge of the solid tier colour,
+   with the tier text colour on top. */
+[data-grade="S"]{ --tier: var(--s-vivid); color: var(--s); }
+[data-grade="A"]{ --tier: var(--a-vivid); color: var(--a); }
+[data-grade="B"]{ --tier: var(--b-vivid); color: var(--b); }
+[data-grade="C"]{ --tier: var(--c-vivid); color: var(--c); }
+[data-grade="D"]{ --tier: var(--d-vivid); color: var(--d); --tint-fill: 18%; }
+[data-grade]{
+  background-color: color-mix(in srgb, var(--tier) var(--tint-fill), transparent);
+  border-color: color-mix(in srgb, var(--tier) var(--tint-edge), transparent);
+}
 
 .overall-badge{
   width: 34px; font-size: 14.5px; color: var(--plaque-ink); border:none;
@@ -643,7 +678,7 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 .chip-tooltip .tt-badge-level{
   width:auto; padding: 0 8px;
-  background: var(--bg); color: var(--ink-dim); border-color: var(--line);
+  background: var(--surface); color: var(--ink-dim); border-color: var(--line);
 }
 
 /* ============================================================
@@ -651,7 +686,7 @@ tbody tr:last-child td{ border-bottom:none; }
    ============================================================ */
 .mode-switch{
   display:inline-flex; gap:4px; padding:4px;
-  background: var(--bg); border:1px solid var(--line); border-radius:999px;
+  background: var(--surface); border:1px solid var(--line); border-radius:999px;
   margin: 4px 0 16px;
 }
 .mode-switch-btn{
@@ -661,6 +696,11 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 .mode-switch-btn:hover{ color: var(--ink); }
 .mode-switch-btn.active{ background: var(--ink); color: var(--bg); }
+/* Night theme: hovered controls step up to the hover surface. The Day
+   theme keeps its original hover (text colour only). */
+:root:not([data-theme="light"]) .mode-switch-btn:not(.active):hover,
+:root:not([data-theme="light"]) .settings-row:hover .settings-control,
+:root:not([data-theme="light"]) .settings-control:hover{ background: var(--surface-hover); }
 
 .mode-explainer{
   font-size:14px; color:var(--ink-dim); line-height:1.6; margin: 0 0 16px; max-width:none;
