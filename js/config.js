@@ -99,11 +99,15 @@ const MODE_CONFIG = {
   a0: {
     tierLabelKey: 'shared.tierLabelA0',
     fields: A0_RATING_FIELDS,
-    explainerKey: 'explainer.a0'
+    explainerKey: 'explainer.a0',
+    tierListCodeKey: 'section.tierListA0',
+    charactersCodeKey: 'section.charactersA0'
   },
   highAwaken: {
     tierLabelKey: 'shared.tierLabelHighAwaken',
     fields: HIGH_AWAKEN_RATING_FIELDS,
-    explainerKey: 'explainer.highAwaken'
+    explainerKey: 'explainer.highAwaken',
+    tierListCodeKey: 'section.tierListHighAwaken',
+    charactersCodeKey: 'section.charactersHighAwaken'
   }
 };

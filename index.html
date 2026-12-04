@@ -66,6 +66,8 @@
 
     <!-- 1. Hero -->
     <header class="home-hero">
+      <!-- Decorative page code (Task 9); the heading below names the page. -->
+      <p class="section-code home-code" aria-hidden="true"><span class="section-code-text" data-i18n="section.home">01 / Overview</span></p>
       <p class="home-eyebrow" data-i18n="home.heroEyebrow">Community Character Investment Guide</p>
       <h1 class="home-title">
         <span class="home-title-line" data-i18n="home.heroGame">Resonance Solstice</span>
@@ -73,6 +75,7 @@
       </h1>
       <p class="home-tagline" data-i18n="home.heroTagline">Pull smarter. Invest efficiently. Build better teams.</p>
       <p class="home-lead" data-i18n="home.heroLead"></p>
+      <div class="rail-divider is-track home-hero-rail" aria-hidden="true"></div>
     </header>
 
     <!-- 2. Tier list entry cards. Each is a real link to the tier list
@@ -128,6 +131,7 @@
 
     <!-- 6. Disclaimer -->
     <section class="home-section home-note" aria-labelledby="homeNoteTitle">
+      <div class="rail-divider home-note-rail" aria-hidden="true"></div>
       <h2 class="home-subheading" id="homeNoteTitle" data-i18n="home.lastWordsTitle">Last Words</h2>
       <p class="home-copy" data-i18n="home.lastWords"></p>
     </section>
@@ -135,6 +139,7 @@
 
   <section class="panel tab-panel" id="tier-list-section">
     <div class="tier-intro">
+      <p class="section-code" id="tierListSectionCode" aria-hidden="true"><span class="section-code-text"></span></p>
       <h1 id="tierListTitle" tabindex="-1" data-i18n="tierList.title">Gacha Recommendation Tier List</h1>
       <div class="mode-switch" data-scope="tier-list" id="tierListModeSwitch">
         <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="a0" data-i18n="shared.modeA0Full">A0 Tier List</button>
@@ -152,6 +157,7 @@
   </section>
 
   <section class="panel tab-panel" id="characters-section">
+    <p class="section-code" id="charactersSectionCode" aria-hidden="true"><span class="section-code-text"></span></p>
     <h2 data-i18n="characters.title">Characters</h2>
     <div class="mode-switch" data-scope="characters" id="charactersModeSwitch">
       <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="a0" data-i18n="shared.modeA0Short">A0</button>
@@ -197,6 +203,22 @@
   </section>
 
 </div>
+
+<!-- Compact footer: what the site is, nothing more (no links or credits
+     beyond what the site already states). -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p class="site-footer-brand">
+      <span class="brand-primary" data-i18n="nav.brandGame">Resonance Solstice</span>
+      <span class="brand-secondary" data-i18n="nav.brand">Gacha Tier List</span>
+    </p>
+    <p class="site-footer-note">
+      <span data-i18n="footer.fanMade">Fan-made community reference</span>
+      <span class="site-footer-sep" aria-hidden="true">/</span>
+      <span data-i18n="footer.purpose">Character investment and gacha recommendations</span>
+    </p>
+  </div>
+</footer>
 
 <div class="chip-tooltip" id="chipTooltip" role="tooltip"></div>
 

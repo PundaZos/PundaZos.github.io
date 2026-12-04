@@ -262,6 +262,15 @@ class GachaTierListApp {
 
   // Replays a short fade on the content that changed with the list, so
   // a switch reads as a change of view (opacity only; nothing moves).
+  // The small page code above a list's heading ("02 / Advanced
+  // Investment"). The page's data-mode picks its decorative accent:
+  // gold for A0, blue for High Awaken.
+  renderSectionCode(elementId, key, mode){
+    const element = document.getElementById(elementId);
+    element.closest('.tab-panel').dataset.mode = mode;
+    element.querySelector('.section-code-text').textContent = t(key);
+  }
+
   playFade(element){
     element.classList.remove('is-view-entering');
     void element.offsetWidth;
@@ -273,6 +282,7 @@ class GachaTierListApp {
     if (this.renderedTierListMode && this.renderedTierListMode !== mode) this.playFade(document.getElementById('tierBoard'));
     this.renderedTierListMode = mode;
     document.getElementById('tierListModeExplainer').textContent = t(config.explainerKey);
+    this.renderSectionCode('tierListSectionCode', config.tierListCodeKey, mode);
     this.tierListUpdatedView.setMode(mode);
     this.tierListUpdatedView.render();
     this.tierDefinitionsView.setMode(mode);
@@ -294,6 +304,7 @@ class GachaTierListApp {
     if (this.renderedCharactersMode && this.renderedCharactersMode !== mode) this.playFade(document.getElementById('charactersTableWrap'));
     this.renderedCharactersMode = mode;
     document.getElementById('charactersModeExplainer').textContent = t(config.explainerKey);
+    this.renderSectionCode('charactersSectionCode', config.charactersCodeKey, mode);
     this.charactersUpdatedView.setMode(mode);
     this.charactersUpdatedView.render();
     this.charactersDefinitionsView.setMode(mode);
