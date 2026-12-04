@@ -2111,8 +2111,9 @@ body::after{
     linear-gradient(var(--ink-faint), var(--ink-faint)) 0 0 / 100% 1px no-repeat,
     linear-gradient(var(--ink-faint), var(--ink-faint)) 0 100% / 100% 1px no-repeat,
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink-faint) 55%, transparent) 0 1px, transparent 1px var(--industrial-track-sleeper-spacing));
-  -webkit-mask-image: linear-gradient(90deg, #000, #000 70%, transparent);
-          mask-image: linear-gradient(90deg, #000, #000 70%, transparent);
+  /* Fades out at both ends, like the other dividers. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
 .site-footer-inner{
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
