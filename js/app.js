@@ -54,8 +54,15 @@ class GachaTierListApp {
         count: document.getElementById('charactersCount')
       },
       this.characterRepository, this.imageResolver, this.characterQuery,
+      new CharacterReviewView(this.characterRepository, this.imageResolver),
       () => this.characterToolbarController.reset()
     );
+    // A review panel's "View A0 Evaluation" / High Awaken links switch
+    // the Characters page to that list, the same way the selector does.
+    this.characterTableView.onModeChangeRequested = mode => {
+      this.charactersModeSwitch.setMode(mode, { silent: true });
+      this.setCharactersMode(mode);
+    };
     this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver);
     this.cardTooltipController = new CardTooltipController(
       document.getElementById('chipTooltip'), tierBoardElement, this.characterRepository

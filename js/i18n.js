@@ -51,7 +51,6 @@ const TRANSLATIONS = {
     'shared.whatDoTheseMean': 'What do these ratings mean?',
     'shared.tierLabelA0': 'A0 Tier',
     'shared.tierLabelHighAwaken': 'High Awaken Tier',
-    'shared.review': 'Brief Summary',
     'shared.noCharactersYet': 'No characters in this list yet.',
     'shared.tier': 'TIER',
     'shared.day': 'Day',
@@ -126,7 +125,21 @@ const TRANSLATIONS = {
     'empty.filterHint': 'No characters match the selected filters. Try changing or clearing them.',
     'empty.bothHint': 'Nothing matches “{query}” with the selected filters. Try adjusting your search or filters.',
     'empty.reset': 'Reset search and filters',
-    'shared.notRated': 'Not rated'
+    'shared.notRated': 'Not rated',
+
+    // Expanded review panel (CharacterReviewView)
+    'review.ratingsTitle': 'Supporting Ratings',
+    'review.textA0': 'Character Review',
+    'review.textHighAwaken': 'Investment Review',
+    'review.missing': 'A detailed written review is not currently available.',
+    'review.otherAwakens': 'Evaluated Awakens',
+    'review.viewHighAwaken': 'High Awaken Evaluations',
+    'review.viewA0': 'View A0 Evaluation',
+    'review.current': 'Viewing',
+    'review.chipLabel': '{awaken}, {tierLabel} {grade}',
+    'review.chipFiltered': 'hidden by the current search or filters',
+    'review.filteredOut': '{name} on the {list} is hidden by your current search or filters.',
+    'review.resetAndOpen': 'Reset search and filters, then show it'
   },
   zh: {
     'nav.brand': '抽卡梯队榜',
@@ -173,7 +186,6 @@ const TRANSLATIONS = {
     'shared.whatDoTheseMean': '这些评级代表什么？',
     'shared.tierLabelA0': '0觉评级',
     'shared.tierLabelHighAwaken': '高追评级',
-    'shared.review': '简评',
     'shared.noCharactersYet': '该榜单暂无角色。',
     'shared.tier': '级',
     'shared.day': '日间',
@@ -247,7 +259,20 @@ const TRANSLATIONS = {
     'empty.filterHint': '没有角色符合所选筛选条件，请调整或清除筛选。',
     'empty.bothHint': '在所选筛选条件下没有与“{query}”匹配的角色，请调整搜索或筛选。',
     'empty.reset': '重置搜索和筛选',
-    'shared.notRated': '未评级'
+    'shared.notRated': '未评级',
+
+    'review.ratingsTitle': '辅助评分',
+    'review.textA0': '角色评价',
+    'review.textHighAwaken': '培养评价',
+    'review.missing': '暂无详细的文字评价。',
+    'review.otherAwakens': '已评觉醒',
+    'review.viewHighAwaken': '高追评价',
+    'review.viewA0': '查看0觉评价',
+    'review.current': '当前',
+    'review.chipLabel': '{awaken}，{tierLabel} {grade}',
+    'review.chipFiltered': '已被当前的搜索或筛选隐藏',
+    'review.filteredOut': '{list}中的{name}已被当前的搜索或筛选隐藏。',
+    'review.resetAndOpen': '重置搜索和筛选并显示'
   }
 };
 

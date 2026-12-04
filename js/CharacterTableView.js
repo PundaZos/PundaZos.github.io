@@ -9,9 +9,13 @@
 // Every render runs the same steps, none of which changes the data:
 //   entries for the mode → search and filters (CharacterQuery)
 //   → column sort → rows → result count.
+// An open row is followed by its evaluation panel (CharacterReviewView).
+// Links in a panel to another evaluation of the same character are
+// handled here: the target row is opened and scrolled to, or, when
+// the search or filters hide it, the panel says so instead.
 // ============================================================
 class CharacterTableView {
-  constructor(elements, characterRepository, imageResolver, query, onResetRequested){
+  constructor(elements, characterRepository, imageResolver, query, reviewView, onResetRequested){
     this.tableElement = elements.table;
     this.captionElement = elements.caption;
     this.theadElement = elements.thead;
@@ -20,10 +24,16 @@ class CharacterTableView {
     this.characterRepository = characterRepository;
     this.imageResolver = imageResolver;
     this.query = query;
+    this.reviewView = reviewView;
     this.onResetRequested = onResetRequested || function(){};
     this.onRendered = function(){};
+    // Set by the app: switch the Characters page to the other list.
+    this.onModeChangeRequested = function(){};
     this.mode = 'a0';
     this.expandedEntryIds = new Set();
+    // The panel opened by the latest action; only it plays the
+    // opening animation (every render redraws all open panels).
+    this.enteringEntryId = null;
     // direction is null while the table is in its default order
     // (name, then awaken level).
     this.sortState = { key: null, direction: null };
@@ -163,6 +173,7 @@ class CharacterTableView {
       this.expandedEntryIds.delete(entryId);
     } else {
       this.expandedEntryIds.add(entryId);
+      this.enteringEntryId = entryId;
     }
     this.render();
     // Keep keyboard focus on the row that was toggled.
@@ -176,6 +187,16 @@ class CharacterTableView {
       this.onResetRequested();
       return;
     }
+    const actionElement = event.target.closest('[data-action="open-evaluation"], [data-action="reset-and-open"]');
+    if (actionElement){
+      const { targetMode, targetEntry } = actionElement.dataset;
+      if (actionElement.dataset.action === 'reset-and-open'){
+        this.resetAndOpenEvaluation(targetMode, targetEntry);
+      } else {
+        this.openEvaluation(targetMode, targetEntry, actionElement);
+      }
+      return;
+    }
     const rowElement = event.target.closest('.char-row');
     if (!rowElement) return;
     this.toggleEntry(rowElement.dataset.entry);
@@ -187,6 +208,68 @@ class CharacterTableView {
     if (!rowElement || event.target !== rowElement) return;
     event.preventDefault();
     this.toggleEntry(rowElement.dataset.entry);
+  }
+
+  // ---------- Related evaluations ----------
+
+  // Whether the current search and filters show this evaluation on its
+  // list. Worked out once per render for both lists.
+  getVisibleIds(mode){
+    if (!this.visibleIdsByMode) this.visibleIdsByMode = {};
+    if (!this.visibleIdsByMode[mode]){
+      const entries = this.query.apply(this.characterRepository.getEntriesForMode(mode), mode);
+      this.visibleIdsByMode[mode] = new Set(entries.map(entry => entry.id));
+    }
+    return this.visibleIdsByMode[mode];
+  }
+
+  isEntryVisible(mode, entryId){
+    return this.getVisibleIds(mode).has(entryId);
+  }
+
+  // Opens another evaluation of the same character, on this list or the
+  // other one. A hidden target is never revealed by quietly clearing
+  // the visitor's search or filters: the panel explains instead.
+  openEvaluation(mode, entryId, sourceElement){
+    const target = this.characterRepository.findEntry(mode, entryId);
+    if (!target) return;
+    if (!this.isEntryVisible(mode, entryId)){
+      const panelElement = sourceElement.closest('.review-panel');
+      const noticeElement = panelElement && panelElement.querySelector('.review-notice');
+      if (noticeElement){
+        noticeElement.innerHTML = this.reviewView.renderFilteredNotice(target);
+      }
+      return;
+    }
+    if (mode !== this.mode) this.onModeChangeRequested(mode);
+    this.revealEntry(entryId);
+  }
+
+  // The visitor chose to clear the search and filters to see a hidden
+  // evaluation. Cleared on the target's list, so a High Awaken-only
+  // filter (awaken level) is cleared when that's what hides it.
+  resetAndOpenEvaluation(mode, entryId){
+    if (mode !== this.mode) this.onModeChangeRequested(mode);
+    this.onResetRequested();
+    if (this.isEntryVisible(mode, entryId)) this.revealEntry(entryId);
+  }
+
+  // Opens a row (others stay as they are), brings it under the sticky
+  // headers and moves keyboard focus to it.
+  revealEntry(entryId){
+    this.expandedEntryIds.add(entryId);
+    this.enteringEntryId = entryId;
+    this.render();
+    const rowElement = [...this.tbodyElement.querySelectorAll('.char-row')]
+      .find(row => row.dataset.entry === entryId);
+    if (!rowElement) return;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const topbarHeight = parseFloat(rootStyle.getPropertyValue('--topbar-height')) || 0;
+    const stickyHeaderHeight = this.tableElement.closest('.table-wrap.fits') ? this.theadElement.offsetHeight : 0;
+    const top = rowElement.getBoundingClientRect().top + window.scrollY - topbarHeight - stickyHeaderHeight - 8;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    rowElement.focus({ preventScroll: true });
   }
 
   renderGradeBadge(grade, className){
@@ -234,34 +317,16 @@ class CharacterTableView {
     return `<td class="${cellClass}">${this.renderGradeBadge(data[column.key], 'grade-badge')}</td>`;
   }
 
+  // The evaluation panel, in one cell across the whole row.
   renderDetailRow(entry){
-    const data = entry.data;
-    const fields = MODE_CONFIG[this.mode].fields;
-    const reviewText = getLocalizedField(data, 'review');
-    // A field only gets its own block when it has its own note that
-    // says something different from the review — otherwise it would
-    // just repeat the brief summary under a different heading.
-    const fieldBlocks = fields
-      .filter(field => {
-        const note = field.noteKey && getLocalizedField(data, field.noteKey);
-        return note && note !== reviewText;
-      })
-      .map(field => `
-      <div class="char-detail-block">
-        <h4>${escapeHtml(t(field.labelKey))}</h4>
-        <p>${escapeHtml(getLocalizedField(data, field.noteKey))}</p>
-      </div>`).join('');
-    const reviewBlock = `
-      <div class="char-detail-block">
-        <h4>${escapeHtml(t('shared.review'))}</h4>
-        <p>${escapeHtml(reviewText)}</p>
-      </div>`;
-    const columnCount = this.getColumns().length;
+    const panel = this.reviewView.render(
+      entry,
+      (mode, entryId) => this.isEntryVisible(mode, entryId),
+      { isEntering: entry.id === this.enteringEntryId }
+    );
     return `
-    <tr class="char-detail-row" data-entry="${escapeHtml(entry.id)}">
-      <td colspan="${columnCount}">
-        <div class="char-detail">${fieldBlocks}${reviewBlock}</div>
-      </td>
+    <tr class="char-detail-row" data-entry="${escapeHtml(entry.id)}" data-review-tier="${GRADE_LETTERS.includes(entry.tier) ? entry.tier : 'none'}">
+      <td colspan="${this.getColumns().length}">${panel}</td>
     </tr>`;
   }
 
@@ -271,8 +336,11 @@ class CharacterTableView {
     const isExpanded = this.expandedEntryIds.has(entry.id);
     const cells = this.getColumns().map(column => this.renderCell(entry, column)).join('');
     const classes = ['char-row', isAlt ? 'is-alt' : '', isExpanded ? 'expanded' : ''].filter(Boolean).join(' ');
+    // aria-controls only while the panel it names exists.
+    const controls = isExpanded ? ` aria-controls="${CharacterReviewView.getPanelId(entry)}"` : '';
+    const tierAttribute = GRADE_LETTERS.includes(entry.tier) ? entry.tier : 'none';
     const mainRow = `
-    <tr class="${classes}" data-entry="${escapeHtml(entry.id)}" tabindex="0" aria-expanded="${isExpanded}">
+    <tr class="${classes}" data-entry="${escapeHtml(entry.id)}" data-review-tier="${tierAttribute}" tabindex="0" aria-expanded="${isExpanded}"${controls}>
       ${cells}
     </tr>`;
     return isExpanded ? mainRow + this.renderDetailRow(entry) : mainRow;
@@ -335,7 +403,7 @@ class CharacterTableView {
     this.tbodyElement.querySelectorAll('img.char-avatar').forEach(imageElement => {
       imageElement.addEventListener('error', () => {
         const fallback = document.createElement('span');
-        fallback.className = 'char-avatar char-avatar-fallback';
+        fallback.className = `${imageElement.className} char-avatar-fallback`;
         fallback.textContent = imageElement.dataset.initial;
         imageElement.replaceWith(fallback);
       }, { once: true });
@@ -344,6 +412,7 @@ class CharacterTableView {
 
   render(){
     this.tableElement.dataset.mode = this.mode;
+    this.visibleIdsByMode = null;
     this.renderHeader();
 
     const allEntries = this.characterRepository.getEntriesForMode(this.mode);
@@ -357,6 +426,7 @@ class CharacterTableView {
         .map((entry, index) => this.renderRow(entry, index % 2 === 1)).join('');
       this.attachAvatarFallbacks();
     }
+    this.enteringEntryId = null;
     this.onRendered();
   }
 }

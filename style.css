@@ -913,7 +913,6 @@ h1.home-title{
 .char-row.expanded{ --row-bg: var(--table-row-expanded); }
 .char-row:hover{ --row-bg: var(--table-row-hover); }
 .char-row > td{ background: var(--row-bg); }
-.char-row.expanded > td:first-child{ box-shadow: inset 3px 0 0 var(--ink-faint); }
 .char-row:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Pinned character column while the table scrolls sideways. */
@@ -921,9 +920,6 @@ h1.home-title{
 .table-wrap:not(.fits) .char-table thead th.col-identity{ z-index: 3; }
 .table-wrap.is-scrolled .char-table .col-identity{
   box-shadow: 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
-}
-.table-wrap.is-scrolled .char-row.expanded > td.col-identity{
-  box-shadow: inset 3px 0 0 var(--ink-faint), 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
 }
 /* An open review and the empty-results message stay as wide as the
    visible frame instead of the whole scrolling table. */
@@ -1053,23 +1049,280 @@ h1.home-title{
   .char-name{ gap: 8px; font-size: var(--font-size-sm); }
 }
 
-.char-detail-row td, .char-table .char-detail-row td{ padding: 0; border-bottom: 1px solid var(--line); }
-.char-detail{
-  display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
-  padding: 18px 20px; background: var(--panel-2);
+/* ------------------------------------------------------------
+   Evaluation panel under an open row (CharacterReviewView).
+   The open row and its panel share one strip: the same background
+   and a bar in the tier colour down the left edge, so they read as
+   one unit. Inside it sits one card: header, supporting ratings,
+   written review, related evaluations.
+   ------------------------------------------------------------ */
+#characters-section{
+  --review-inset: 12px;            /* strip around the card            */
+  --review-panel-padding: 24px;
+  --review-panel-radius: 10px;
+  --review-section-gap: 24px;
+  --review-header-gap: 14px;
+  --review-icon-size: 60px;
+  --review-icon-radius: 8px;
+  --review-name-size: 1.1875rem;   /* 19px */
+  --review-tier-badge-width: 44px;
+  --review-tier-badge-height: 40px;
+  --review-tier-badge-size: 1.1875rem;
+  --review-stat-gap: 12px;
+  --review-stat-padding: 14px;
+  --review-stat-radius: 8px;
+  --review-stat-grade-size: 1.625rem; /* 26px */
+  --review-stat-max-width: 200px;  /* per card, so a few cards stay compact */
+  --review-text-size: var(--font-size-base);
+  --review-text-line-height: var(--line-height-relaxed); /* 1.75 */
+  --review-text-width: 72ch;       /* about 80–90 characters a line */
+  --review-paragraph-gap: 14px;
+  --review-accent-width: 3px;
+  --review-chip-radius: 8px;
 }
-.char-detail-block h4{
+/* The tier colour of the open evaluation (not data-grade, which
+   would tint the whole strip). */
+[data-review-tier]{ --review-accent: var(--ink-faint); }
+[data-review-tier="S"]{ --review-accent: var(--s-vivid); }
+[data-review-tier="A"]{ --review-accent: var(--a-vivid); }
+[data-review-tier="B"]{ --review-accent: var(--b-vivid); }
+[data-review-tier="C"]{ --review-accent: var(--c-vivid); }
+[data-review-tier="D"]{ --review-accent: var(--d-vivid); }
+.char-row.expanded > td:first-child{ box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent); }
+.table-wrap.is-scrolled .char-row.expanded > td.col-identity{
+  box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent), 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
+}
+
+.char-detail-row td, .char-table .char-detail-row td{
+  padding: 0; border-bottom: 1px solid var(--line);
+  background: var(--table-row-expanded);
+}
+.char-detail{
+  padding: 0 var(--review-inset) var(--review-inset);
+  background: var(--table-row-expanded);
+  box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent);
+  cursor: auto;
+}
+.review-panel{
+  display: flex; flex-direction: column; gap: var(--review-section-gap);
+  min-width: 0; padding: var(--review-panel-padding);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--review-panel-radius);
+}
+.review-panel.is-entering{ animation: review-enter .18s ease-out; }
+@keyframes review-enter{ from{ opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce){
+  .review-panel.is-entering{ animation: none; }
+}
+
+/* ---- Header: icon, name and role; awaken and tier on the right ---- */
+.review-header{
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 12px var(--review-header-gap);
+}
+.char-table .review-icon{
+  width: var(--review-icon-size); height: var(--review-icon-size);
+  border-radius: var(--review-icon-radius);
+}
+.review-icon.char-avatar-fallback{ font-size: var(--font-size-lg); }
+.review-identity{ flex: 1 1 120px; min-width: 0; }
+.review-name{
+  margin: 0;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--review-name-size); line-height: var(--line-height-tight);
+  letter-spacing: 0; color: var(--ink); overflow-wrap: break-word;
+}
+.review-name .char-name-collab .icon{ width: 17px; height: 11px; }
+.review-role{
+  margin: 4px 0 0;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+.review-badges{
+  display: flex; align-items: center; gap: 12px; margin-left: auto;
+}
+.char-table .review-awaken{
+  min-width: 42px; height: 30px; padding: 0 9px;
+  font-size: var(--font-size-badge);
+}
+.review-verdict{ display: flex; align-items: center; gap: 10px; }
+.review-verdict-text{
+  display: flex; flex-direction: column; align-items: flex-end; text-align: right;
+  gap: 2px;
+}
+.review-verdict-label{
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.review-verdict-meaning{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink);
+}
+.review-verdict-prov{
+  margin-left: 6px;
+  font-family: var(--font-mono); font-size: var(--font-size-2xs); color: var(--ink-dim);
+}
+.char-table .review-tier-badge{
+  width: var(--review-tier-badge-width); height: var(--review-tier-badge-height);
+  font-size: var(--review-tier-badge-size); border-radius: var(--rating-badge-radius);
+}
+
+/* ---- Section headings: small caps label, then a hairline ---- */
+.review-section{ min-width: 0; }
+.review-section-title{
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 12px;
   font-family: var(--font-body); font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-xs); line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
-  color: var(--ink-faint); margin: 0 0 8px;
+  color: var(--ink-dim);
 }
-.char-detail-block p{
-  font-size: var(--font-size-sm); line-height: var(--line-height-review); color: var(--ink-dim); margin: 0;
-  max-width: 720px;
+.review-section-title::after{
+  content: ''; flex: 1 1 auto; height: 1px; background: var(--line);
 }
-@media (max-width: 720px){
-  .char-detail{ grid-template-columns: 1fr; }
+
+/* ---- Supporting ratings: neutral cards, coloured letters ---- */
+.review-stats{
+  display: grid; gap: var(--review-stat-gap); margin: 0;
+  grid-template-columns: repeat(var(--review-stat-count, 4), minmax(0, 1fr));
+  max-width: calc(var(--review-stat-count, 4) * var(--review-stat-max-width));
+}
+.review-stat{
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  min-width: 0; padding: var(--review-stat-padding);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--review-stat-radius);
+}
+.review-stat-label{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+.review-stat-value{
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0;
+}
+.review-stat .review-stat-grade{
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--review-stat-grade-size); line-height: 1;
+  background: none; border: none;
+}
+.review-stat.is-unrated .review-stat-grade{ color: var(--ink-faint); }
+.review-stat-meaning{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+/* Day theme: the tier colours a step darker on the pale cards. */
+[data-theme="light"] .review-stat .review-stat-grade[data-grade]{
+  color: color-mix(in srgb, var(--grade-ink) var(--grade-ink-depth, 88%), #000);
+}
+[data-theme="light"] .review-stat .review-stat-grade[data-grade="S"]{ --grade-ink-depth: 72%; }
+[data-theme="light"] .review-stat .review-stat-grade[data-grade="C"]{ --grade-ink-depth: 80%; }
+
+/* ---- Written review, exactly as stored ---- */
+.review-text p{
+  margin: 0 0 var(--review-paragraph-gap); max-width: var(--review-text-width);
+  font-family: var(--font-body); font-weight: var(--font-weight-regular);
+  font-size: var(--review-text-size); line-height: var(--review-text-line-height);
+  color: var(--ink-dim);
+}
+.review-text p:last-child{ margin-bottom: 0; }
+.review-missing{
+  margin: 0;
+  font-size: var(--font-size-sm); line-height: var(--line-height-normal); color: var(--ink-dim);
+}
+.review-note{ margin-top: 20px; }
+.review-note-title{
+  margin: 0 0 6px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-badge); line-height: var(--line-height-heading);
+  color: var(--ink);
+}
+
+/* ---- Related evaluations: other awaken levels, the other list ---- */
+.review-related-group + .review-related-group{ margin-top: 16px; }
+.review-chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+/* 4px padding inside an 8px chip: inner corners 8 - 4 = 4px. */
+.review-chip, .review-link{
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 36px; padding: 4px; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: var(--review-chip-radius);
+  background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: 1;
+}
+.char-table .review-chip .awaken-badge{ height: 26px; border-radius: 4px; }
+.char-table .review-chip .grade-badge{ width: 26px; height: 26px; border-radius: 4px; }
+button.review-chip, .review-link{ cursor: pointer; }
+button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); background: var(--surface-hover); }
+.review-chip:focus-visible, .review-link:focus-visible, .review-notice-button:focus-visible{
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.review-chip.is-current{
+  border-color: var(--ink-dim); background: transparent; padding-right: 10px; cursor: default;
+}
+.review-chip-note{ margin-left: 4px; font-size: var(--font-size-xs); color: var(--ink-dim); }
+/* Hidden by the search or filters: still offered, marked dashed. */
+.review-chip.is-filtered, .review-link.is-filtered{ border-style: dashed; border-color: var(--ink-faint); }
+.review-link{ gap: 8px; padding: 0 12px; }
+.review-link .icon{ width: 14px; height: 14px; }
+
+.review-notice-body{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--review-chip-radius);
+  background: var(--surface);
+}
+.review-notice-text{
+  flex: 1 1 240px; margin: 0;
+  font-size: var(--font-size-badge); line-height: var(--line-height-normal); color: var(--ink);
+}
+.review-notice-button{
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); cursor: pointer;
+}
+.review-notice-button:hover{ border-color: var(--ink-faint); }
+
+@media (max-width: 1023px){
+  #characters-section{
+    --review-panel-padding: 20px;
+    --review-section-gap: 20px;
+  }
+}
+@media (max-width: 640px){
+  #characters-section{
+    --review-inset: 8px;
+    --review-panel-padding: 14px;
+    --review-section-gap: 20px;
+    --review-header-gap: 12px;
+    --review-icon-size: 48px;
+    --review-name-size: 1.0625rem; /* 17px */
+    --review-tier-badge-width: 40px;
+    --review-tier-badge-height: 36px;
+    --review-tier-badge-size: var(--font-size-subheading);
+    --review-stat-gap: 10px;
+    --review-stat-padding: 12px;
+    --review-stat-grade-size: 1.5rem;
+    --review-text-size: var(--font-size-sm);
+  }
+  /* The awaken and tier move under the name, starting on the left. */
+  .review-badges{ flex: 1 1 100%; margin-left: 0; }
+  .review-verdict-text{ order: 1; align-items: flex-start; text-align: left; }
+  .review-stats{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+}
+/* Very narrow: one card per line, label on the left and the grade
+   on the right, so four ratings still take little height. */
+@media (max-width: 359px){
+  #characters-section{ --review-panel-padding: 12px; --review-stat-grade-size: 1.375rem; }
+  .review-stats{ grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .review-stat{ flex-direction: row; align-items: center; padding: 8px 12px; }
+  .review-stat-value{ flex-wrap: nowrap; }
 }
 
 /* Tinted rating badges: a wash and an edge of the solid tier colour,
