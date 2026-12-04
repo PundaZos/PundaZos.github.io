@@ -38,7 +38,7 @@ class TierBoardView {
       ? `<span class="tier-card-provisional" title="${escapeHtml(t('shared.provisionalTitle'))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
       : '';
     const collabIcon = character.isCollab
-      ? `<span class="tier-card-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON_SVG}</span>`
+      ? `<span class="tier-card-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
       : '';
     return `
       <div class="tier-card${provisionalClass}" tabindex="0" data-entry="${escapeHtml(entry.id)}">

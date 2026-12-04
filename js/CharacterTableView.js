@@ -142,11 +142,11 @@ class CharacterTableView {
       const avatarSrc = this.imageResolver.getClosedUpIconSrc(character);
       const initial = this.imageResolver.getInitial(character);
       const collabIcon = character.isCollab
-        ? `<span class="char-name-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON_SVG}</span>`
+        ? `<span class="char-name-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
         : '';
       return `<td><div class="char-name">
         <img class="char-avatar" src="${escapeHtml(avatarSrc)}" alt="" data-initial="${escapeHtml(initial)}">
-        <span class="char-chevron">${CHEVRON_SVG}</span>${escapeHtml(getDisplayName(character))}${collabIcon}
+        <span class="char-chevron">${CHEVRON_ICON}</span>${escapeHtml(getDisplayName(character))}${collabIcon}
       </div></td>`;
     }
     if (column.key === 'role'){
