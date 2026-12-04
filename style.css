@@ -1319,6 +1319,10 @@ h1.home-title{
   font-size: var(--font-size-xs); line-height: var(--line-height-tight);
   color: var(--ink-dim);
 }
+.review-stat-meaning .rating-icon{
+  display: inline-block; width: 1.25em; height: 1.25em;
+  margin-left: 4px; vertical-align: -0.3em;
+}
 /* Day theme: the tier colours a step darker on the pale cards. */
 [data-theme="light"] .review-stat .review-stat-grade[data-grade]{
   color: color-mix(in srgb, var(--grade-ink) var(--grade-ink-depth, 88%), #000);

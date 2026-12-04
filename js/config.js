@@ -60,7 +60,13 @@ const GRADE_MEANING_KEY = {
 // What a single supporting rating means (Damage / Buffs: A = Strong).
 // A separate scale: it describes strength, not whether to pull.
 const RATING_MEANING_KEY = {
-  S: 'rating.superStrong', A: 'rating.strong', B: 'rating.average', C: 'rating.weak', D: 'rating.superWeak'
+  S: 'rating.superStrong', A: 'rating.strong', B: 'rating.average', C: 'rating.weak', D: 'rating.bricked'
+};
+
+// A small picture shown after a rating's meaning, only in the languages
+// listed (the English "Bricked" gets a brick; the Chinese wording has none).
+const RATING_ICON = {
+  D: { src: 'db/icons/brick.png', languages: ['en'] }
 };
 
 // A0 system: "is this character worth obtaining at their first copy?"

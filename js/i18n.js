@@ -85,7 +85,7 @@ const TRANSLATIONS = {
     'rating.strong': 'Strong',
     'rating.average': 'Average',
     'rating.weak': 'Weak',
-    'rating.superWeak': 'Super Weak',
+    'rating.bricked': 'Bricked',
 
     'field.content': 'Overall Evaluation',
     'field.versatility': 'Versatility',
@@ -234,7 +234,7 @@ const TRANSLATIONS = {
     'rating.strong': '强',
     'rating.average': '一般',
     'rating.weak': '弱',
-    'rating.superWeak': '超弱',
+    'rating.bricked': '超弱',
 
     'field.content': '整体评价',
     'field.versatility': '泛用',

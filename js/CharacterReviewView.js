@@ -109,6 +109,14 @@ class CharacterReviewView {
 
   // ---------- Supporting ratings ----------
 
+  // The picture after a rating's meaning (RATING_ICON), if this grade has
+  // one in the current language. Decorative: the word says it already.
+  ratingIconHtml(grade){
+    const icon = RATING_ICON[grade];
+    if (!icon || !icon.languages.includes(currentLanguage)) return '';
+    return `<img class="rating-icon" src="${escapeHtml(icon.src)}" alt="" width="16" height="16">`;
+  }
+
   renderRatings(entry){
     const fields = MODE_CONFIG[entry.mode].fields;
     const cards = fields.map(field => {
@@ -125,7 +133,7 @@ class CharacterReviewView {
       return `
         <div class="review-stat">
           <dt class="review-stat-label">${label}</dt>
-          <dd class="review-stat-value"><span class="review-stat-grade" data-grade="${grade}">${grade}</span><span class="review-stat-meaning">${escapeHtml(t(RATING_MEANING_KEY[grade]))}</span></dd>
+          <dd class="review-stat-value"><span class="review-stat-grade" data-grade="${grade}">${grade}</span><span class="review-stat-meaning">${escapeHtml(t(RATING_MEANING_KEY[grade]))}${this.ratingIconHtml(grade)}</span></dd>
         </div>`;
     }).join('');
     return `
