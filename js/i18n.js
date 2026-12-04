@@ -147,6 +147,7 @@ const TRANSLATIONS = {
     'empty.bothHint': 'Nothing matches “{query}” with the selected filters. Try adjusting your search or filters.',
     'empty.reset': 'Reset search and filters',
     'shared.notRated': 'Not rated',
+    'tooltip.performanceTitle': 'Performance Evaluation',
 
     // Expanded review panel (CharacterReviewView)
     'review.ratingsTitle': 'Supporting Ratings',
@@ -302,6 +303,7 @@ const TRANSLATIONS = {
     'empty.bothHint': '在所选筛选条件下没有与“{query}”匹配的角色，请调整搜索或筛选。',
     'empty.reset': '重置搜索和筛选',
     'shared.notRated': '未评级',
+    'tooltip.performanceTitle': '表现评价',
 
     'review.ratingsTitle': '辅助评分',
     'review.textA0': '角色评价',

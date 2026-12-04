@@ -1119,7 +1119,7 @@ h1.home-title{
 }
 [data-theme="light"] .char-table .grade-badge[data-grade="S"]{ --grade-ink-depth: 72%; }
 [data-theme="light"] .char-table .grade-badge[data-grade="C"]{ --grade-ink-depth: 80%; }
-.grade-badge.is-unrated, .overall-badge.is-unrated, .chip-tooltip .tt-badge.is-unrated{
+.grade-badge.is-unrated, .overall-badge.is-unrated{
   color: var(--ink-faint); background: none; border: 1px dashed var(--line);
 }
 /* ---- No results ---- */
@@ -1727,47 +1727,180 @@ button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); ba
   .panel{ padding: 16px 14px 20px; }
 }
 
+/* ============================================================
+   Character tooltip — a compact evaluation card:
+   identity (icon, name, role, awaken) → the list's overall tier
+   (the author's verdict, solid badge) → the supporting ratings
+   (tinted badges). A 2px top accent in the overall tier's colour.
+   ============================================================ */
 .chip-tooltip{
-  position: fixed; z-index: var(--z-tooltip); display:none;
-  background: var(--panel); border: 1px solid var(--line);
-  /* Concentric with the 5px badges in its corners:
-     5px + 12px padding + 1px border = 18px. */
-  border-radius: 18px; padding: 12px;
-  box-shadow: 0 10px 28px rgba(0,0,0,.28);
-  pointer-events: none; min-width: 168px; max-width: 260px;
+  --tooltip-width-min: 220px;
+  --tooltip-width-preferred: 260px;
+  --tooltip-width-max: 300px;
+  --tooltip-viewport-margin: 12px;
+  --tooltip-padding: 14px;
+  /* Concentric with the 5px rating badge in the bottom-right corner:
+     5px + 14px padding + 1px border = 20px. */
+  --tooltip-radius: 20px;
+  --tooltip-section-gap: 12px;
+  --tooltip-row-gap: 6px;
+  --tooltip-header-gap: 10px;
+  --tooltip-icon-size: 40px;
+  --tooltip-icon-radius: 6px;
+  --tooltip-primary-badge-size: 36px;
+  --tooltip-primary-badge-radius: 6px;
+  --tooltip-secondary-badge-width: 26px;
+  --tooltip-secondary-badge-height: 24px;
+  --tooltip-secondary-badge-radius: 5px;
+  --tooltip-accent-height: 2px;
+  --tooltip-transition: 120ms ease;
+  --tooltip-tier-color: var(--line);
+  --tooltip-shadow: 0 8px 24px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.16);
+
+  position: fixed; z-index: var(--z-tooltip); display: none;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(var(--tooltip-width-preferred), 100vw - 2 * var(--tooltip-viewport-margin));
+  max-width: min(var(--tooltip-width-max), 100vw - 2 * var(--tooltip-viewport-margin));
+  /* Last resort on a very short screen; normally it fits. */
+  max-height: calc(100vh - var(--topbar-height, 64px) - 2 * var(--tooltip-viewport-margin));
+  overflow-y: auto;
+  padding: var(--tooltip-padding);
+  border: 1px solid var(--line); border-radius: var(--tooltip-radius);
+  /* The accent is part of the background, so it follows the rounded
+     top corners and adds nothing to the size. Opaque fill: the art
+     underneath never shows through. */
+  background:
+    linear-gradient(var(--tooltip-tier-color), var(--tooltip-tier-color)) top / 100% var(--tooltip-accent-height) no-repeat,
+    var(--panel);
+  box-shadow: var(--tooltip-shadow);
+  color: var(--ink);
+  font-family: var(--font-body);
+  pointer-events: none;
 }
-.chip-tooltip .tt-name .awaken-badge{ height: 22px; min-width: 30px; padding: 0 7px; border-radius: 5px; }
+[data-theme="light"] .chip-tooltip{
+  --tooltip-shadow: 0 8px 24px rgba(28,27,25,.14), 0 2px 6px rgba(28,27,25,.08);
+}
+.chip-tooltip[data-tier="S"]{ --tooltip-tier-color: var(--s-vivid); }
+.chip-tooltip[data-tier="A"]{ --tooltip-tier-color: var(--a-vivid); }
+.chip-tooltip[data-tier="B"]{ --tooltip-tier-color: var(--b-vivid); }
+.chip-tooltip[data-tier="C"]{ --tooltip-tier-color: var(--c-vivid); }
+.chip-tooltip[data-tier="D"]{ --tooltip-tier-color: var(--d-vivid); }
+/* Opening from closed: a short fade, no movement. Moving to the next
+   card swaps the content without replaying it. */
+.chip-tooltip.is-entering{ animation: tooltip-fade-in var(--tooltip-transition); }
+@keyframes tooltip-fade-in{ from{ opacity: 0; } to{ opacity: 1; } }
+@media (prefers-reduced-motion: reduce){
+  .chip-tooltip.is-entering{ animation: none; }
+}
+.chip-tooltip p{ margin: 0; }
+
+/* ---- 1. Identity ---- */
+.chip-tooltip .tt-header{
+  display: flex; align-items: flex-start; gap: var(--tooltip-header-gap);
+}
+.chip-tooltip .tt-icon{
+  flex: 0 0 auto; display: block; box-sizing: border-box;
+  width: var(--tooltip-icon-size); height: var(--tooltip-icon-size);
+  border-radius: var(--tooltip-icon-radius); border: 1px solid var(--line);
+  object-fit: cover; object-position: center 15%; background: var(--bg);
+}
+.chip-tooltip .tt-icon-fallback{
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: var(--font-weight-semibold); font-size: var(--font-size-base);
+  color: var(--ink-dim); background: var(--panel-2);
+}
+/* Centred on the icon for a one-line name; a long name wraps (no
+   truncation) and the header grows, with the icon kept at the top. */
+.chip-tooltip .tt-identity{
+  flex: 1 1 auto; min-width: 0; min-height: var(--tooltip-icon-size);
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
 .chip-tooltip .tt-name{
-  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-sm); line-height: var(--line-height-heading);
-  color: var(--ink); margin-bottom: 8px; white-space:nowrap;
-  display:flex; align-items:center; justify-content:space-between; gap: 10px;
+  font-weight: var(--font-weight-semibold); font-size: var(--font-size-base);
+  line-height: var(--line-height-tight); color: var(--ink);
+  overflow-wrap: break-word;
+}
+.chip-tooltip .tt-role{
+  font-weight: var(--font-weight-medium); font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight); color: var(--ink-dim);
+}
+/* The awaken level: the Characters table's badge face (12px mono,
+   4px corners, hairline edge), pinned top-right; it never shrinks. */
+.chip-tooltip .tt-awaken{
+  flex: 0 0 auto; margin-top: 1px;
+  min-width: 34px; height: 22px; padding: 0 7px;
+  border-radius: 4px; font-size: var(--font-size-xs); line-height: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+/* ---- 2. The overall tier: the most prominent rating ---- */
+.chip-tooltip .tt-verdict{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: var(--tooltip-section-gap);
+  padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.chip-tooltip .tt-verdict-text{
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.chip-tooltip .tt-verdict-label{
+  font-weight: var(--font-weight-semibold); font-size: 0.6875rem; /* 11px */
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.chip-tooltip .tt-verdict-meaning{
+  font-weight: var(--font-weight-semibold); font-size: var(--font-size-badge);
+  line-height: var(--line-height-tight); color: var(--ink);
+}
+/* Provisional is said in words, not only by the dashed badge edge
+   (the translated suffix carries its own spacing). */
+.chip-tooltip .tt-verdict-prov{
+  white-space: pre-wrap; font-weight: var(--font-weight-medium); color: var(--ink-dim);
+}
+.chip-tooltip .tt-verdict-badge{
+  flex: 0 0 auto;
+  width: var(--tooltip-primary-badge-size); height: var(--tooltip-primary-badge-size);
+  /* Set here: the shared badge radius token only exists on the
+     Characters page, and the tooltip lives outside it. */
+  border-radius: var(--tooltip-primary-badge-radius);
+  font-size: 1.25rem; /* 20px */
+}
+
+/* ---- 3. Supporting ratings ---- */
+.chip-tooltip .tt-ratings{ margin-top: var(--tooltip-section-gap); }
+.chip-tooltip .tt-section-title{
+  display: flex; align-items: center; gap: 10px;
+  font-weight: var(--font-weight-semibold); font-size: 0.6875rem; /* 11px */
+  line-height: var(--line-height-tight);
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-dim);
+}
+/* A hairline after the heading, like the review panel's section titles. */
+.chip-tooltip .tt-section-title::after{
+  content: ''; flex: 1 1 auto; height: 1px; background: var(--line);
+}
+.chip-tooltip .tt-list{
+  display: grid; gap: var(--tooltip-row-gap); margin: 8px 0 0;
 }
 .chip-tooltip .tt-row{
-  display:flex; align-items:center; justify-content:space-between; gap: 14px;
-  font-family: var(--font-body); font-size: var(--font-size-badge);
-  line-height: var(--line-height-table);
-  color: var(--ink-faint); padding: 2px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
-/* Keeps the last badge exactly 12px from the bottom edge, like the sides. */
-.chip-tooltip .tt-row:last-child{ padding-bottom: 0; }
-.chip-tooltip .tt-row-overall{
-  padding-bottom: 7px; margin-bottom: 5px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink); font-weight: var(--font-weight-semibold);
+.chip-tooltip .tt-row dt{
+  min-width: 0; font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
 }
-.chip-tooltip .tt-badge{
-  display:inline-flex; align-items:center; justify-content:center;
-  width: 22px; height: 20px; border-radius: 5px;
-  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-xs); line-height: var(--line-height-badge);
-  border: 1px solid transparent;
+.chip-tooltip .tt-row dd{ margin: 0; flex: 0 0 auto; }
+.chip-tooltip .tt-grade{
+  width: var(--tooltip-secondary-badge-width); height: var(--tooltip-secondary-badge-height);
+  border-radius: var(--tooltip-secondary-badge-radius); font-size: var(--font-size-xs);
 }
-.chip-tooltip .tt-badge-level{
-  width:auto; padding: 0 8px;
-  background: var(--surface); color: var(--ink-dim); border-color: var(--line);
-  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+/* Day theme: the tier text colours a step darker on the white card. */
+[data-theme="light"] .chip-tooltip .tt-grade[data-grade]{
+  color: color-mix(in srgb, var(--grade-ink) var(--grade-ink-depth, 88%), #000);
 }
+[data-theme="light"] .chip-tooltip .tt-grade[data-grade="S"]{ --grade-ink-depth: 72%; }
+[data-theme="light"] .chip-tooltip .tt-grade[data-grade="C"]{ --grade-ink-depth: 80%; }
 
 /* ============================================================
    V2 — Mode switch (A0 / High Awaken segmented control)

@@ -67,7 +67,7 @@ class GachaTierListApp {
     };
     this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver);
     this.cardTooltipController = new CardTooltipController(
-      document.getElementById('chipTooltip'), tierBoardElement, this.characterRepository
+      document.getElementById('chipTooltip'), tierBoardElement, this.characterRepository, this.imageResolver
     );
 
     this.charactersLegendView.render();
@@ -213,6 +213,7 @@ class GachaTierListApp {
   // Shows a page. A different page starts at the top, the way a new
   // page would.
   showPage(tabId){
+    this.cardTooltipController.hide();
     if (this.tabController.showTab(tabId)) window.scrollTo(0, 0);
   }
 
