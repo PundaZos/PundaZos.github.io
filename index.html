@@ -62,39 +62,80 @@
 </nav>
 <div class="app">
 
-  <section class="panel tab-panel home-panel" id="home-section">
-    <h2 data-i18n="home.welcome">Welcome</h2>
-    <p class="home-copy" data-i18n="home.intro1"></p>
-    <p class="home-copy" data-i18n="home.intro2"></p>
-    <p class="home-copy" data-i18n="home.intro3"></p>
-    <p class="home-copy" data-i18n="home.intro4"></p>
+  <section class="tab-panel home" id="home-section">
 
-    <div class="home-lists">
-      <div class="home-list-card">
-        <h3 data-i18n="shared.modeA0Full">A0 Tier List</h3>
-        <p data-i18n="home.a0Desc"></p>
-      </div>
-      <div class="home-list-card">
-        <h3 data-i18n="shared.modeHighAwakenFull">High Awaken Tier List</h3>
-        <p data-i18n="home.highAwakenDesc"></p>
-      </div>
+    <!-- 1. Hero -->
+    <header class="home-hero">
+      <p class="home-eyebrow" data-i18n="home.heroEyebrow">Community Character Investment Guide</p>
+      <h1 class="home-title">
+        <span class="home-title-line" data-i18n="home.heroGame">Resonance Solstice</span>
+        <span class="home-title-line" data-i18n="nav.brand">Gacha Tier List</span>
+      </h1>
+      <p class="home-tagline" data-i18n="home.heroTagline">Pull smarter. Invest efficiently. Build better teams.</p>
+      <p class="home-lead" data-i18n="home.heroLead"></p>
+    </header>
+
+    <!-- 2. Tier list entry cards. Each is a real link to the tier list
+         view (#tier-list/<mode>); HomeEntryController handles plain
+         clicks in place so the page never reloads. The artwork is
+         decorative: the card's own text says where it goes. -->
+    <nav class="home-entries" id="homeEntries" aria-labelledby="homeEntriesLabel">
+      <h2 class="visually-hidden" id="homeEntriesLabel" data-i18n="home.entriesLabel">Choose a tier list</h2>
+      <a class="entry-card entry-card-a0" href="#tier-list/a0" data-mode="a0">
+        <img class="entry-card-art" src="db/characters/HalfBodyArt/Nayuta.png" alt="" width="250" height="430">
+        <span class="entry-card-body">
+          <span class="entry-card-eyebrow" data-i18n="home.a0Eyebrow">First-copy value</span>
+          <span class="entry-card-title" data-i18n="shared.modeA0Full">A0 Tier List</span>
+          <span class="entry-card-desc" data-i18n="home.a0Desc"></span>
+          <span class="entry-card-cta"><span data-i18n="home.a0Cta">Explore A0 Rankings</span><svg class="entry-card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
+      <a class="entry-card entry-card-high-awaken" href="#tier-list/highAwaken" data-mode="highAwaken">
+        <img class="entry-card-art" src="db/characters/HalfBodyArt/Margiela%20The%20Stargazer.png" alt="" width="250" height="430">
+        <span class="entry-card-body">
+          <span class="entry-card-eyebrow" data-i18n="home.highAwakenEyebrow">Advanced investment</span>
+          <span class="entry-card-title" data-i18n="shared.modeHighAwakenFull">High Awaken Tier List</span>
+          <span class="entry-card-desc" data-i18n="home.highAwakenDesc"></span>
+          <span class="entry-card-cta"><span data-i18n="home.highAwakenCta">Explore High Awaken Rankings</span><svg class="entry-card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
+    </nav>
+
+    <!-- 3 + 4. About the tier list, and how characters are evaluated -->
+    <div class="panel home-about">
+      <section class="home-about-block" aria-labelledby="homeAboutTitle">
+        <h2 class="home-subheading" id="homeAboutTitle" data-i18n="home.aboutTitle">About the Tier List</h2>
+        <p class="home-copy" data-i18n="home.intro1"></p>
+        <p class="home-copy" data-i18n="home.intro2"></p>
+      </section>
+      <section class="home-about-block" aria-labelledby="homeEvaluateTitle">
+        <h2 class="home-subheading" id="homeEvaluateTitle" data-i18n="home.evaluateTitle">How We Evaluate Characters</h2>
+        <p class="home-copy" data-i18n="home.intro3"></p>
+        <p class="home-copy" data-i18n="home.intro4"></p>
+      </section>
     </div>
 
-    <h3 class="home-subheading" data-i18n="home.rulesTitle"></h3>
-    <ol class="home-rules">
-      <li data-i18n-html="home.rule1"></li>
-      <li data-i18n-html="home.rule2"></li>
-      <li data-i18n-html="home.rule3"></li>
-      <li data-i18n-html="home.rule4"></li>
-    </ol>
+    <!-- 5. General pull guidelines -->
+    <section class="home-section" aria-labelledby="homeRulesTitle">
+      <h2 class="home-subheading" id="homeRulesTitle" data-i18n="home.rulesTitle">Recommended Rules</h2>
+      <ol class="home-guidelines">
+        <li class="home-guideline" data-i18n-html="home.rule1"></li>
+        <li class="home-guideline" data-i18n-html="home.rule2"></li>
+        <li class="home-guideline" data-i18n-html="home.rule3"></li>
+        <li class="home-guideline" data-i18n-html="home.rule4"></li>
+      </ol>
+    </section>
 
-    <h3 class="home-subheading" data-i18n="home.lastWordsTitle"></h3>
-    <p class="home-copy" data-i18n="home.lastWords"></p>
+    <!-- 6. Disclaimer -->
+    <section class="home-section home-note" aria-labelledby="homeNoteTitle">
+      <h2 class="home-subheading" id="homeNoteTitle" data-i18n="home.lastWordsTitle">Last Words</h2>
+      <p class="home-copy" data-i18n="home.lastWords"></p>
+    </section>
   </section>
 
   <section class="panel tab-panel" id="tier-list-section">
     <div class="tier-intro">
-      <h1 data-i18n="tierList.title">Gacha Recommendation Tier List</h1>
+      <h1 id="tierListTitle" tabindex="-1" data-i18n="tierList.title">Gacha Recommendation Tier List</h1>
       <div class="mode-switch" data-scope="tier-list" id="tierListModeSwitch">
         <button type="button" class="mode-switch-btn" data-mode="a0" data-i18n="shared.modeA0Full">A0 Tier List</button>
         <button type="button" class="mode-switch-btn" data-mode="highAwaken" data-i18n="shared.modeHighAwakenFull">High Awaken Tier List</button>
@@ -172,6 +213,7 @@
 <script src="js/CollabToggleController.js"></script>
 <script src="js/SearchController.js"></script>
 <script src="js/SettingsMenuController.js"></script>
+<script src="js/HomeEntryController.js"></script>
 
 <!-- URL <-> app-state helpers -->
 <script src="js/urlState.js"></script>

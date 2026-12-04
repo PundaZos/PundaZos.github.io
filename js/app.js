@@ -91,6 +91,12 @@ class GachaTierListApp {
       tabId => writeUrlHash(tabId, this.getModeForTab(tabId))
     );
 
+    // ---------- Home: tier list entry cards ----------
+    this.homeEntryController = new HomeEntryController(
+      document.getElementById('homeEntries'),
+      mode => this.openTierList(mode)
+    );
+
     // ---------- Characters "what do these mean" toggle ----------
     this.charactersDefinitionsToggle = new CollapsibleSectionController(
       document.getElementById('charactersDefToggle'),
@@ -140,6 +146,17 @@ class GachaTierListApp {
     }
     this.tabController.showTab(tab, { silent: true });
     writeUrlHash(tab, this.getModeForTab(tab));
+  }
+
+  // Opens the Tier List view with the given mode selected (used by the
+  // Home page cards). Same path as choosing the tab, then the mode.
+  openTierList(mode){
+    this.tierListModeSwitch.setMode(mode, { silent: true });
+    this.applyTierListMode(mode);
+    this.tabController.showTab('tier-list-section');
+    window.scrollTo(0, 0);
+    // The card that had focus is now hidden; move focus to the new view.
+    document.getElementById('tierListTitle').focus({ preventScroll: true });
   }
 
   setTierListMode(mode){
