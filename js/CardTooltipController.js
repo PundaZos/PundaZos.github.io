@@ -38,7 +38,7 @@ class CardTooltipController {
 
     const tierLabel = `${t(config.tierLabelKey)}${provisionalSuffix}`;
     const awakenBadge = this.mode === 'highAwaken'
-      ? `<span class="awaken-badge">${escapeHtml(entry.awakenLabel)}</span>`
+      ? `<span class="awaken-badge" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span>`
       : '';
 
     const headlineRow = `

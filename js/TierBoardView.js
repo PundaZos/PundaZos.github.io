@@ -30,7 +30,7 @@ class TierBoardView {
     const artSrc = this.imageResolver.getHalfBodyArtSrc(character);
     const initial = this.imageResolver.getInitial(character);
     const breakpointBadge = this.mode === 'highAwaken'
-      ? `<span class="tier-card-breakpoint">${escapeHtml(entry.awakenLabel)}</span>`
+      ? `<span class="tier-card-breakpoint" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span>`
       : '';
     const isProvisional = entry.isProvisional;
     const provisionalClass = isProvisional ? ' is-provisional' : '';

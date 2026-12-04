@@ -652,22 +652,32 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 
 /* Awaken-breakpoint tag on High Awaken tier cards, e.g. "A2" */
+/* Awaken colours follow the spreadsheet's Awaken column: a blue scale
+   that gets darker as the awaken goes up. The light shades use dark
+   text so the label stays readable. */
+.awaken-badge, .tier-card-breakpoint{ --awaken-bg: #9DC3E6; --awaken-ink: #0E2A47; }
+[data-awaken="1"]{ --awaken-bg: #B4C7E7; --awaken-ink: #0E2A47; }
+[data-awaken="2"]{ --awaken-bg: #9DC3E6; --awaken-ink: #0E2A47; }
+[data-awaken="3"]{ --awaken-bg: #7DAFDE; --awaken-ink: #0E2A47; }
+[data-awaken="4"]{ --awaken-bg: #5B9BD5; --awaken-ink: #FFFFFF; }
+[data-awaken="5"]{ --awaken-bg: #2F75B5; --awaken-ink: #FFFFFF; }
+
 /* The awaken breakpoint ("A2") is the key fact of a High Awaken entry,
    so it gets a solid, high-contrast badge everywhere it appears. */
 .awaken-badge{
   display:inline-flex; align-items:center; justify-content:center;
   min-width: 34px; height: 26px; padding: 0 9px; box-sizing: border-box;
-  border-radius: 7px; background: var(--ink); color: var(--bg);
+  border-radius: 7px; background: var(--awaken-bg); color: var(--awaken-ink);
   font-family:'JetBrains Mono', monospace; font-weight: 800; font-size: 13.5px;
   letter-spacing: .02em; line-height: 1;
 }
-/* On card art: white with dark text, so it stands out on any image
-   in both themes. */
+/* On card art: a solid fill with a shadow, so it stands out on any
+   image in both themes. */
 .tier-card-breakpoint{
   position:absolute; top:6px; right:6px; z-index:2;
   font-family:'JetBrains Mono', monospace; font-weight:800; font-size:14px;
   letter-spacing: .02em; line-height: 1;
-  color: var(--plaque-ink); background: #fff;
+  color: var(--awaken-ink); background: var(--awaken-bg);
   border-radius: 7px; padding: 5px 8px;
   box-shadow: 0 2px 6px rgba(0,0,0,.45);
 }

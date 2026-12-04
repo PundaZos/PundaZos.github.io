@@ -153,7 +153,7 @@ class CharacterTableView {
       return `<td><span class="level-badge">${escapeHtml(getLocalizedField(data, 'role'))}</span></td>`;
     }
     if (column.key === 'awakenLevel'){
-      return `<td><span class="awaken-badge">${escapeHtml(entry.awakenLabel)}</span></td>`;
+      return `<td><span class="awaken-badge" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span></td>`;
     }
     if (column.key === 'tier'){
       const tier = entry.tier;
