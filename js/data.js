@@ -14,18 +14,21 @@ const CHARACTER_IMAGE_CONFIG = {
 //              Usually the same as `name`, but must match the image
 //              file's spelling exactly (case-sensitive on the live site).
 //
-//   a0 / highAwaken : each is a fully independent rating object.
-//     visible : whether this character appears in that system's
-//               tier board / character table at all.
-//     tier    : the final S/A/B/C/D verdict — set directly, never
-//               calculated from the fields below it.
-//     (the rest of each object's fields are documented next to
-//     A0_RATING_FIELDS / HIGH_AWAKEN_RATING_FIELDS above)
+//   a0 : the A0 rating (one per character).
+//     visible : whether this character appears on the A0 list.
+//     tier    : the final S/A/B/C/D verdict (follows the A0 Priority
+//               column of the spreadsheet).
+//     (the other fields are documented next to A0_RATING_FIELDS)
 //
-// NOTE: A0 ratings are real for every listed character. The
-// highAwaken objects are still PLACEHOLDER data (tier: 'C',
-// role: 'TBD', notes reading "not yet written"); that list shows an
-// "Upcoming Content" notice until real ratings are filled in.
+//   highAwaken : optional list of rated Awaken breakpoints. Each entry
+//     is shown as its own card/row, so a character can appear more
+//     than once (e.g. Masaki at A2, A4 and A5). Characters without
+//     this list don't appear on the High Awaken list.
+//     awakenLevel : the breakpoint (2 = A2).
+//     tier        : the High Awaken Priority column of the spreadsheet.
+//     role / roleZh, review / reviewZh : per breakpoint.
+//     (the rating fields are documented next to
+//     HIGH_AWAKEN_RATING_FIELDS)
 // ============================================================
 const CHARACTER_ROSTER = [
   {
@@ -50,23 +53,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '机制论外，爬塔特化，逃课优选',
       review: 'Anfiya\'s mechanics are very powerful. When she\'s the leader, you can use Perma Coffin (Infinite-Crowd Control) to clear Calculation Recording. However, in later levels like the more difficult BCRL Battle Plan or the more challenging Depth Calculus, enemies may be immune to any type of crowd control / negative effect. In these situations, Anfiya is not the best character you want to have.',
       reviewZh: '机制论外，爬塔特化，逃课优选'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -91,23 +77,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '谁？查无此人。。。能回血',
       review: 'Arina was introduced as a support character in the early stages of the game, designed to relieve stress, but has gradually faded from meta — no meta team can effectively utilize her.',
       reviewZh: '谁？查无此人。。。能回血'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -132,23 +101,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '0觉还是太弱了，共振五每次引雷给0.1费，电队的优秀回费增伤辅助',
       review: 'A0 Caroline is in a somewhat awkward position, as her kit is almost entirely limited to Electric teams. She can provide the whole team to inflict additional [Electrify] and can inflict a solid amount of [Electrify] herself. With R5, she restores 0.1 Cost for every [Electrify] inflicted, making her one of the best options for Electric teams built around constantly generating [Electrify]. The main downside of A0 Caroline is her lack of versatility. Outside of [Electrify]-focused Electric teams, she offers very little value to other team compositions.',
       reviewZh: '0觉还是太弱了，共振五每次引雷给0.1费，电队的优秀回费增伤辅助'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -173,23 +125,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '？！弱弱！？ 不如等着抽SP我说（',
       review: 'Charlotte in A0 is absolutely terrible. Low damage, no damage buffs, lacking everything. The only reason you\'d use Chaos Stones or pulls for her is probably because you really like her. But hey! Pull for her future SP version, that\'ll be much better! Right?',
       reviewZh: '？！弱弱！？ 不如等着抽SP我说（'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -215,23 +150,20 @@ const CHARACTER_ROSTER = [
       review: 'A0 Chloe is already a solid character. Since new players are guaranteed to get Fenia and Yejue, pulling A0 Chloe can make the early game significantly easier. However, at A0, Chloe lacks versatility and is fairly limited in where she can be used. The upside is that her strong base stats and overall performance help make up for this weakness. Giving her B-Tier in Priority is telling you to get A2 Chloe, as A2 significantly improves her versatility and allows her to fit into a much wider variety of teams.',
       reviewZh: '给B是为了告诉你给克洛伊抽2觉，只抽0觉克洛伊不如不抽'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'A',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'S',
+        cardCycling: 'A',
+        review: 'A2 Chloe offers an excellent combination of Cost Regen, deck cycling, and off-field damage, allowing her to deal damage even when you\'re playing other characters\' Skill Cards. Her ability to contribute to the team\'s damage output without interrupting its rotation makes her an exceptionally valuable character. Overall, A2 offers excellent investment value and is recommended.',
+        reviewZh: '兼顾回费和过牌循环，高贵的轴外输出角色，性价比相当高'
+      }
+    ]
   },
   {
     name: 'Connor',
@@ -255,23 +187,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '说是输出，其实没伤害，真别抽，歪出来和苔妮组一起你就玩吧，一玩一个不吱声',
       review: 'A0 Connor really needs Tennie to work properly. By herself, she is honestly a pain to use. Her blue cards are highly efficient, but the overall stats and values in her kit simply haven’t kept up with the current meta. Spending Chaos Stones or pulls specifically to get her is generally a waste. However, losing a 50/50 to her isn’t too bad if you already have Tennie, as the two can form a very tanky team. Even then, the team may struggle to stay truly tanky in high difficulty content like Depth Calculus or BCRL Battle Plan.',
       reviewZh: '说是输出，其实没伤害，真别抽，歪出来和苔妮组一起你就玩吧，一玩一个不吱声'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -296,23 +211,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '炸批是区。。。抽一个和几个SR，R组队就能玩但是伤害感人，高觉队伍和其他C比起来也是区',
       review: 'A0 Dorothy is playable even with some SR and R characters, but her damage is relatively low compared to newer-generation DPS carries. She can work with a wide variety of supports, and stronger supports can definitely improve her damage, but the amount of investment required is simply too high for the return you get. Her current ceiling is probably around 15B total damage in 3 minutes with a full A5 team. That might sound high at first, but considering the entire team is A5, the actual performance is not particularly impressive.',
       reviewZh: '炸批是区。。。抽一个和几个SR，R组队就能玩但是伤害感人，高觉队伍和其他C比起来也是区'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -337,23 +235,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '0觉可以和龙娘一队，但是最好1觉，进其他队的话有些疲软',
       review: 'A0 Dustin can support Ikara without any problems, as his kit provides exactly what Ikara wants. However, in an Ikara team, you generally don\'t want to use Dustin\'s Ultimate unless you have A1 Dustin. He can also be used as a support in Dorothy teams, or he can form his own Discard-Explosive Team with Nayuta if you have the weapon [Retraction Bomb MK3].',
       reviewZh: '0觉可以和龙娘一队，但是最好1觉，进其他队的话有些疲软'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -378,23 +259,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '有冻结减伤 日常能跨波 攻坚能抗压 蚀灭能深红 高难本先打开面板看看吃不吃冻结，吃冻结就不是高难',
       review: 'A0 Eliade can pretty much do everything. He reduces Final DMG Taken, and his damage can carry over between waves, which significantly reduces the time needed for daily battles. He also makes surviving high-difficulty content like Depth Calculus and BCRL Battle Plan much easier. Since he can inflict [Erode], you can equip [Crimson Prophecy] to further improve the team\'s survivability. And if the enemy can be affected by [Chill], high-difficulty content basically stops feeling like high difficulty.',
       reviewZh: '有冻结减伤 日常能跨波 攻坚能抗压 蚀灭能深红 高难本先打开面板看看吃不吃冻结，吃冻结就不是高难'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -420,23 +284,32 @@ const CHARACTER_ROSTER = [
       review: 'A0 Helena is mainly used for healing and deck cycling, and she performs both roles fairly well. One important thing to do after getting Helena is to max out her [Gem Box] skill node, as it provides much-needed Cost Regen to compensate for her relatively expensive kit, even with her Resonance nodes upgraded. Overall, she\'s a decent and reliable support who offers both card shuffling and team sustain, making her a solid option for teams that need a bit of both.',
       reviewZh: '0觉主要用来奶和过牌，需要点小共振回费才算完整'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'B',
+        highDifficulty: 'B',
+        costRecovery: 'C',
+        cardCycling: 'A',
+        review: 'A2 Helena improves her deck cycling capabilities while providing a 50% Derivative Card DMG Boost. This offers a noticeable damage increase for characters such as D-Ramis, whose Leader Skills deal multiple instances of damage through Derivative Cards.',
+        reviewZh: '2觉提升了过牌能力，并且为衍生卡提供了50%的增伤，对朵拉等大招多段伤害的角色有不错提升'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'B',
+        costRecovery: 'C',
+        cardCycling: 'A',
+        review: 'A5 Helena is primarily designed for HP-based teams, providing a permanent 60% Final DMG Boost once fully stacked. However, due to her numerical limitations and the randomness of her skills, she requires another teammate capable of increasing Max HP to reach the maximum stacks. This makes A5 a relatively niche and low-priority investment.',
+        reviewZh: '5觉主要服务于生命队，叠满后可以提供常驻60终伤加成，但是由于自身数值限制和技能随机性，刚需另一名队友才能叠满生命上限'
+      }
+    ]
   },
   {
     name: 'Wensheng',
@@ -460,23 +333,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '路边',
       review: 'Why is he in the game?',
       reviewZh: '路边'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -503,23 +359,32 @@ const CHARACTER_ROSTER = [
       review: 'A0 Slokai has solid survivability thanks to her built-in \'Lifesteal\', making her a great option for clearing early-game content. She\'s somewhat similar to Ushana, but with the advantage of being much less dependent on teammates to function properly. If you\'re a beginner who desperately needs a DPS carry, Slokai is definitely worth considering pulling for.',
       reviewZh: '生存可以，自带吸血，开荒好用， 类似于不依赖队友的乌刹那，缺C可以抽'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 1,
+        tier: 'A',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'B',
+        highDifficulty: 'A',
+        costRecovery: 'C',
+        cardCycling: 'C',
+        review: 'A1 Slokai provides essential ATK stacking for her role as a DPS Carry, significantly improving her damage potential over the course of a battle. A1 is a highly recommended investment if you intend to use her as your Main Carry.',
+        reviewZh: '1觉属输出位必备练功'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'B',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'B',
+        highDifficulty: 'S',
+        costRecovery: 'C',
+        cardCycling: 'C',
+        review: 'A4 Slokai significantly improves her survivability in high-pressure, high-difficulty content, making her a much more reliable DPS Carry. However, A5 is purely a damage-oriented awakening that offers relatively poor investment value and is therefore not worth discussing further.',
+        reviewZh: '4觉极大提高高难抗压能力 5觉纯增伤觉醒性价比低，不额外赘述'
+      }
+    ]
   },
   {
     name: 'Hayabusa',
@@ -544,23 +409,20 @@ const CHARACTER_ROSTER = [
       review: 'Compared to other A0 supports, Hayabusa simply isn\'t that valuable to pull. He can work as a DPS carry in the early game, but if you\'re spending around 70 pulls to get him, you might as well pull for a stronger and more dedicated DPS carry instead. If you really want to play Hayabusa, A4 is the main target because it gives him and the team 40% Final DMG Boost. Outside of going for A4, there isn\'t much reason to specifically pull for him.',
       reviewZh: '4觉吓哭了，0觉路边'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 4,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'S',
+        highDifficulty: 'D',
+        costRecovery: 'A',
+        cardCycling: 'D',
+        review: 'A4 Hayabusa is an older character who is generally not recommended for use below A4. He provides some of the highest Final DMG Boost and DMG Taken Increase multipliers in the game, while having the advantage of not needing to play his own Skill Cards. Although A4 is a Key Awaken, his overall investment priority is relatively low due to his age and limited versatility.',
+        reviewZh: '老角色，没四觉不推荐上场 最高终伤易伤乘区，而且可以不打自身技能牌 胖虎皮套'
+      }
+    ]
   },
   {
     name: 'Ikara',
@@ -585,23 +447,44 @@ const CHARACTER_ROSTER = [
       review: 'A0 Ikara is a pure deck-cycling support, and she is absolutely busted at what she does.',
       reviewZh: '0觉纯循环拐，但是循环很超模'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'A',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'B',
+        highDifficulty: 'A',
+        costRecovery: 'A',
+        cardCycling: 'A',
+        review: 'A2 Ikara significantly improves the team\'s survivability at the start of battle while providing additional Cost Regen and various DMG Boost effects. She can even serve as the Main Carry if you don\'t have a proper DPS character available. Overall, A2 is a highly recommended Key Awaken thanks to her versatility and excellent investment value.',
+        reviewZh: '2觉可开局抗压，并且多一些杂七杂八的回费和增伤，实在没主C可以当主C用'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'B',
+        highDifficulty: 'A',
+        costRecovery: 'S',
+        cardCycling: 'S',
+        review: 'A4 Ikara becomes an absolute monster in both Cost Regen and deck cycling, while also gaining a noticeable increase in her personal damage output. Although A2 is already sufficient for most players, A4 further strengthens her capabilities as an exceptionally powerful support.',
+        reviewZh: '4觉强化为回费过牌三体人 自身伤害也有增加'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'A',
+        costRecovery: 'S',
+        cardCycling: 'S',
+        review: 'A5 Ikara used to be an absolute joke, providing nothing but Red Card Final DMG Boost. However, after receiving her buffs, A5 finally feels like a proper fifth awakening. Her personal damage output is now strong enough for her to serve as a legitimate Main Carry while retaining her exceptional Cost Regen, deck cycling, and survivability.',
+        reviewZh: '之前5觉特别的幽默 只有红卡终伤 现在增强以后是个合格的5觉了 能当主C'
+      }
+    ]
   },
   {
     name: 'Ikoma',
@@ -626,23 +509,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '第一次联动，dddd',
       review: 'Ikoma is from the first collaboration with Koutetsujou no Kabaneri, and unfortunately, A0 Ikoma\'s stats are absolutely terrible by current standards. On top of that, there is currently no way to obtain him again, so even if you wanted to invest in him, you can\'t. Yeah, he\'s basically just trash at this point.',
       reviewZh: '第一次联动，dddd'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -667,23 +533,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '时代的眼泪，能玩但是为啥要玩',
       review: 'A0 Ilona is like most of the early off-meta characters in the standard pool. She simply isn\'t worth spending pulls specifically to get. If you get her from the Beginner Banner or lose a 50/50 to her, she is still playable since she can synergize with many characters. However, she suffers from the same problem as many older characters, which is that her stats are simply too low compared to newer options.',
       reviewZh: '时代的眼泪，能玩但是为啥要玩'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -708,23 +557,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '纯回血，现在队伍自己都带点生存手段也用不上他，新手抽一个前期用用可以，但是有点太奢侈了',
       review: 'A0 Ithos is a pure healer, and he works perfectly fine at A0. However, in the current meta, a dedicated healer is rarely necessary since many DPS carries and damage-boosting supports already provide enough healing or survivability for the team. He can definitely be useful for new players who need extra healing to survive, but his value drops significantly once you reach late-game content and have access to stronger teams with built-in sustain.',
       reviewZh: '纯回血，现在队伍自己都带点生存手段也用不上他，新手抽一个前期用用可以，但是有点太奢侈了'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -749,23 +581,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '国际服这个版本的话还是挺有料的 缺点就是没什么拐力',
       review: 'A0 Jalhay has a very solid kit, doing a decent job at reducing enemy ATK and shrinking the card pool to improve deck cycling, which makes her fairly versatile across different teams. On the other hand, she lacks meaningful DMG Boost utility, which limits her value compared to newer supports. Even though her kit has been changed to focus more on Psychic DMG, future Psychic DPS carries won\'t really need her, so this change doesn\'t do much to improve her long-term value.',
       reviewZh: '国际服这个版本的话还是挺有料的 缺点就是没什么拐力'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -790,23 +605,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '还行，就是暗艺有点疲软',
       review: 'A0 Joshua is a solid character, especially since Joshua\'s base kit is already complete and the awakenings don\'t add any major new mechanics. Joshua can be used as a decent Cost Regen option for teams that frequently use [Reverengy] cards. With some future characters, Joshua can also be used as the Leader and deal a large amount of damage. The main downside is that [Shadowcraft] and Demon-God mechanics may be too outdated compared to newer systems.',
       reviewZh: '还行，就是暗艺有点疲软'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -831,23 +629,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '别抽，抽SP呗，算了SP也别抽',
       review: 'A0 Katas is one of the standard DPS characters released at the start of the game. Her stats aren\'t anything insane by today\'s standards, but like many other early DPS carries, her base kit is still solid. Her yellow card also provides decent Cost Regen, which can be useful for new players who lack better Cost Regen options. Sure, newer supports can give Katas a lot of buffs and make her perform much better, but why spend pulls specifically to get her when you can just lose a 50/50 to her instead? If you really like Katas, you may be better off waiting for SP Katas, who will be released in the future.',
       reviewZh: '别抽，抽SP呗，算了SP也别抽'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -872,23 +653,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '炸批专辅，0觉没啥用',
       review: 'Like Hayabusa, Komugi starts becoming useful at A2 and gets significantly better at A4. At A0, she simply isn\'t worth spending resources to get, as the main reason to pull Komugi is to buff Dorothy in a Discard-[Explosive] Team. Even at A4, Komugi isn\'t as versatile as Hayabusa and remains limited to Discard-[Explosive] teams. To be fair, other characters such as Lycagia can provide stronger buffs to Dorothy than Komugi.',
       reviewZh: '炸批专辅，0觉没啥用'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -913,23 +677,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '还可以，前期挺好用，后期没啥用',
       review: 'A0 Lissandra is a solid character who can help you clear early-game content easily thanks to her self-healing and decent overall performance. The downside is that she doesn\'t really fit well with most other SSR characters you may get later, as her kit was primarily designed around [Shadowcraft] teams. However, pulling one A0 Lissandra can still be worthwhile for her Life Skill [Ram Techniques], which reduces Fatigue consumption by 1 after Ram Disengage.',
       reviewZh: '还可以，前期挺好用，后期没啥用'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -954,23 +701,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '依旧炸批专辅，依旧0觉没啥用',
       review: 'Holy moly, Lycagia is an awakening monster for Discard-[Explosive] Teams. Lycagia is specifically designed to support Discard-[Explosive] teams and has basically zero versatility outside of them. At A0, Lycagia is basically just a dog, like a Samoyed. At A2, Lycagia gains Cost Regen and finally starts getting into the game, evolving into a Gray Wolf. Once Lycagia reaches A4, Lycagia becomes an Eurasian Wolf, the dangerous one, with significantly stronger support for Discard-[Explosive] teams.',
       reviewZh: '依旧炸批专辅，依旧0觉没啥用'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -995,23 +725,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '哎呦我 老马啊 老马 牢到姥姥家了',
       review: 'Tears of the old era. Margiela has excellent healing and debuff capabilities, allowing her to inflict various status effects and disrupt enemy actions. The problem is that you can\'t make much use of these strengths if you don\'t have enough Cost to spend, as her cards are extremely expensive. Instead of spending pulls on the original Margiela, just get Margiela the Stargazer, who is simply the better version in almost every way.',
       reviewZh: '哎呦我 老马啊 老马 牢到姥姥家了'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1037,23 +750,32 @@ const CHARACTER_ROSTER = [
       review: 'Margiela the Stargazer is a [Reverengy] - [Nova] System character who can function as either a support or DPS carry. Most of her damage comes from the [Nova] series derivative cards she generates, rather than from Margiela herself. When paired with Raziel the Reminisce, the two form a complete system that works extremely well together, allowing them to be slotted into almost any team as a powerful duo.',
       reviewZh: '黑星拐，半轴半C 主要靠新星输出，本体没什么伤害 可以和人罗组合黑星小轴四处串门'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'A',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'B',
+        costRecovery: 'D',
+        cardCycling: 'D',
+        review: 'A2 is a Key Awaken for Margiela the Stargazer, providing a significant increase in her damage output and overall performance. If you\'re planning to invest in the [Reverengy]-[Nova] System, then A2 is highly recommended. Otherwise, there isn\'t much reason to spend additional pulls on her.',
+        reviewZh: '2觉属于星马质变觉醒，出伤能力大幅增加，想要继续玩黑星体系的可以选择抽取，不玩就别补了'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'B',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'B',
+        costRecovery: 'A',
+        cardCycling: 'D',
+        review: 'A4 Margiela the Stargazer reduces the Cost of her Derivative Cards, significantly alleviating the team\'s Cost pressure. With a properly optimized build, she can even function without Raziel the Reminisce. However, considering that both the character and the [Reverengy]-[Nova] System are relatively outdated, investing too heavily in her is not recommended. A2 is sufficient for most players.',
+        reviewZh: '4觉衍生卡降费极大缓解了费用压力，构筑合理甚至可以脱离定格罗洁尔 老角色老体系不建议过多投入，二觉够用了'
+      }
+    ]
   },
   {
     name: 'Masaki',
@@ -1078,23 +800,44 @@ const CHARACTER_ROSTER = [
       review: 'A0 Masaki is mainly paired with Olivien, but she is also one of the few supports that can provide a meaningful DMG Boost at A0. The downside is that her kit generates quite a few Derivative Cards, which can slow down deck cycling, making the team lack \'tempo\'. Despite this, Masaki has very high longevity thanks to the utility she already provides at A0.',
       reviewZh: '主要和女仆绑定比较多，属于不多的0觉增伤 衍生卡较多，有点拖节奏 目前看来比较保值'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'A',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'C',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'A2 Masaki is a Key Awaken that allows her to summon an additional [Familiar], [Erebus], significantly expanding the range of negative effects that [The Devil] can respond to. This effectively increases her damage trigger frequency, personal damage output, and overall versatility, while also allowing her to generate [Comeuppance] and [Boundless Abyss] more frequently. However, her long-term value remains somewhat uncertain, as future team systems may not consistently apply the negative effects required to fully utilize her mechanics.',
+        reviewZh: '2觉拓宽机制响应面，变相增加触发率及泛用度，属于质变觉醒，但后续新体系是否还存在对应触发物是个问题'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'S',
+        highDifficulty: 'C',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'Pure DMG Boost Awaken',
+        reviewZh: '纯增伤觉醒'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'S',
+        highDifficulty: 'C',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'Pure DMG Boost Awaken',
+        reviewZh: '纯增伤觉醒'
+      }
+    ]
   },
   {
     name: 'Mumei',
@@ -1119,23 +862,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '第一次联动，2觉能用 但不多 5觉组运钞车卡塔斯是不是太奢侈了',
       review: 'A0 Mumei is fine for a collab character, but the downside is that she was the first collab character introduced into the game, so her stats have fallen behind newer A0 carries. Her support role only really unlocks at A2. I’m mentioning it here because I won’t be making a higher-awakening evaluation for Mumei, as she is very unlikely to ever get a rerun. Tears...',
       reviewZh: '第一次联动，2觉能用 但不多 5觉组运钞车卡塔斯是不是太奢侈了'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1160,23 +886,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？',
       review: 'Get Nayuta from the Day 3 Selector. Yes, this is highly recommended. Nayuta is so versatile and useful that you can genuinely keep using him until EOS, no joke.',
       reviewZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1201,23 +910,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '哎哟我 这不是雷队大C吗 怎么只剩下大了',
       review: 'Who? oh its Nicola, haha she is basically useless at A0. like even you get her you want to get more support to make her useful, then why not get some other versatile support and strong dps carry that are much better in A0? ye, ignore what i just said above if you truly likes her, she will get a good teammate in the future thats for sure, but can you wait?',
       reviewZh: '哎哟我 这不是雷队大C吗 怎么只剩下大了'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1243,23 +935,44 @@ const CHARACTER_ROSTER = [
       review: 'A0 Olivien is a solid support who provides enough Cost Regen to comfortably cover the cost of her own cards. Her Ultimate provides an independent DMG Multiplier outside of the normal damage calculation, allowing her to significantly increase the damage of DPS carries. She can also be paired with Masaki to form a small [Familiar] system that can be slotted into a variety of teams.',
       reviewZh: '大招独立乘区，费用自洽 和真咲组使魔小轴有较好配合'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'B',
+        highDifficulty: 'D',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'A2 Olivien does not offer a significant improvement over A0, providing only an additional 20% Final DMG Boost and a very minor increase in the team\'s ATK stacking speed. A2 is therefore not a Key Awaken, and A0 is sufficient for most players.',
+        reviewZh: '2觉未和0觉拉开决定性差距，仅20终伤以及极少量练功速度提升'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'A',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'A4 Olivien increases the cap of her independent DMG Boost multiplier to 50%. Combined with the additional benefits from A2 and her Resonance effects, she becomes one of the most versatile damage amplifiers in the game, capable of fitting into a wide variety of team compositions. Unlike A2, A4 is a Key Awaken and offers much better investment value.',
+        reviewZh: '4觉独立增伤上限上升至50%，配合2觉以及角色共振成为泛用性极广、适配阵容最多的拐'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'S',
+        highDifficulty: 'D',
+        costRecovery: 'B',
+        cardCycling: 'C',
+        review: 'A5 Olivien is more of a luxury upgrade than a Key Awaken, further enhancing her already excellent damage amplification capabilities. However, for players looking to maximize the damage potential of Fire and Frost teams, A5 Olivien becomes an essential support. Other than that, A4 is already sufficient.',
+        reviewZh: '5觉锦上添花，成为冰火队伍追求上限的刚需辅助'
+      }
+    ]
   },
   {
     name: 'Paladi',
@@ -1284,23 +997,20 @@ const CHARACTER_ROSTER = [
       review: 'The only real reason to get A0 Paladi is probably for her Life Skill, which is useful for the Reforming Center. Outside of that, I honestly don\'t see any reason to spend your resources specifically pulling for her.',
       reviewZh: '其实查无此人 主流队伍也不带她 进冰男队吧 如果抽一个是不是有点太奢侈了'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 5,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'S',
+        highDifficulty: 'B',
+        costRecovery: 'D',
+        cardCycling: 'D',
+        review: 'A5 Paladi is an older character who is generally not recommended for use below A5. She provides stacking Resistance Reduction, [Mech] DMG Boost, and increased DMG taken through [Wildfire]. Her role is similar to Hayabusa, but she requires teammates who can trigger [Wildfire] and only outperforms Hayabusa in [Mech] teams. Considering her limited versatility and high investment requirement, A5 is generally not worth pursuing. However, if you\'re interested in the Reforming Center, pulling her at A0 for her Life Skill is still a reasonable option.',
+        reviewZh: '老角色，没五觉不推荐上场 叠加削抗+机械增伤+蓝火易伤 和隼定位类似，但需要绑定燎原角色 只在机械队优于隼 玩监狱可以抽0开生活技能'
+      }
+    ]
   },
   {
     name: 'Pelota',
@@ -1324,23 +1034,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '妮寇拉专辅好吧 其他情况也只能进雷队',
       review: 'A0 Pelota is basically useless outside of Electric teams, and the bigger problem is that Nicola is currently the only DPS carry who can properly take full advantage of her kit. So you\'re basically pulling an A0 support with almost zero versatility just for Nicola. Damn, you must really like Nicola... or maybe you just like Pelota. Either way, it\'s up to you. On the positive side, Pelota gives Nicola a huge survivability boost, and right now they function as a properly paired DPS carry and support since Nicola can fully trigger Pelota\'s kit.',
       reviewZh: '妮寇拉专辅好吧 其他情况也只能进雷队'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1365,23 +1058,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '还行吧 中规中矩的C',
       review: 'A0 Raziel has a similar role to A0 Ushana, but her main advantage is that she puts less pressure on card-draw supports and offers more flexibility in team building. This allows her to function as either a Main Carry or Sub Carry. In Margiela the Stargazer or Sommer-type teams, she can also be slotted in as a Follow-Up ATK unit, but she is usually more of a Plan B, only coming in when you’re running out of better options.',
       reviewZh: '还行吧 中规中矩的C'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1407,23 +1083,20 @@ const CHARACTER_ROSTER = [
       review: 'Raziel the Reminisce is basically the core of the [Reverengy]-[Nova] System, with her main role being to support characters like Margiela the Stargazer and Ushana. However, the [Reverengy]-[Nova] System is starting to fall off from this point onward, which lowers her overall pull value. She is still recommended if you already have Margiela the Stargazer, Ushana, or even Anfiya, but otherwise, Raziel the Reminisce should be a lower priority.',
       reviewZh: '黑星体系运转核心，主要为星马和乌刹娜服务，但已经半年没新黑星角色了 有乌刹娜/星马/安菲娅可抽，否则优先级较低'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 1,
+        tier: 'B',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'S',
+        cardCycling: 'D',
+        review: 'Raziel the Reminisce is a very important character in the [Reverengy]-[Nova] System, but since the system is relatively outdated, F2P players and light spenders are better off waiting to get her from a lost 50/50. Investing beyond A1 is generally not recommended, as the additional awakenings offer very poor value for the resources required.',
+        reviewZh: '在体系内属于相当重要的角色，但因体系较老仍建议低氪玩家等歪 再往上就没必要补了，性价比非常低'
+      }
+    ]
   },
   {
     name: 'Reeva',
@@ -1447,23 +1120,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '感觉抽她不如把抽数给我 能用是能用 好不好用那我不好说',
       review: 'I honestly don\'t even know what to say about A0 Reeva. She\'s simply not a good pick. Her stats are underwhelming, and the only thing she really has going for her is a unique kit that offers some interesting ways to play around with cards. That\'s pretty much it. You can experiment with her mechanics and have some fun, but outside of that, she doesn\'t bring much value compared to other characters.',
       reviewZh: '感觉抽她不如把抽数给我 能用是能用 好不好用那我不好说'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1488,23 +1144,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '-1 疲劳，不然你抽她干嘛',
       review: 'Wow, she\'s basically one of the worst A0 DPS carries you can get in the game. She\'s a terrible choice for beginners, as her kit requires heavy investment before she becomes smooth and comfortable to play. On top of that, her entire kit is designed around Boss Maxxing, specifically single-wave, single-boss fights, and her full potential is locked behind A5. This makes her an extremely poor investment at A0, especially for new players. Or pull for -1 fatigue per ram hit.',
       reviewZh: '-1 疲劳，不然你抽她干嘛'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1529,23 +1168,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '还可以，但是依旧后期乏力 能用的队友挺多的',
       review: 'A0 Shire is a decent DPS carry with a wide variety of team-building options, allowing her to work with many different supports and team compositions. However, her stats are starting to show their age compared to newer DPS carries. She\'s still a solid backup DPS option if you desperately need a carry and there aren\'t any better DPS banners available at the moment.',
       reviewZh: '还可以，但是依旧后期乏力 能用的队友挺多的'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1570,23 +1192,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '过牌工具人，多黄卡，普攻拐 因为拐力缺乏在逐渐退出历史舞台了。',
       review: 'Shizuru the Summer Chaser is a pure deck-cycling support who also provides Auto-Attack Boost, making her useful for characters like Shire, Ren, and other Auto-Attack-focused carries. She has plenty of yellow cards, allowing her to contribute to team cycling and maintain a smooth card flow. However, Shizuru is gradually falling out of the meta because she lacks meaningful DMG Boost utility, making her less competitive compared to newer supports.',
       reviewZh: '过牌工具人，多黄卡，普攻拐 因为拐力缺乏在逐渐退出历史舞台了。'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1611,23 +1216,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '新手帮手，前期无压力，中期还可以，后期换C吧',
       review: 'A0 Sommer has a solid kit that makes her a great DPS carry for beginners, as she is relatively easy to use and performs well in early-game content. However, if you\'re no longer a beginner, Sommer probably isn\'t the DPS carry you\'re looking for, as her stats have started to fall behind the current meta. Like many other off-meta DPS carries, she\'s only really worth pulling if you\'re a new player who needs a reliable carry or if you\'re desperately looking for a DPS option when no better banners are available.',
       reviewZh: '新手帮手，前期无压力，中期还可以，后期换C吧'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1652,23 +1240,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '等歪就行，开荒好用，越到后期越乏力',
       review: 'A0 Stella is a very versatile support who can fit into a wide variety of teams, but is she really worth spending resources to pull? I\'d say just wait until you lose a 50/50 to her. While she performs well in the early game, her value starts to fall off as you progress into the mid and late game. Her kit simply doesn\'t fit the playstyle and demands of modern endgame teams, making her a much less appealing investment compared to newer supports.',
       reviewZh: '等歪就行，开荒好用，越到后期越乏力'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1693,23 +1264,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '能生成暗艺的奶妈 还是太out了',
       review: 'A0 Suen is basically a healer who can generate [Shadowcraft], and yeah, that\'s pretty much it. For beginners, Suen can be a little tricky to use because her kit sacrifices her own HP in exchange for self-healing through Auto-Attacks. This can sometimes cause her to die before the rest of the team, especially if you don\'t manage her HP properly. If your Suen keeps dying, well, maybe it\'s time to actually read her kit, huh?',
       reviewZh: '能生成暗艺的奶妈 还是太out了'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1734,23 +1288,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '挺好的，能组城墙（没伤害），还能组冰男队（可有可无）',
       review: 'A0 Tennie can do a bit of everything, but she isn\'t exactly the most versatile support. She works particularly well in certain teams, such as Connor teams, where her shield generation helps Connor stack up ATK. In the current meta, she also performs well in Eliade teams, providing additional Cost Regen to keep Eliade running smoothly. However, is she really worth spending resources to pull? I\'d say no. Eliade doesn\'t necessarily need Tennie to function, and in most other team compositions, there are simply better support options available.',
       reviewZh: '挺好的，能组城墙（没伤害），还能组冰男队（可有可无）'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1776,23 +1313,20 @@ const CHARACTER_ROSTER = [
       review: 'A0 Ushana is definitely usable from the early game all the way to the late game, but if you\'re expecting to clear high-difficulty BCRL Battle Plan with A0 Ushana, haha, that\'s a pretty good joke. She deals a decent amount of damage and provides some Anti-Heal utility to weaken enemy healing. She will become stronger once Chelsea released, but by that point, you\'ll probably want A2 Ushana to properly take advantage of the synergy.',
       reviewZh: '开荒尚可，伤害达标而且有变相减疗 现在有切茜娅这个补强但是0觉吃不完buff'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'S',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'S',
+        highDifficulty: 'A',
+        costRecovery: 'D',
+        cardCycling: 'D',
+        review: 'A2 Ushana is a Key Awaken, significantly improving both her damage output and survivability (especially when paired with [Crimson Prophecy]). With the introduction of Chelsea as her dedicated support, Ushana\'s team has quickly become one of the current meta teams. A2 offers exceptional investment value, but investing beyond A2 provides very little return and is generally not recommended.',
+        reviewZh: '质变觉醒，输出和抗压（配合深红甲）能力都有较大提升 现在有了切茜娅这个专辅 可以说是一跃成为主流队伍 再往上就完全没性价比了'
+      }
+    ]
   },
   {
     name: 'Verlaine',
@@ -1816,23 +1350,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '重量级角色，不知道她除了能一直睡还能干嘛',
       review: 'The only real reason I can think of to pull Verlaine is her performance against Eternal in Calculation Recording, where she can help form a Perma-Sleep team that keeps enemies permanently asleep. It\'s definitely a fun team to play, but let\'s just ignore the damage output, haha. Outside of this niche strategy, I honestly don\'t see much reason to spend resources pulling for her.',
       reviewZh: '重量级角色，不知道她除了能一直睡还能干嘛'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1857,23 +1374,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '黑星辅助可以说是乌刹娜专辅',
       review: 'Chelsea can generate a large amount of [Reverengy], making Chelsea an excellent teammate for A2 Ushana, who can take full advantage of those cards. However, for A0 Ushana, Chelsea mainly provides a 50% [Erode] DMG Boost, while the only additional benefit A0 Ushana can gain comes from the UR Weapon [Critical Unpredicted Prototype].',
       reviewZh: '黑星辅助可以说是乌刹娜专辅'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1898,23 +1398,6 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '没啥好说的，无人机专辅，现在只能给妮蔻拉用',
       review: 'Anethum is a pure [Drone] support, and supporting [Drones] is pretty much all she does. Duh. She has practically zero versatility, and currently, the only team she really fits into is Nicola\'s team. If you actually spent your resources pulling for her, I don\'t know, man. You must really like her, you perv.',
       reviewZh: '没啥好说的，无人机专辅，现在只能给妮蔻拉用'
-    },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
     }
   },
   {
@@ -1940,22 +1423,31 @@ const CHARACTER_ROSTER = [
       review: 'A0 D-Ramis provides enough Cost Regen to sustain her own kit and can help compress the deck, improving overall deck cycling. She can also be slotted into Eliade teams as an additional support. She\'s not a bad character to have, and she can even be used to form an infinite-loop team. If you want to know more about that, go ask in Discord. I\'m not giving away the details here, lol. This is a tier list website, not a team-building website.',
       reviewZh: '费用自洽，可压缩牌库。可进伊利亚德队当插件'
     },
-    highAwaken: {
-      visible: true,
-      tier: 'C',
-      awakenLevel: 4,
-      role: 'TBD',
-      damage: 'C',
-      highDifficulty: 'C',
-      costRecovery: 'C',
-      cardCycling: 'C',
-      costEffectiveness: 'C',
-      damageNote: 'Placeholder — High Awaken rating not yet written.',
-      highDifficultyNote: 'Placeholder — High Awaken rating not yet written.',
-      costRecoveryNote: 'Placeholder — High Awaken rating not yet written.',
-      cardCyclingNote: 'Placeholder — High Awaken rating not yet written.',
-      costEffectivenessNote: 'Placeholder — High Awaken rating not yet written.',
-      review: 'Placeholder — High Awaken review not yet written.'
-    }
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'C',
+        highDifficulty: 'C',
+        costRecovery: 'A',
+        cardCycling: 'B',
+        review: 'A2 D-Ramis provides only minor improvements to the Main Carry\'s damage output and her overall damage amplification capabilities. Its main benefit is significantly improving the team\'s opening rotation, allowing for a smoother start to battle. Overall, A2 offers relatively poor investment value, and A0 is sufficient for most players.',
+        reviewZh: '2觉对于主C及增伤能力提升都较小，仅开局启动优化较大'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'D',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'A',
+        costRecovery: 'B',
+        cardCycling: 'B',
+        review: 'A5 D-Ramis offers relatively poor investment value. A4 forces the generation of a 3-Cost Green Card, which is generally a net negative outside of its minor survivability benefits and synergy with HP-based teams. A5 can consistently provide a 40% Final DMG Boost to a linked teammate or a 60% Final DMG Boost to herself, depending on the [Symbiosis] setup. However, compared to other supports requiring a similar level of investment, A5 D-Ramis offers significantly less value and is not recommended.',
+        reviewZh: '4觉强制生成3C绿卡除了少量生存收益以及生命体系的配合外纯负收益，5觉能提供稳定的40终伤或60自拐，于同价位辅助比性价比较低'
+      }
+    ]
   }
 ];

@@ -404,19 +404,6 @@ h2{
 #searchInput::placeholder{ color: var(--ink-faint); }
 #searchInput:focus{ border-color: var(--accent); }
 
-.upcoming-content{
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 10px; min-height: 360px; padding: 40px 16px;
-  border: 1px dashed var(--line); border-radius: 12px; margin-top: 18px;
-}
-.upcoming-content[hidden]{ display: none; }
-.upcoming-badge{
-  font-family:'Cinzel', serif; font-weight: 700; font-size: clamp(22px, 4vw, 30px);
-  color: var(--ink); letter-spacing: .04em;
-}
-.upcoming-content p{ margin: 0; color: var(--ink-faint); font-size: 14.5px; }
-.tab-panel.is-upcoming > :not(h1):not(h2):not(.mode-switch):not(.upcoming-content):not(.tier-intro){ display: none !important; }
-.tab-panel.is-upcoming .tier-intro > :not(h1):not(.mode-switch){ display: none !important; }
 
 .table-scroll-hint{
   display: none;

@@ -27,16 +27,17 @@ class CardTooltipController {
   }
 
   buildContent(cardElement){
-    const character = this.characterRepository.findByName(cardElement.dataset.character);
-    if (!character) return;
-    const data = character[this.mode];
+    const entry = this.characterRepository.findEntry(this.mode, cardElement.dataset.entry);
+    if (!entry) return;
+    const character = entry.character;
+    const data = entry.data;
     const config = MODE_CONFIG[this.mode];
 
-    const displayedTier = this.mode === 'a0' ? getA0Tier(character) : data.tier;
-    const provisionalSuffix = (this.mode === 'a0' && isA0TierProvisional(character)) ? t('shared.provisionalSuffix') : '';
+    const displayedTier = entry.tier;
+    const provisionalSuffix = entry.isProvisional ? t('shared.provisionalSuffix') : '';
 
     const tierLabel = this.mode === 'highAwaken'
-      ? `${t(config.tierLabelKey)} (A${escapeHtml(String(data.awakenLevel))})`
+      ? `${t(config.tierLabelKey)} (${entry.awakenLabel})`
       : `${t(config.tierLabelKey)}${provisionalSuffix}`;
 
     const headlineRow = `

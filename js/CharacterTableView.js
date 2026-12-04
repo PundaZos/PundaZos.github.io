@@ -2,6 +2,8 @@
 // CharacterTableView — renders the searchable, sortable Characters
 // table. Columns, sorting fields, and expanded-detail content all
 // depend on which rating system (mode) is currently active.
+// Each row is a RatingEntry: one per character in A0 mode, one per
+// rated breakpoint in High Awaken mode.
 // ============================================================
 class CharacterTableView {
   constructor(theadElement, tbodyElement, searchInputElement, characterRepository, imageResolver){
@@ -11,7 +13,7 @@ class CharacterTableView {
     this.characterRepository = characterRepository;
     this.imageResolver = imageResolver;
     this.mode = 'a0';
-    this.expandedCharacterNames = new Set();
+    this.expandedEntryIds = new Set();
     this.sortState = { key: null, direction: 'asc' };
 
     this.theadElement.addEventListener('click', event => this.handleHeaderClick(event));
@@ -23,7 +25,7 @@ class CharacterTableView {
     if (this.mode === mode) return;
     this.mode = mode;
     this.sortState = { key: null, direction: 'asc' };
-    this.expandedCharacterNames.clear();
+    this.expandedEntryIds.clear();
   }
 
   getColumns(){
@@ -45,8 +47,7 @@ class CharacterTableView {
       { key: 'damage', labelKey: 'col.damage', sortable: true },
       { key: 'highDifficulty', labelKey: 'col.highDifficulty', sortable: true },
       { key: 'costRecovery', labelKey: 'col.costRecovery', sortable: true },
-      { key: 'cardCycling', labelKey: 'col.cardCycling', sortable: true },
-      { key: 'costEffectiveness', labelKey: 'col.costEffectiveness', sortable: true }
+      { key: 'cardCycling', labelKey: 'col.cardCycling', sortable: true }
     ];
   }
 
@@ -81,42 +82,40 @@ class CharacterTableView {
     });
   }
 
-  getSortValue(character, key){
-    if (key === 'name') return getDisplayName(character).toLowerCase();
-    const data = character[this.mode];
-    if (key === 'awakenLevel') return data.awakenLevel;
-    if (key === 'tier'){
-      const tier = this.mode === 'a0' ? getA0Tier(character) : data.tier;
-      return GRADE_SORT_RANK[tier] ?? 99;
-    }
-    if (key in data && typeof data[key] === 'string' && GRADE_SORT_RANK[data[key]] !== undefined){
-      return GRADE_SORT_RANK[data[key]];
-    }
-    return 99;
+  getSortValue(entry, key){
+    if (key === 'name') return getDisplayName(entry.character).toLowerCase();
+    if (key === 'awakenLevel') return entry.awakenLevel;
+    if (key === 'tier') return GRADE_SORT_RANK[entry.tier] ?? 99;
+    const grade = entry.data[key];
+    return GRADE_SORT_RANK[grade] ?? 99;
   }
 
-  sortCharacters(characters){
+  // Ties fall back to name, then breakpoint, so a character's rows
+  // always stay in A1 → A5 order.
+  compareDefault(a, b){
+    return a.character.name.toLowerCase().localeCompare(b.character.name.toLowerCase())
+      || a.awakenLevel - b.awakenLevel;
+  }
+
+  sortEntries(entries){
     const { key, direction } = this.sortState;
-    if (key === null) return characters;
-    const sorted = [...characters].sort((a, b) => {
+    if (key === null) return entries;
+    return [...entries].sort((a, b) => {
       const valueA = this.getSortValue(a, key);
       const valueB = this.getSortValue(b, key);
       let comparison = typeof valueA === 'string'
         ? valueA.localeCompare(valueB)
         : valueA - valueB;
-      if (comparison === 0 && key !== 'name'){
-        comparison = a.name.toLowerCase().localeCompare(b.name.toLowerCase());
-      }
+      if (comparison === 0) comparison = this.compareDefault(a, b);
       return direction === 'asc' ? comparison : -comparison;
     });
-    return sorted;
   }
 
-  toggleCharacter(characterName){
-    if (this.expandedCharacterNames.has(characterName)){
-      this.expandedCharacterNames.delete(characterName);
+  toggleEntry(entryId){
+    if (this.expandedEntryIds.has(entryId)){
+      this.expandedEntryIds.delete(entryId);
     } else {
-      this.expandedCharacterNames.add(characterName);
+      this.expandedEntryIds.add(entryId);
     }
     this.render();
   }
@@ -124,7 +123,7 @@ class CharacterTableView {
   handleRowClick(event){
     const rowElement = event.target.closest('.char-row');
     if (!rowElement) return;
-    this.toggleCharacter(rowElement.dataset.character);
+    this.toggleEntry(rowElement.dataset.entry);
   }
 
   handleRowKeydown(event){
@@ -132,11 +131,12 @@ class CharacterTableView {
     const rowElement = event.target.closest('.char-row');
     if (!rowElement) return;
     event.preventDefault();
-    this.toggleCharacter(rowElement.dataset.character);
+    this.toggleEntry(rowElement.dataset.entry);
   }
 
-  renderCell(character, column){
-    const data = character[this.mode];
+  renderCell(entry, column){
+    const character = entry.character;
+    const data = entry.data;
 
     if (column.key === 'name'){
       const avatarSrc = this.imageResolver.getClosedUpIconSrc(character);
@@ -153,32 +153,31 @@ class CharacterTableView {
       return `<td><span class="level-badge">${escapeHtml(getLocalizedField(data, 'role'))}</span></td>`;
     }
     if (column.key === 'awakenLevel'){
-      return `<td><span class="level-badge">A${escapeHtml(String(data.awakenLevel))}</span></td>`;
+      return `<td><span class="level-badge">${escapeHtml(entry.awakenLabel)}</span></td>`;
     }
     if (column.key === 'tier'){
-      if (this.mode === 'a0'){
-        const tier = getA0Tier(character);
-        if (isA0TierProvisional(character)){
-          return `<td><div class="overall-badge is-provisional" data-grade="${tier}" title="${escapeHtml(t('shared.provisionalTitle'))}">${tier}</div><div class="level-note">${escapeHtml(t('shared.provisionalShort'))}</div></td>`;
-        }
-        return `<td><div class="overall-badge" data-grade="${tier}">${tier}</div></td>`;
+      const tier = entry.tier;
+      if (entry.isProvisional){
+        return `<td><div class="overall-badge is-provisional" data-grade="${tier}" title="${escapeHtml(t('shared.provisionalTitle'))}">${tier}</div><div class="level-note">${escapeHtml(t('shared.provisionalShort'))}</div></td>`;
       }
-      return `<td><div class="overall-badge" data-grade="${data.tier}">${data.tier}</div></td>`;
+      return `<td><div class="overall-badge" data-grade="${tier}">${tier}</div></td>`;
     }
     const grade = data[column.key];
     return `<td><span class="grade-badge" data-grade="${grade}">${grade}</span></td>`;
   }
 
-  renderDetailRow(character){
-    const data = character[this.mode];
+  renderDetailRow(entry){
+    const data = entry.data;
     const fields = MODE_CONFIG[this.mode].fields;
     const reviewText = getLocalizedField(data, 'review');
-    // A field only gets its own block when it actually says something
-    // different from the review — otherwise it's just the same brief
-    // summary repeated under a different heading, which isn't a real
-    // per-field explanation.
+    // A field only gets its own block when it has its own note that
+    // says something different from the review — otherwise it would
+    // just repeat the brief summary under a different heading.
     const fieldBlocks = fields
-      .filter(field => getLocalizedField(data, field.noteKey) !== reviewText)
+      .filter(field => {
+        const note = field.noteKey && getLocalizedField(data, field.noteKey);
+        return note && note !== reviewText;
+      })
       .map(field => `
       <div class="char-detail-block">
         <h4>${escapeHtml(t(field.labelKey))}</h4>
@@ -198,15 +197,15 @@ class CharacterTableView {
     </tr>`;
   }
 
-  renderRow(character){
-    const isExpanded = this.expandedCharacterNames.has(character.name);
+  renderRow(entry){
+    const isExpanded = this.expandedEntryIds.has(entry.id);
     const columns = this.getColumns();
-    const cells = columns.map(column => this.renderCell(character, column)).join('');
+    const cells = columns.map(column => this.renderCell(entry, column)).join('');
     const mainRow = `
-    <tr class="char-row${isExpanded ? ' expanded' : ''}" data-character="${escapeHtml(character.name)}" tabindex="0">
+    <tr class="char-row${isExpanded ? ' expanded' : ''}" data-entry="${escapeHtml(entry.id)}" tabindex="0">
       ${cells}
     </tr>`;
-    return isExpanded ? mainRow + this.renderDetailRow(character) : mainRow;
+    return isExpanded ? mainRow + this.renderDetailRow(entry) : mainRow;
   }
 
   renderEmptyState(message){
@@ -229,22 +228,22 @@ class CharacterTableView {
   render(){
     this.renderHeader();
 
-    const allCharacters = this.characterRepository.getAllForMode(this.mode);
-    if (allCharacters.length === 0){
-      this.renderEmptyState(t('shared.noCharactersYet'));
+    const allEntries = this.characterRepository.getEntriesForMode(this.mode);
+    if (allEntries.length === 0){
+      this.renderEmptyState(escapeHtml(t('shared.noCharactersYet')));
       this.updateSortIndicators();
       return;
     }
 
     const query = this.searchInputElement.value || '';
-    const visibleCharacters = this.sortCharacters(this.characterRepository.searchForMode(this.mode, query));
-    if (visibleCharacters.length === 0){
-      this.renderEmptyState(`${t('shared.noMatches')} "${escapeHtml(query.trim())}"`);
+    const visibleEntries = this.sortEntries(this.characterRepository.searchForMode(this.mode, query));
+    if (visibleEntries.length === 0){
+      this.renderEmptyState(`${escapeHtml(t('shared.noMatches'))} "${escapeHtml(query.trim())}"`);
       this.updateSortIndicators();
       return;
     }
 
-    this.tbodyElement.innerHTML = visibleCharacters.map(character => this.renderRow(character)).join('');
+    this.tbodyElement.innerHTML = visibleEntries.map(entry => this.renderRow(entry)).join('');
     this.attachAvatarFallbacks();
     this.updateSortIndicators();
   }

@@ -59,13 +59,16 @@ const A0_RATING_FIELDS = [
   { key: 'longevity', labelKey: 'field.longevity', noteKey: 'longevityNote', descKey: 'fieldDesc.longevity' }
 ];
 
-// High Awaken system: "is this character worth investing more copies into?"
+// High Awaken system: "is this breakpoint worth investing more copies into?"
+// Rated per breakpoint (see `highAwaken` in data.js). Like A0's
+// priority, the spreadsheet's "High Awaken Priority" column isn't a
+// separate field: it IS the entry's tier. Entries only carry a brief
+// summary (review), so these fields have no per-field notes.
 const HIGH_AWAKEN_RATING_FIELDS = [
-  { key: 'damage', labelKey: 'field.damage', noteKey: 'damageNote', descKey: 'fieldDesc.damage' },
-  { key: 'highDifficulty', labelKey: 'field.highDifficulty', noteKey: 'highDifficultyNote', descKey: 'fieldDesc.highDifficulty' },
-  { key: 'costRecovery', labelKey: 'field.costRecovery', noteKey: 'costRecoveryNote', descKey: 'fieldDesc.costRecovery' },
-  { key: 'cardCycling', labelKey: 'field.cardCycling', noteKey: 'cardCyclingNote', descKey: 'fieldDesc.cardCycling' },
-  { key: 'costEffectiveness', labelKey: 'field.costEffectiveness', noteKey: 'costEffectivenessNote', descKey: 'fieldDesc.costEffectiveness' }
+  { key: 'damage', labelKey: 'field.damage', descKey: 'fieldDesc.damage' },
+  { key: 'highDifficulty', labelKey: 'field.highDifficulty', descKey: 'fieldDesc.highDifficulty' },
+  { key: 'costRecovery', labelKey: 'field.costRecovery', descKey: 'fieldDesc.costRecovery' },
+  { key: 'cardCycling', labelKey: 'field.cardCycling', descKey: 'fieldDesc.cardCycling' }
 ];
 
 // Everything that differs between the two evaluation systems lives here,

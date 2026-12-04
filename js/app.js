@@ -147,15 +147,8 @@ class GachaTierListApp {
     writeUrlHash(this.tabController.activeTabId, this.getModeForTab(this.tabController.activeTabId));
   }
 
-  setUpcoming(sectionId, on){
-    const section = document.getElementById(sectionId);
-    section.classList.toggle('is-upcoming', on);
-    section.querySelector('[data-upcoming]').hidden = !on;
-  }
-
   applyTierListMode(mode){
     const config = MODE_CONFIG[mode];
-    this.setUpcoming('tier-list-section', mode === 'highAwaken');
     document.getElementById('tierListModeExplainer').textContent = t(config.explainerKey);
     this.tierDefinitionsView.setMode(mode);
     this.tierDefinitionsView.render();
@@ -171,7 +164,6 @@ class GachaTierListApp {
 
   applyCharactersMode(mode){
     const config = MODE_CONFIG[mode];
-    this.setUpcoming('characters-section', mode === 'highAwaken');
     document.getElementById('charactersModeExplainer').textContent = t(config.explainerKey);
     this.charactersDefinitionsView.setMode(mode);
     this.charactersDefinitionsView.render();

@@ -15,23 +15,24 @@ class TierBoardView {
     this.mode = mode;
   }
 
-  groupCharactersByTier(){
+  // Entries arrive sorted by name, then breakpoint; that order is kept
+  // inside each tier.
+  groupEntriesByTier(){
     const buckets = { S: [], A: [], B: [], C: [], D: [] };
-    for (const character of this.characterRepository.getAllForMode(this.mode)){
-      const tier = this.mode === 'a0' ? getA0Tier(character) : character.highAwaken.tier;
-      buckets[tier].push(character);
+    for (const entry of this.characterRepository.getEntriesForMode(this.mode)){
+      buckets[entry.tier].push(entry);
     }
-    GRADE_LETTERS.forEach(grade => buckets[grade].sort((a, b) => a.name.localeCompare(b.name)));
     return buckets;
   }
 
-  renderChip(character, grade){
+  renderChip(entry, grade){
+    const character = entry.character;
     const artSrc = this.imageResolver.getHalfBodyArtSrc(character);
     const initial = this.imageResolver.getInitial(character);
     const breakpointBadge = this.mode === 'highAwaken'
-      ? `<span class="tier-card-breakpoint">A${escapeHtml(String(character.highAwaken.awakenLevel))}</span>`
+      ? `<span class="tier-card-breakpoint">${escapeHtml(entry.awakenLabel)}</span>`
       : '';
-    const isProvisional = this.mode === 'a0' && isA0TierProvisional(character);
+    const isProvisional = entry.isProvisional;
     const provisionalClass = isProvisional ? ' is-provisional' : '';
     const provisionalBadge = isProvisional
       ? `<span class="tier-card-provisional" title="${escapeHtml(t('shared.provisionalTitle'))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
@@ -40,7 +41,7 @@ class TierBoardView {
       ? `<span class="tier-card-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON_SVG}</span>`
       : '';
     return `
-      <div class="tier-card${provisionalClass}" tabindex="0" data-character="${escapeHtml(character.name)}">
+      <div class="tier-card${provisionalClass}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
         <img class="tier-card-img" src="${escapeHtml(artSrc)}" alt="" data-initial="${escapeHtml(initial)}">
         <span class="tier-card-grade" style="background:var(${GRADE_TO_COLOR_VAR[grade]})"></span>
         ${breakpointBadge}
@@ -54,7 +55,7 @@ class TierBoardView {
   renderTierRow(grade, entries){
     const chipsHtml = entries.length === 0
       ? `<span class="tier-empty">${escapeHtml(t('shared.none'))}</span>`
-      : entries.map(character => this.renderChip(character, grade)).join('');
+      : entries.map(entry => this.renderChip(entry, grade)).join('');
     return `
     <div class="tier-row" data-tier="${grade}">
       <div class="tier-plaque">${grade}<small>${escapeHtml(t('shared.tier'))}</small></div>
@@ -74,7 +75,7 @@ class TierBoardView {
   }
 
   render(){
-    const buckets = this.groupCharactersByTier();
+    const buckets = this.groupEntriesByTier();
     this.boardElement.innerHTML = GRADE_LETTERS
       .map(grade => this.renderTierRow(grade, buckets[grade]))
       .join('');
