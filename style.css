@@ -862,7 +862,6 @@ tbody tr:last-child td{ border-bottom:none; }
   --tier-row-radius: 10px;
   --tier-letter-size: var(--font-size-tier);
   --character-card-width: 116px;
-  --character-card-height: 154px; /* ~3:4 */
   --character-card-gap: 10px;     /* between cards, both directions */
   /* Name size and inset are paired with each card width so the longest
      names (e.g. "Shizuru the Summer Chaser") fit in two lines. */
@@ -898,22 +897,26 @@ tbody tr:last-child td{ border-bottom:none; }
 .tier-row[data-tier="C"] .tier-plaque{ background: var(--c-vivid); }
 .tier-row[data-tier="D"] .tier-plaque{ background: var(--d-vivid); }
 
-/* Fixed-size cards packed from the left and wrapped as needed: a part-
-   filled line is neither stretched nor centred, and the row is only as
-   tall as its lines of cards. */
+/* As many columns as fit at the card's minimum width; the width left
+   over is shared out between them so a full line reaches the row's
+   right edge instead of ending in a gap. Every row has the same width,
+   so every card on the board is the same size. Cards fill from the
+   left, and the row is only as tall as its lines of cards. */
 .tier-chips{
-  display: flex; flex-wrap: wrap;
-  align-content: flex-start; align-items: flex-start; justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--character-card-width), 1fr));
+  align-content: start; align-items: start;
   gap: var(--character-card-gap);
   padding: var(--tier-row-padding);
   min-width: 0;
 }
 /* An empty tier keeps its row but only needs room for one line of text. */
-.tier-chips.is-empty{ align-content: center; align-items: center; }
+.tier-chips.is-empty{ grid-template-columns: minmax(0, 1fr); align-content: center; }
 .tier-card{
   position: relative;
-  flex: 0 0 var(--character-card-width);
-  width: var(--character-card-width); height: var(--character-card-height);
+  /* Minimum size comes from --character-card-width; the column may make
+     it slightly wider and the height follows at 3:4. */
+  width: 100%; aspect-ratio: 3 / 4;
   box-sizing: border-box;
   /* Row radius 10px minus the 12px padding to the row edge is below
      zero: soft 4px. */
@@ -960,7 +963,7 @@ tbody tr:last-child td{ border-bottom:none; }
 @media (max-width: 1439px){
   #tierBoard{
     --tier-label-width: 60px;
-    --character-card-width: 108px; --character-card-height: 144px;
+    --character-card-width: 108px;
     --character-card-gap: 9px;
     --character-name-size: var(--font-size-xs);
     --character-name-inset: 5px;
@@ -972,7 +975,7 @@ tbody tr:last-child td{ border-bottom:none; }
     --tier-label-width: 52px;
     --tier-row-padding: 10px;
     --tier-letter-size: 1.75rem;
-    --character-card-width: 96px; --character-card-height: 128px;
+    --character-card-width: 96px;
     --character-card-gap: 8px;
     --character-name-size: var(--font-size-2xs);
     --character-name-inset: 4px;
@@ -988,7 +991,7 @@ tbody tr:last-child td{ border-bottom:none; }
        zero, so the cards' soft 4px corners stay concentric. */
     --tier-row-radius: 8px;
     --tier-letter-size: 1.5rem;
-    --character-card-width: 80px; --character-card-height: 107px;
+    --character-card-width: 80px;
     --character-card-gap: 6px;
   }
   .tier-plaque small{ font-size: 0.5625rem; }
