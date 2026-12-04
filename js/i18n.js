@@ -53,7 +53,6 @@ const TRANSLATIONS = {
     'shared.tierLabelHighAwaken': 'High Awaken Tier',
     'shared.review': 'Brief Summary',
     'shared.noCharactersYet': 'No characters in this list yet.',
-    'shared.noMatches': 'No characters match',
     'shared.tier': 'TIER',
     'shared.day': 'Day',
     'shared.night': 'Night',
@@ -105,7 +104,29 @@ const TRANSLATIONS = {
     'col.damage': 'Damage / Buffs',
     'col.highDifficulty': 'Survivability',
     'col.costRecovery': 'Cost Regen',
-    'col.cardCycling': 'Shuffle'
+    'col.cardCycling': 'Shuffle',
+
+    // Characters toolbar, result count and empty results
+    'filter.toolbarLabel': 'Search and filter characters',
+    'filter.role': 'Role',
+    'filter.allRoles': 'All roles',
+    'filter.allTiers': 'All tiers',
+    'filter.awaken': 'Awaken level',
+    'filter.allAwaken': 'All awaken levels',
+    'filter.reset': 'Reset',
+    'search.clear': 'Clear search',
+    'count.character': '{count} character',
+    'count.characters': '{count} characters',
+    'count.evaluation': '{count} evaluation',
+    'count.evaluations': '{count} evaluations',
+    'count.showingCharacters': 'Showing {shown} of {total} characters',
+    'count.showingEvaluations': 'Showing {shown} of {total} evaluations · {characters}',
+    'empty.title': 'No matching characters found.',
+    'empty.searchHint': 'Nothing matches “{query}”. Try a different name.',
+    'empty.filterHint': 'No characters match the selected filters. Try changing or clearing them.',
+    'empty.bothHint': 'Nothing matches “{query}” with the selected filters. Try adjusting your search or filters.',
+    'empty.reset': 'Reset search and filters',
+    'shared.notRated': 'Not rated'
   },
   zh: {
     'nav.brand': '抽卡梯队榜',
@@ -154,7 +175,6 @@ const TRANSLATIONS = {
     'shared.tierLabelHighAwaken': '高追评级',
     'shared.review': '简评',
     'shared.noCharactersYet': '该榜单暂无角色。',
-    'shared.noMatches': '没有符合条件的角色：',
     'shared.tier': '级',
     'shared.day': '日间',
     'shared.night': '夜间',
@@ -206,7 +226,28 @@ const TRANSLATIONS = {
     'col.damage': '出伤/增伤',
     'col.highDifficulty': '高难抗压',
     'col.costRecovery': '回费',
-    'col.cardCycling': '过牌'
+    'col.cardCycling': '过牌',
+
+    'filter.toolbarLabel': '搜索和筛选角色',
+    'filter.role': '定位',
+    'filter.allRoles': '全部定位',
+    'filter.allTiers': '全部评级',
+    'filter.awaken': '觉醒等级',
+    'filter.allAwaken': '全部觉醒',
+    'filter.reset': '重置',
+    'search.clear': '清除搜索',
+    'count.character': '{count} 名角色',
+    'count.characters': '{count} 名角色',
+    'count.evaluation': '{count} 条评价',
+    'count.evaluations': '{count} 条评价',
+    'count.showingCharacters': '显示 {shown} / {total} 名角色',
+    'count.showingEvaluations': '显示 {shown} / {total} 条评价 · {characters}',
+    'empty.title': '没有找到符合条件的角色。',
+    'empty.searchHint': '没有与“{query}”匹配的角色，请换个名字试试。',
+    'empty.filterHint': '没有角色符合所选筛选条件，请调整或清除筛选。',
+    'empty.bothHint': '在所选筛选条件下没有与“{query}”匹配的角色，请调整搜索或筛选。',
+    'empty.reset': '重置搜索和筛选',
+    'shared.notRated': '未评级'
   }
 };
 
@@ -221,6 +262,12 @@ function t(key){
   return (TRANSLATIONS[currentLanguage] && TRANSLATIONS[currentLanguage][key])
     || TRANSLATIONS.en[key]
     || key;
+}
+
+// Fills {name} placeholders in a translated string, e.g.
+// formatText('Showing {shown} of {total}', { shown: 5, total: 47 }).
+function formatText(template, values){
+  return template.replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
 }
 
 // A character's own `name` stays the stable identifier used for
@@ -243,8 +290,9 @@ function getLocalizedField(data, key){
 
 // Walks every element carrying a data-i18n* attribute and fills it
 // in from the current language. Separate attributes for plain text,
-// HTML (paragraphs that contain a <strong>), and input placeholders,
-// since each needs a different DOM property set.
+// HTML (paragraphs that contain a <strong>), input placeholders,
+// tooltips and accessible names, since each needs a different DOM
+// property set.
 function applyStaticTranslations(){
   document.title = t('tierList.title');
   document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -258,5 +306,8 @@ function applyStaticTranslations(){
   });
   document.querySelectorAll('[data-i18n-title]').forEach(element => {
     element.setAttribute('title', t(element.dataset.i18nTitle));
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+    element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
   });
 }

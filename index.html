@@ -161,14 +161,30 @@
     </button>
     <dl class="factor-definitions factor-definitions-compact" id="charactersFactorDefinitions" hidden></dl>
 
-    <div class="search-wrap">
-      <span class="icon icon-search search-icon" aria-hidden="true"></span>
-      <input type="text" id="searchInput" data-i18n-placeholder="characters.searchPlaceholder" placeholder="Search characters&hellip;" aria-label="Search characters">
+    <!-- Search, filters and the result count, all applied to the table
+         below (CharacterToolbarController / CharacterQuery). The awaken
+         filter is only shown on the High Awaken list. -->
+    <div class="char-toolbar" role="search" data-i18n-aria-label="filter.toolbarLabel" aria-label="Search and filter characters">
+      <div class="search-wrap">
+        <span class="icon icon-search search-icon" aria-hidden="true"></span>
+        <input type="text" id="searchInput" autocomplete="off" spellcheck="false" data-i18n-placeholder="characters.searchPlaceholder" placeholder="Search characters&hellip;" data-i18n-aria-label="characters.searchPlaceholder" aria-label="Search characters">
+        <button type="button" class="search-clear" id="searchClear" data-i18n-aria-label="search.clear" aria-label="Clear search" hidden>
+          <span class="icon icon-close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <select class="filter-select" id="roleFilter" data-i18n-aria-label="filter.role" aria-label="Role"></select>
+      <select class="filter-select" id="tierFilter" aria-label="Tier"></select>
+      <span class="filter-field" id="awakenFilterField" hidden>
+        <select class="filter-select" id="awakenFilter" data-i18n-aria-label="filter.awaken" aria-label="Awaken level"></select>
+      </span>
+      <button type="button" class="filter-reset" id="resetFilters" data-i18n="filter.reset">Reset</button>
+      <p class="char-count" id="charactersCount" aria-live="polite"></p>
     </div>
 
-    <p class="table-scroll-hint" data-i18n="characters.scrollHint">Swipe sideways to see all columns &rarr;</p>
-    <div class="table-wrap">
-      <table>
+    <p class="table-scroll-hint" id="tableScrollHint" data-i18n="characters.scrollHint" hidden>Swipe sideways to see all columns &rarr;</p>
+    <div class="table-wrap" id="charactersTableWrap">
+      <table class="char-table" id="charactersTable">
+        <caption class="visually-hidden" id="charactersTableCaption"></caption>
         <thead id="charactersTableHead"></thead>
         <tbody id="rosterBody"></tbody>
       </table>
@@ -194,6 +210,7 @@
 <!-- View classes -->
 <script src="js/LegendView.js"></script>
 <script src="js/ModeDefinitionsView.js"></script>
+<script src="js/CharacterQuery.js"></script>
 <script src="js/CharacterTableView.js"></script>
 <script src="js/TierBoardView.js"></script>
 <script src="js/CardTooltipController.js"></script>
@@ -205,7 +222,8 @@
 <script src="js/ModeSwitchController.js"></script>
 <script src="js/LanguageController.js"></script>
 <script src="js/CollabToggleController.js"></script>
-<script src="js/SearchController.js"></script>
+<script src="js/CharacterToolbarController.js"></script>
+<script src="js/TableLayoutController.js"></script>
 <script src="js/SettingsMenuController.js"></script>
 <script src="js/HomeEntryController.js"></script>
 

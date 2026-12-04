@@ -5,8 +5,8 @@ class GachaTierListApp {
   constructor(){
     this.characterRepository = new CharacterRepository(CHARACTER_ROSTER);
     this.imageResolver = new CharacterImageResolver(CHARACTER_IMAGE_CONFIG);
-    // Theme, language and collab are kept across visits; the search
-    // box only while the tab is open.
+    // Theme, language and collab are kept across visits; the Characters
+    // search and filters only while the tab is open.
     this.persistentPreferences = new PreferenceStore(() => window.localStorage, 'gachaTierList.');
     this.sessionPreferences = new PreferenceStore(() => window.sessionStorage, 'gachaTierList.');
   }
@@ -15,7 +15,6 @@ class GachaTierListApp {
     const tierBoardElement = document.getElementById('tierBoard');
     const charactersTableHeadElement = document.getElementById('charactersTableHead');
     const rosterTableBodyElement = document.getElementById('rosterBody');
-    const searchInputElement = document.getElementById('searchInput');
 
     // ---------- Language (apply before anything else renders) ----------
     this.languageController = new LanguageController(
@@ -43,9 +42,19 @@ class GachaTierListApp {
     this.tierListLegendView = new LegendView(document.getElementById('tierListLegend'));
     this.tierDefinitionsView = new ModeDefinitionsView(document.getElementById('tierFactorDefinitions'));
     this.charactersDefinitionsView = new ModeDefinitionsView(document.getElementById('charactersFactorDefinitions'));
+    // The Characters page's search and filters live in one query object,
+    // shared by the toolbar (which edits it) and the table (which reads it).
+    this.characterQuery = new CharacterQuery();
     this.characterTableView = new CharacterTableView(
-      charactersTableHeadElement, rosterTableBodyElement, searchInputElement,
-      this.characterRepository, this.imageResolver
+      {
+        table: document.getElementById('charactersTable'),
+        caption: document.getElementById('charactersTableCaption'),
+        thead: charactersTableHeadElement,
+        tbody: rosterTableBodyElement,
+        count: document.getElementById('charactersCount')
+      },
+      this.characterRepository, this.imageResolver, this.characterQuery,
+      () => this.characterToolbarController.reset()
     );
     this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver);
     this.cardTooltipController = new CardTooltipController(
@@ -65,13 +74,31 @@ class GachaTierListApp {
       mode => this.setCharactersMode(mode)
     );
 
-    // ---------- Search ----------
-    // Created before the first render below, so a restored search
-    // is already in the box when the table first draws.
-    this.searchController = new SearchController(
-      searchInputElement, this.sessionPreferences,
+    // ---------- Characters: search and filters ----------
+    // Created before the first render below, so a restored search and
+    // filters are already applied when the table first draws.
+    this.characterToolbarController = new CharacterToolbarController(
+      {
+        searchInput: document.getElementById('searchInput'),
+        clearButton: document.getElementById('searchClear'),
+        roleSelect: document.getElementById('roleFilter'),
+        tierSelect: document.getElementById('tierFilter'),
+        awakenSelect: document.getElementById('awakenFilter'),
+        awakenField: document.getElementById('awakenFilterField'),
+        resetButton: document.getElementById('resetFilters')
+      },
+      this.characterQuery, this.characterRepository, this.sessionPreferences,
       () => this.characterTableView.render()
     );
+
+    // ---------- Characters: table layout on narrow screens ----------
+    this.tableLayoutController = new TableLayoutController(
+      document.getElementById('charactersTableWrap'),
+      document.getElementById('charactersTable'),
+      document.querySelector('.topbar'),
+      document.getElementById('tableScrollHint')
+    );
+    this.characterTableView.onRendered = () => this.tableLayoutController.update();
 
     // ---------- Settings menu (holds collab, theme, language) ----------
     this.settingsMenuController = new SettingsMenuController(
@@ -129,6 +156,8 @@ class GachaTierListApp {
   // characters are currently visible (future/collab filters).
   rerenderVisibleData(){
     this.tierBoardView.render();
+    // The filter menus list only what's on the list, so they're rebuilt too.
+    this.characterToolbarController.refreshOptions();
     this.characterTableView.render();
   }
 
@@ -184,6 +213,7 @@ class GachaTierListApp {
     document.getElementById('charactersModeExplainer').textContent = t(config.explainerKey);
     this.charactersDefinitionsView.setMode(mode);
     this.charactersDefinitionsView.render();
+    this.characterToolbarController.setMode(mode);
     this.characterTableView.setMode(mode);
     this.characterTableView.render();
   }
