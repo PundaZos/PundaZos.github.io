@@ -1016,9 +1016,13 @@ h1.home-title{
 .char-row.expanded{ --row-bg: var(--table-row-expanded); }
 .char-row:hover{ --row-bg: var(--table-row-hover); }
 /* An open row and its review are one block: no divider between them
-   (the border stays, transparent, so nothing moves), and hovering the
-   open row keeps the shared colour instead of splitting the block. */
-.char-row.expanded > td{ border-bottom-color: transparent; }
+   (1px of padding replaces the border, so nothing moves, and the tier
+   stripe on the left runs on without a gap), and hovering the open row
+   keeps the shared colour instead of splitting the block. */
+.char-table tbody .char-row.expanded > td{
+  border-bottom: 0;
+  padding-bottom: calc(var(--table-cell-padding-y) + 1px);
+}
 .char-row.expanded:hover{ --row-bg: var(--table-row-expanded); }
 .char-row > td{ background: var(--row-bg); }
 .char-row:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
