@@ -318,10 +318,7 @@ h1{
 .settings-panel{
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
   width: 320px; max-width: calc(100vw - 32px);
-  background: var(--panel); border: 1px solid var(--line);
-  /* Concentric with the pill controls in its corner:
-     17px pill radius + 15px gap (padding + border) = 32px. */
-  border-radius: 32px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0,0,0,.28);
   padding: 12px 14px 4px;
 }
