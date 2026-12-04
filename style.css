@@ -256,12 +256,14 @@ h1{
 
 /* Settings controls — collab switch, theme switch and language
    dropdown all use .settings-control, so they share one size and
-   look: a pill with its text on the left and a switch or arrow on
+   look: a box with its text on the left and a switch or arrow on
    the right. */
 .settings-control{
   display:flex; align-items:center; justify-content: space-between; gap: 8px;
   width: 116px; height: 34px; flex-shrink: 0; box-sizing: border-box;
-  padding: 0 8px 0 12px; border-radius: 999px;
+  /* The settings panel is 12px and these sit 15px inside its corner,
+     so 12 - 15 < 0: soft 4px edge (matches the tier cards). */
+  padding: 0 8px 0 12px; border-radius: 4px;
   background: var(--bg); border: 1px solid var(--line); color: var(--ink-dim);
   font-family:'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -273,13 +275,15 @@ h1{
 .switch-input{ position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .switch-track{
   position: relative; flex-shrink: 0;
-  width: 34px; height: 18px; border-radius: 999px;
+  /* 8-9px inside the 4px control corner: soft 4px. */
+  width: 34px; height: 18px; border-radius: 4px;
   background: var(--panel); border: 1px solid var(--line);
   transition: background-color .2s ease, border-color .2s ease;
 }
 .switch-thumb{
   position: absolute; top: 1px; left: 1px;
-  width: 14px; height: 14px; border-radius: 50%;
+  /* 2px inside the 4px track: 4 - 2 = 2px. */
+  width: 14px; height: 14px; border-radius: 2px;
   background: var(--ink-faint); transition: transform .2s ease, background-color .2s ease;
 }
 /* Collab: Off/On text follows the checkbox; thumb slides right and lights up when on. */
