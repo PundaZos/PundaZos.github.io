@@ -1,4 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Fonts: self-hosted WOFF2 (latin subset), only the weights in use.
+   Cinzel = branding and page headings, Inter = interface and reading
+   text, JetBrains Mono = ratings and Awaken levels. Licences (SIL OFL
+   1.1) are in fonts/. Chinese text uses the system CJK fonts listed
+   in the fallback stacks below. */
+@font-face{
+  font-family: 'Cinzel'; font-style: normal; font-weight: 700;
+  font-display: swap;
+  src: url('fonts/cinzel-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 400;
+  font-display: swap;
+  src: url('fonts/inter-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 500;
+  font-display: swap;
+  src: url('fonts/inter-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 600;
+  font-display: swap;
+  src: url('fonts/inter-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root{
   /* Night theme: Industrial Minimalism. Surfaces step up in brightness
@@ -52,6 +86,50 @@
   color-scheme: dark;
 }
 
+/* Typography: shared by the Night and Day themes. Sizes are in rem
+   (1rem = 16px) so they follow the reader's browser font size. */
+:root{
+  --font-display: 'Cinzel', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+               'Microsoft YaHei', 'Noto Sans SC', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+               Consolas, monospace;
+
+  --font-size-2xs:  0.6875rem; /* 11px  tiny labels on card art          */
+  --font-size-xs:   0.75rem;   /* 12px  captions, column headers, roles,
+                                  Awaken badges                         */
+  --font-size-badge: 0.8125rem;/* 13px  rating badges, legend, controls  */
+  --font-size-sm:   0.875rem;  /* 14px  navigation, selectors, reviews,
+                                  card names, buttons                   */
+  --font-size-base: 0.9375rem; /* 15px  body text, table names          */
+  --font-size-md:   1rem;      /* 16px  Home paragraphs                  */
+  --font-size-subheading: 1.125rem; /* 18px  Home list-card headings     */
+  --font-size-lg:   1.25rem;   /* 20px  branding, section headings       */
+  --font-size-xl:   1.625rem;  /* 26px  main page headings               */
+  /* Main headings: 26px, easing down to 20px on very narrow phones so a
+     long word like "Recommendation" never runs past the panel. */
+  --font-size-heading: clamp(1.25rem, 7vw, var(--font-size-xl));
+  --font-size-tier: 2rem;      /* 32px  S/A/B/C/D tier board letters     */
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-badge:   1.2;
+  --line-height-tight:   1.3;  /* main headings                          */
+  --line-height-heading: 1.4;  /* section headings                       */
+  --line-height-table:   1.45; /* table content                          */
+  --line-height-normal:  1.6;  /* general body text                      */
+  --line-height-review:  1.7;  /* character reviews                      */
+  --line-height-relaxed: 1.75; /* Home paragraphs                        */
+
+  --letter-spacing-brand:   0.03em;
+  --letter-spacing-heading: 0.02em;
+  --letter-spacing-caps:    0.06em; /* uppercase labels and headers      */
+  --letter-spacing-badge:   0.02em;
+}
+
 [data-theme="light"]{
   --bg:        #F5F4F2;
   --panel:     #FFFFFF;
@@ -101,7 +179,10 @@ body{
   position: relative;
   background: var(--bg);
   color: var(--ink);
-  font-family:'Manrope', sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
   -webkit-font-smoothing: antialiased;
   padding: 0 20px 80px;
   transition: background-color .25s ease, color .25s ease;
@@ -138,13 +219,14 @@ body::before{
   display:flex; align-items:center; gap: 12px; flex-shrink:0;
 }
 .topbar-brand{
-  font-family:'Cinzel', serif; font-weight: 700; font-size: 16.5px;
-  letter-spacing: .02em; color: var(--ink); white-space:nowrap;
+  font-family: var(--font-display); font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg); line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-brand); color: var(--ink); white-space:nowrap;
 }
 .topbar-tabs{ display:flex; gap: 4px; }
 .topbar-tab{
-  font-family:'JetBrains Mono', monospace; font-size: 13.5px;
-  color: var(--ink-dim); text-decoration:none;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm); color: var(--ink-dim); text-decoration:none;
   padding: 7px 14px; border-radius: 999px; cursor:pointer;
   border: 1px solid transparent;
   background: none; -webkit-appearance:none; appearance:none;
@@ -165,13 +247,16 @@ body::before{
     row-gap: 8px; max-width: 220px;
   }
   .topbar-tabs{ grid-area: tabs; justify-self: center; }
-  .topbar-tab{ padding: 6px 11px; font-size: 12.5px; }
+  .topbar-tab{ padding: 6px 11px; font-size: var(--font-size-badge); }
 }
 
 .tab-panel{ display:none; }
 .tab-panel.active{ display:block; }
 
 ::selection{background: var(--ink); color: var(--bg);}
+/* Form controls don't inherit the page font by default. */
+button, input, select, textarea{ font-family: inherit; }
+strong, b{ font-weight: var(--font-weight-semibold); }
 /* No border-radius here: browsers draw the ring around the element's own
    corners (radius + offset), so it stays concentric. */
 :focus-visible{outline: 2px solid var(--accent); outline-offset: 2px;}
@@ -185,12 +270,9 @@ body::before{
   margin-bottom: 18px;
 }
 .tier-intro h1{
-  margin: 0 0 4px;
-  font-size: 21px;
-  letter-spacing: normal;
+  margin: 0 0 6px;
 }
 .tier-intro .lede{
-  font-size: 14px;
   max-width: none;
   margin-bottom: 14px;
 }
@@ -203,11 +285,12 @@ body::before{
 .factor-definition{ display:flex; gap: 14px; align-items: baseline; }
 .factor-definition dt{
   flex: 0 0 128px;
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 12.5px;
-  text-transform: uppercase; letter-spacing: .04em; color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-heading);
+  text-transform: uppercase; letter-spacing: var(--letter-spacing-caps); color: var(--ink);
 }
 .factor-definition dd{
-  margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-dim);
+  margin: 0; font-size: var(--font-size-base); line-height: var(--line-height-normal); color: var(--ink-dim);
 }
 @media (max-width: 640px){
   .factor-definition{ flex-direction: column; gap: 3px; }
@@ -218,8 +301,8 @@ body::before{
 .factor-definitions-toggle summary{
   cursor: pointer; list-style: none;
   display: inline-flex; align-items: center; gap: 7px;
-  font-family:'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  color: var(--ink-dim); user-select: none;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm); color: var(--ink-dim); user-select: none;
 }
 .factor-definitions-toggle summary::-webkit-details-marker{ display: none; }
 .factor-definitions-toggle summary:hover{ color: var(--ink); }
@@ -238,8 +321,8 @@ body::before{
 .def-toggle{
   background: none; border: none; padding: 0; cursor: pointer;
   display: inline-flex; align-items: center; gap: 7px;
-  font-family:'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  color: var(--ink-dim); white-space: nowrap;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm); color: var(--ink-dim); white-space: nowrap;
 }
 .def-toggle:hover{ color: var(--ink); }
 .def-toggle-arrow{
@@ -251,18 +334,19 @@ body::before{
 .def-toggle.open .def-toggle-arrow{ transform: rotate(90deg); }
 
 h1{
-  font-family:'Cinzel', serif;
-  font-weight: 900;
-  font-size: clamp(33px, 5.5vw, 50px);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   margin: 0 0 12px;
-  letter-spacing: .01em;
+  letter-spacing: var(--letter-spacing-heading);
   background: linear-gradient(180deg, var(--h1-g1) 0%, var(--h1-g2) 60%, var(--h1-g3) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lede{
   color: var(--ink-dim);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   max-width: 640px;
   margin: 0 0 20px;
 }
@@ -272,8 +356,8 @@ h1{
 }
 .legend-chip{
   display:flex; align-items:center; gap:7px;
-  font-family:'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-badge);
   color: var(--ink-dim);
   border: 1px solid var(--line);
   padding: 5px 10px 5px 6px;
@@ -293,7 +377,8 @@ h1{
      so 12 - 15 < 0: soft 4px edge (matches the tier cards). */
   padding: 0 8px 0 12px; border-radius: 4px;
   background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim);
-  font-family:'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-badge);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .settings-row:hover .settings-control, .settings-control:hover{ color: var(--ink); border-color: var(--ink-faint); }
@@ -356,8 +441,9 @@ h1{
 }
 .settings-panel[hidden]{ display: none; }
 .settings-title{
-  font-family:'JetBrains Mono', monospace; font-weight: 700; font-size: 11px;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; color: var(--ink-faint);
   margin-bottom: 4px;
 }
 .settings-row{
@@ -366,7 +452,7 @@ h1{
 }
 label.settings-row{ cursor: pointer; }
 .settings-title + .settings-row{ border-top-color: transparent; }
-.settings-label{ font-family:'Manrope', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.settings-label{ font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--ink); white-space: nowrap; }
 .visually-hidden{
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -392,14 +478,16 @@ label.settings-row{ cursor: pointer; }
   background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
 }
 h2{
-  font-family:'Cinzel', serif;
-  font-weight:700;
-  font-size: 21px;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-heading);
   margin: 0 0 4px;
   color: var(--ink);
 }
 .panel-sub{
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--ink-faint);
   margin: 0;
 }
@@ -407,14 +495,22 @@ h2{
 #characters-section > .def-toggle{ margin: 14px 0; }
 #characters-section > .search-wrap{ margin: 18px 0 16px; display: block; }
 #characters-section #searchInput{ width: 100%; max-width: 260px; }
-.home-copy{ font-size: 16px; line-height: 1.75; color: var(--ink-dim); margin: 0 0 14px; }
-.home-subheading{ font-family:'Cinzel', serif; font-size: 18px; margin: 28px 0 12px; color: var(--ink); }
+.home-copy{ font-size: var(--font-size-md); line-height: var(--line-height-relaxed); color: var(--ink-dim); margin: 0 0 14px; }
+.home-subheading{
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg); line-height: var(--line-height-heading);
+  margin: 28px 0 12px; color: var(--ink);
+}
 .home-panel > h2{ margin-bottom: 16px; }
 .home-lists{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 6px; }
 .home-list-card{ border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--panel-2); }
-.home-list-card h3{ margin: 0 0 8px; font-size: 16.5px; color: var(--ink); }
-.home-list-card p{ margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-dim); }
-.home-rules{ margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.75; color: var(--ink-dim); }
+.home-list-card h3{
+  margin: 0 0 8px; color: var(--ink);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-subheading); line-height: var(--line-height-heading);
+}
+.home-list-card p{ margin: 0; font-size: var(--font-size-base); line-height: var(--line-height-normal); color: var(--ink-dim); }
+.home-rules{ margin: 0; padding-left: 22px; font-size: var(--font-size-md); line-height: var(--line-height-relaxed); color: var(--ink-dim); }
 .home-rules li{ margin-bottom: 10px; }
 .home-rules strong, .home-copy strong{ color: var(--ink); }
 @media (max-width: 640px){ .home-lists{ grid-template-columns: 1fr; } }
@@ -435,8 +531,9 @@ h2{
 }
 #searchInput{
   background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-  padding: 8px 12px 8px 32px; border-radius: 9px; font-family:'Manrope';
-  font-size: 14.5px; width: 210px;
+  padding: 8px 12px 8px 32px; border-radius: 9px;
+  font-family: var(--font-body); font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm); width: 210px;
 }
 #searchInput::placeholder{ color: var(--ink-faint); }
 #searchInput:focus{ border-color: var(--accent); }
@@ -444,7 +541,7 @@ h2{
 
 .table-scroll-hint{
   display: none;
-  font-family:'JetBrains Mono', monospace; font-size: 12.5px;
+  font-family: var(--font-body); font-size: var(--font-size-xs);
   color: var(--ink-faint); margin: 0 0 8px;
 }
 @media (max-width: 760px){
@@ -455,8 +552,9 @@ h2{
 .table-wrap{ overflow-x:auto; border-radius: 4px; border: 1px solid var(--line); }
 table{ width:100%; border-collapse:collapse; min-width: 720px; }
 thead th{
-  text-align:left; font-family:'JetBrains Mono', monospace; font-weight:500;
-  font-size: 12px; letter-spacing:.06em; text-transform:uppercase;
+  text-align:left; font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-caps); text-transform:uppercase;
   color: var(--ink-faint); background: var(--bg);
   padding: 11px 12px; border-bottom: 1px solid var(--line);
   white-space:nowrap;
@@ -473,11 +571,12 @@ thead th.sortable.sort-active{ color: var(--ink); }
 thead th.sortable.sort-active .sort-caret{ color: var(--ink); }
 tbody td{
   padding: 10px 12px; border-bottom: 1px solid var(--line);
+  line-height: var(--line-height-table);
   vertical-align: middle;
 }
 tbody tr:last-child td{ border-bottom:none; }
 .char-name{
-  font-weight: 700; font-size: 16px; color: var(--ink);
+  font-weight: var(--font-weight-semibold); font-size: var(--font-size-base); color: var(--ink);
   white-space: nowrap;
   display:flex; align-items:center; gap: 8px;
 }
@@ -490,8 +589,8 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 .char-avatar-fallback{
   display:inline-flex; align-items:center; justify-content:center;
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 14.5px;
-  color: var(--ink-dim); background: var(--panel-2);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); color: var(--ink-dim); background: var(--panel-2);
 }
 .char-row{ cursor: pointer; }
 .char-row.expanded{ background: var(--row-expanded); }
@@ -513,13 +612,17 @@ tbody tr:last-child td{ border-bottom:none; }
 .grade-badge, .level-badge, .overall-badge{
   display:inline-flex; align-items:center; justify-content:center;
   height: 26px; border-radius: 7px;
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 13.5px;
-  line-height: 1;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-badge); line-height: var(--line-height-badge);
+  letter-spacing: var(--letter-spacing-badge);
 }
 .grade-badge{ width: 30px; border: 1px solid transparent; }
 .level-badge{
   min-width: 30px; padding: 0 9px; box-sizing:border-box;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink-dim);
+  /* Role tags are words, not ratings: Inter rather than monospace. */
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); letter-spacing: normal; white-space: nowrap;
 }
 
 .char-detail-row td{ padding: 0; border-bottom: 1px solid var(--line); }
@@ -528,12 +631,13 @@ tbody tr:last-child td{ border-bottom:none; }
   padding: 18px 20px; background: var(--panel-2);
 }
 .char-detail-block h4{
-  font-family:'JetBrains Mono', monospace; font-size: 12px;
-  letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
   color: var(--ink-faint); margin: 0 0 8px;
 }
 .char-detail-block p{
-  font-size: 15px; line-height: 1.7; color: var(--ink-dim); margin: 0;
+  font-size: var(--font-size-sm); line-height: var(--line-height-review); color: var(--ink-dim); margin: 0;
   max-width: 720px;
 }
 @media (max-width: 720px){
@@ -553,7 +657,7 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 
 .overall-badge{
-  width: 34px; font-size: 14.5px; color: var(--plaque-ink); border:none;
+  width: 34px; color: var(--plaque-ink); border:none;
 }
 .overall-badge.is-provisional{
   border: 2px dashed var(--ink-faint); cursor: default;
@@ -574,13 +678,15 @@ tbody tr:last-child td{ border-bottom:none; }
 .tier-plaque{
   flex: 0 0 78px;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-family:'Cinzel', serif; font-weight:900; font-size: 29px;
+  font-family: var(--font-display); font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-tier); line-height: 1;
   color: var(--plaque-ink);
   position:relative;
 }
 .tier-plaque small{
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 10px;
-  letter-spacing:.05em; margin-top:2px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); line-height: var(--line-height-badge);
+  letter-spacing: var(--letter-spacing-caps); margin-top: 4px;
 }
 .tier-row[data-tier="S"] .tier-plaque{ background: var(--s-vivid); }
 .tier-row[data-tier="A"] .tier-plaque{ background: var(--a-vivid); }
@@ -613,7 +719,7 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 .tier-card-fallback{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  font-family:'Cinzel', serif; font-weight:700; font-size: 48px;
+  font-family: var(--font-display); font-weight: var(--font-weight-bold); font-size: 3rem;
   color: var(--ink-faint); background: var(--bg);
 }
 .tier-card-scrim{
@@ -623,7 +729,7 @@ tbody tr:last-child td{ border-bottom:none; }
 }
 .tier-card-name{
   position:absolute; left:8px; right:8px; bottom:8px; z-index:2;
-  color:#fff; font-weight:700; font-size: 14px; line-height:1.25;
+  color:#fff; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height:1.25;
   text-align:center; text-shadow: 0 1px 4px rgba(0,0,0,.7);
 }
 .tier-card-grade{
@@ -631,17 +737,17 @@ tbody tr:last-child td{ border-bottom:none; }
   width:9px; height:9px; border-radius:2.5px; transform:rotate(45deg);
   box-shadow: 0 0 0 2px rgba(0,0,0,.35);
 }
-.tier-empty{ color: var(--ink-faint); font-size: 14px; font-style:italic; }
+.tier-empty{ color: var(--ink-faint); font-size: var(--font-size-sm); }
 
 @media (max-width: 520px){
   .panel{ padding: 16px 14px 20px; }
-  .tier-plaque{ flex-basis: 50px; font-size: 21px; }
-  .tier-plaque small{ font-size: 8.5px; }
+  .tier-plaque{ flex-basis: 50px; font-size: 1.5rem; }
+  .tier-plaque small{ font-size: 0.5625rem; }
   .tier-chips{
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     padding: 10px; gap: 8px;
   }
-  .tier-card-name{ font-size: 12px; left: 5px; right: 5px; bottom: 6px; }
+  .tier-card-name{ font-size: var(--font-size-xs); left: 5px; right: 5px; bottom: 6px; }
 }
 
 .chip-tooltip{
@@ -653,15 +759,17 @@ tbody tr:last-child td{ border-bottom:none; }
   box-shadow: 0 10px 28px rgba(0,0,0,.28);
   pointer-events: none; min-width: 168px; max-width: 260px;
 }
-.chip-tooltip .tt-name .awaken-badge{ height: 22px; min-width: 30px; padding: 0 7px; font-size: 12.5px; border-radius: 5px; }
+.chip-tooltip .tt-name .awaken-badge{ height: 22px; min-width: 30px; padding: 0 7px; border-radius: 5px; }
 .chip-tooltip .tt-name{
-  font-family:'Cinzel', serif; font-weight:700; font-size: 14.5px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); line-height: var(--line-height-heading);
   color: var(--ink); margin-bottom: 8px; white-space:nowrap;
   display:flex; align-items:center; justify-content:space-between; gap: 10px;
 }
 .chip-tooltip .tt-row{
   display:flex; align-items:center; justify-content:space-between; gap: 14px;
-  font-family:'JetBrains Mono', monospace; font-size: 12.5px;
+  font-family: var(--font-body); font-size: var(--font-size-badge);
+  line-height: var(--line-height-table);
   color: var(--ink-faint); padding: 2px 0;
 }
 /* Keeps the last badge exactly 12px from the bottom edge, like the sides. */
@@ -669,16 +777,19 @@ tbody tr:last-child td{ border-bottom:none; }
 .chip-tooltip .tt-row-overall{
   padding-bottom: 7px; margin-bottom: 5px;
   border-bottom: 1px solid var(--line);
-  color: var(--ink); font-weight: 700;
+  color: var(--ink); font-weight: var(--font-weight-semibold);
 }
 .chip-tooltip .tt-badge{
   display:inline-flex; align-items:center; justify-content:center;
   width: 22px; height: 20px; border-radius: 5px;
-  font-weight:700; font-size: 12.5px; border: 1px solid transparent;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-badge);
+  border: 1px solid transparent;
 }
 .chip-tooltip .tt-badge-level{
   width:auto; padding: 0 8px;
   background: var(--surface); color: var(--ink-dim); border-color: var(--line);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
 }
 
 /* ============================================================
@@ -690,7 +801,8 @@ tbody tr:last-child td{ border-bottom:none; }
   margin: 4px 0 16px;
 }
 .mode-switch-btn{
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size:13px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); line-height: var(--line-height-badge);
   padding:8px 16px; border-radius:999px; border:none; cursor:pointer;
   background:none; color:var(--ink-dim);
 }
@@ -703,7 +815,7 @@ tbody tr:last-child td{ border-bottom:none; }
 :root:not([data-theme="light"]) .settings-control:hover{ background: var(--surface-hover); }
 
 .mode-explainer{
-  font-size:14px; color:var(--ink-dim); line-height:1.6; margin: 0 0 16px; max-width:none;
+  font-size: var(--font-size-base); color:var(--ink-dim); line-height: var(--line-height-normal); margin: 0 0 16px; max-width:none;
 }
 
 /* Awaken-breakpoint tag on High Awaken tier cards, e.g. "A2" */
@@ -727,15 +839,19 @@ tbody tr:last-child td{ border-bottom:none; }
   display:inline-flex; align-items:center; justify-content:center;
   min-width: 34px; height: 26px; padding: 0 9px; box-sizing: border-box;
   border-radius: 7px; background: var(--awaken-bg); color: var(--awaken-ink);
-  font-family:'JetBrains Mono', monospace; font-weight: 800; font-size: 13.5px;
-  letter-spacing: .02em; line-height: 1;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-badge);
+  letter-spacing: var(--letter-spacing-badge);
 }
 /* On card art: a solid fill with a shadow, so it stands out on any
    image in both themes. */
 .tier-card-breakpoint{
   position:absolute; top:6px; right:6px; z-index:2;
-  font-family:'JetBrains Mono', monospace; font-weight:800; font-size:14px;
-  letter-spacing: .02em; line-height: 1;
+  /* 13px rather than 12px: it sits on character art and has to read at
+     a glance. */
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-badge); line-height: 1;
+  letter-spacing: var(--letter-spacing-badge);
   color: var(--awaken-ink); background: var(--awaken-bg);
   /* Card radius 4px minus the 7px inset (6px + 1px border) is below
      zero: soft 2px. */
@@ -743,11 +859,12 @@ tbody tr:last-child td{ border-bottom:none; }
   box-shadow: 0 2px 6px rgba(0,0,0,.45);
 }
 @media (max-width: 520px){
-  .tier-card-breakpoint{ top: 5px; right: 5px; font-size: 12px; padding: 4px 6px; }
+  .tier-card-breakpoint{ top: 5px; right: 5px; font-size: var(--font-size-xs); padding: 4px 6px; }
 }
 .tier-card-provisional{
   position:absolute; top:7px; right:7px; z-index:2;
-  font-family:'JetBrains Mono', monospace; font-weight:700; font-size:10.5px;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); letter-spacing: var(--letter-spacing-badge);
   color: var(--plaque-ink); background: var(--s-vivid); border-radius:2px; padding:2px 6px;
   cursor: default;
 }
