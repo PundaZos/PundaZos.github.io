@@ -144,7 +144,9 @@ body::before{
 .tab-panel.active{ display:block; }
 
 ::selection{background: var(--ink); color: var(--bg);}
-:focus-visible{outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;}
+/* No border-radius here: browsers draw the ring around the element's own
+   corners (radius + offset), so it stays concentric. */
+:focus-visible{outline: 2px solid var(--accent); outline-offset: 2px;}
 
 @media (prefers-reduced-motion: reduce){
   *{animation-duration: 0.001ms !important; transition-duration: 0.001ms !important;}
@@ -316,7 +318,10 @@ h1{
 .settings-panel{
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
   width: 320px; max-width: calc(100vw - 32px);
-  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); border: 1px solid var(--line);
+  /* Concentric with the pill controls in its corner:
+     17px pill radius + 15px gap (padding + border) = 32px. */
+  border-radius: 32px;
   box-shadow: 0 12px 32px rgba(0,0,0,.28);
   padding: 12px 14px 4px;
 }
@@ -416,7 +421,9 @@ h2{
 @media (max-width: 760px){
   .table-scroll-hint{ display: block; }
 }
-.table-wrap{ overflow-x:auto; border-radius: 10px; border: 1px solid var(--line); }
+/* Panel radius 14px minus its 23px padding is below zero, so the table
+   frame gets a soft 4px edge (same as the tier rows). */
+.table-wrap{ overflow-x:auto; border-radius: 4px; border: 1px solid var(--line); }
 table{ width:100%; border-collapse:collapse; min-width: 720px; }
 thead th{
   text-align:left; font-family:'JetBrains Mono', monospace; font-weight:500;
@@ -446,7 +453,9 @@ tbody tr:last-child td{ border-bottom:none; }
   display:flex; align-items:center; gap: 8px;
 }
 .char-avatar{
-  width: 34px; height: 34px; border-radius: 50%;
+  /* The last row's avatar sits 11px inside the 4px table corner, so it
+     gets a soft 4px edge rather than a circle. */
+  width: 34px; height: 34px; border-radius: 4px;
   object-fit: cover; object-position: center 15%;
   border: 1px solid var(--line); flex-shrink: 0; background: var(--bg);
 }
@@ -521,7 +530,8 @@ tbody tr:last-child td{ border-bottom:none; }
 
 .tier-row{
   display:flex; align-items: stretch;
-  border: 1px solid var(--line); border-radius: 10px;
+  /* Panel radius 14px minus its 23px padding is below zero: soft 4px. */
+  border: 1px solid var(--line); border-radius: 4px;
   overflow:hidden; margin-bottom: 10px;
   background: var(--bg);
 }
@@ -551,7 +561,9 @@ tbody tr:last-child td{ border-bottom:none; }
 .tier-card{
   position: relative;
   width: 100%; aspect-ratio: 120 / 158;
-  border-radius: 12px; overflow: hidden;
+  /* Row radius 4px minus the 15px gap to the row edge is below zero:
+     soft 4px. */
+  border-radius: 4px; overflow: hidden;
   background: var(--panel-2); border: 1px solid var(--line);
   cursor: default;
   transition: border-color .15s ease, transform .15s ease;
@@ -593,19 +605,19 @@ tbody tr:last-child td{ border-bottom:none; }
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     padding: 10px; gap: 8px;
   }
-  .tier-card{ border-radius: 10px; }
   .tier-card-name{ font-size: 12px; left: 5px; right: 5px; bottom: 6px; }
-  .tier-card-breakpoint{ top: 5px; right: 5px; font-size: 12px; padding: 4px 6px; border-radius: 6px; }
 }
 
 .chip-tooltip{
   position: fixed; z-index: 200; display:none;
   background: var(--panel); border: 1px solid var(--line);
-  border-radius: 10px; padding: 10px 12px;
+  /* Concentric with the 5px badges in its corners:
+     5px + 12px padding + 1px border = 18px. */
+  border-radius: 18px; padding: 12px;
   box-shadow: 0 10px 28px rgba(0,0,0,.28);
   pointer-events: none; min-width: 168px; max-width: 260px;
 }
-.chip-tooltip .tt-name .awaken-badge{ height: 22px; min-width: 30px; padding: 0 7px; font-size: 12.5px; border-radius: 6px; }
+.chip-tooltip .tt-name .awaken-badge{ height: 22px; min-width: 30px; padding: 0 7px; font-size: 12.5px; border-radius: 5px; }
 .chip-tooltip .tt-name{
   font-family:'Cinzel', serif; font-weight:700; font-size: 14.5px;
   color: var(--ink); margin-bottom: 8px; white-space:nowrap;
@@ -616,6 +628,8 @@ tbody tr:last-child td{ border-bottom:none; }
   font-family:'JetBrains Mono', monospace; font-size: 12.5px;
   color: var(--ink-faint); padding: 2px 0;
 }
+/* Keeps the last badge exactly 12px from the bottom edge, like the sides. */
+.chip-tooltip .tt-row:last-child{ padding-bottom: 0; }
 .chip-tooltip .tt-row-overall{
   padding-bottom: 7px; margin-bottom: 5px;
   border-bottom: 1px solid var(--line);
@@ -682,13 +696,18 @@ tbody tr:last-child td{ border-bottom:none; }
   font-family:'JetBrains Mono', monospace; font-weight:800; font-size:14px;
   letter-spacing: .02em; line-height: 1;
   color: var(--awaken-ink); background: var(--awaken-bg);
-  border-radius: 7px; padding: 5px 8px;
+  /* Card radius 4px minus the 7px inset (6px + 1px border) is below
+     zero: soft 2px. */
+  border-radius: 2px; padding: 5px 8px;
   box-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+@media (max-width: 520px){
+  .tier-card-breakpoint{ top: 5px; right: 5px; font-size: 12px; padding: 4px 6px; }
 }
 .tier-card-provisional{
   position:absolute; top:7px; right:7px; z-index:2;
   font-family:'JetBrains Mono', monospace; font-weight:700; font-size:10.5px;
-  color: var(--plaque-ink); background: var(--s-vivid); border-radius:5px; padding:2px 6px;
+  color: var(--plaque-ink); background: var(--s-vivid); border-radius:2px; padding:2px 6px;
   cursor: default;
 }
 .tier-card.is-provisional{ border-style: dashed; }
