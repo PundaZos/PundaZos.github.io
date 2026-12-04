@@ -44,7 +44,7 @@ class TierBoardView {
     // in style.css), as does the card border.
     return `
       <div class="tier-card${provisionalClass}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
-        <img class="tier-card-img" src="${escapeHtml(artSrc)}" alt="" data-initial="${escapeHtml(initial)}">
+        <img class="tier-card-img" src="${escapeHtml(artSrc)}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(initial)}">
         <span class="tier-card-grade"></span>
         ${breakpointBadge}
         ${provisionalBadge}

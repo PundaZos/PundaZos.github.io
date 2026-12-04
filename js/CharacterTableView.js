@@ -294,7 +294,7 @@ class CharacterTableView {
         : '';
       return `<td class="${cellClass}"><div class="char-name">
         <span class="char-chevron">${CHEVRON_ICON}</span>
-        <img class="char-avatar" src="${escapeHtml(avatarSrc)}" alt="" data-initial="${escapeHtml(initial)}">
+        <img class="char-avatar" src="${escapeHtml(avatarSrc)}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(initial)}">
         <span class="char-name-text">${escapeHtml(getDisplayName(character))}${collabIcon}</span>
       </div></td>`;
     }

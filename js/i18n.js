@@ -362,6 +362,8 @@ function getLocalizedField(data, key){
 // property set.
 // The page title is set by the app for the current view (pageTitle.*).
 function applyStaticTranslations(){
+  // Lets screen readers, hyphenation and fonts use the right language.
+  document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const text = t(element.dataset.i18n);
     element.textContent = text;

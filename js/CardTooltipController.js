@@ -16,6 +16,10 @@ class CardTooltipController {
     boardElement.addEventListener('mouseout', event => this.handlePointerLeave(event));
     boardElement.addEventListener('focusin', event => this.handleFocusEnter(event));
     boardElement.addEventListener('focusout', event => this.handleFocusLeave(event));
+    // Escape dismisses the tooltip without moving focus.
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && this.isVisible()) this.hide();
+    });
   }
 
   setMode(mode){
@@ -54,10 +58,19 @@ class CardTooltipController {
     const statRows = config.fields.map(field => `
       <div class="tt-row">
         <span>${escapeHtml(t(field.labelKey))}</span>
-        <span class="tt-badge" data-grade="${data[field.key]}">${data[field.key]}</span>
+        ${this.renderGrade(data[field.key])}
       </div>`).join('');
 
     this.tooltipElement.innerHTML = `<div class="tt-name"><span>${escapeHtml(getDisplayName(character))}</span>${awakenBadge}</div>${headlineRow}${roleRow}${statRows}`;
+  }
+
+  // A missing rating shows a dash, like the table, never "undefined".
+  renderGrade(grade){
+    if (!GRADE_LETTERS.includes(grade)){
+      const label = escapeHtml(t('shared.notRated'));
+      return `<span class="tt-badge is-unrated" title="${label}" aria-label="${label}">–</span>`;
+    }
+    return `<span class="tt-badge" data-grade="${grade}">${grade}</span>`;
   }
 
   show(cardElement){
@@ -75,19 +88,23 @@ class CardTooltipController {
 
   // Places the tooltip below-right of (x, y), flipping to the other
   // side when it would run off the viewport, then clamps it so it
-  // always stays fully on screen (on a phone neither side may fit).
-  positionAt(x, y){
+  // always stays fully on screen and below the sticky bar (on a phone
+  // neither side may fit). aboveY, when given, is where to flip to
+  // (the top of a focused card, so the tooltip never covers it).
+  positionAt(x, y, aboveY = y){
     const pad = this.edgePadding;
     const margin = 8;
     const tooltipRect = this.tooltipElement.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
+    const topbar = document.querySelector('.topbar');
+    const minTop = (topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0) + margin;
     let left = x + pad;
     let top = y + pad;
     if (left + tooltipRect.width > viewportWidth - margin) left = x - tooltipRect.width - pad;
-    if (top + tooltipRect.height > viewportHeight - margin) top = y - tooltipRect.height - pad;
+    if (top + tooltipRect.height > viewportHeight - margin) top = aboveY - tooltipRect.height - pad;
     left = Math.max(margin, Math.min(left, viewportWidth - tooltipRect.width - margin));
-    top = Math.max(margin, Math.min(top, viewportHeight - tooltipRect.height - margin));
+    top = Math.max(minTop, Math.min(top, viewportHeight - tooltipRect.height - margin));
     this.tooltipElement.style.left = left + 'px';
     this.tooltipElement.style.top = top + 'px';
   }
@@ -113,7 +130,7 @@ class CardTooltipController {
     if (!cardElement) return;
     this.show(cardElement);
     const cardRect = cardElement.getBoundingClientRect();
-    this.positionAt(cardRect.left, cardRect.bottom);
+    this.positionAt(cardRect.left, cardRect.bottom, cardRect.top);
   }
 
   handleFocusLeave(event){

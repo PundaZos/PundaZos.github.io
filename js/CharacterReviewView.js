@@ -98,9 +98,9 @@ class CharacterReviewView {
       : '';
     return `
       <header class="review-header">
-        <img class="char-avatar review-icon" src="${escapeHtml(this.imageResolver.getClosedUpIconSrc(character))}" alt="" data-initial="${escapeHtml(this.imageResolver.getInitial(character))}">
+        <img class="char-avatar review-icon" src="${escapeHtml(this.imageResolver.getClosedUpIconSrc(character))}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(this.imageResolver.getInitial(character))}">
         <div class="review-identity">
-          <h3 class="review-name">${escapeHtml(getDisplayName(character))}${collabIcon}</h3>
+          <h2 class="review-name">${escapeHtml(getDisplayName(character))}${collabIcon}</h2>
           <p class="review-role">${this.renderRoles(entry)}</p>
         </div>
         <div class="review-badges">${awaken}${this.renderVerdict(entry)}</div>
@@ -138,7 +138,7 @@ class CharacterReviewView {
     }).join('');
     return `
       <section class="review-section">
-        <h4 class="review-section-title">${escapeHtml(t('review.ratingsTitle'))}</h4>
+        <h3 class="review-section-title">${escapeHtml(t('review.ratingsTitle'))}</h3>
         <dl class="review-stats" style="--review-stat-count: ${fields.length}">${cards}</dl>
       </section>`;
   }
@@ -157,7 +157,7 @@ class CharacterReviewView {
       })
       .map(field => `
         <div class="review-note">
-          <h5 class="review-note-title">${escapeHtml(t(field.labelKey))}</h5>
+          <h4 class="review-note-title">${escapeHtml(t(field.labelKey))}</h4>
           <div class="review-text">${this.renderParagraphs(getLocalizedField(entry.data, field.noteKey))}</div>
         </div>`).join('');
   }
@@ -170,7 +170,7 @@ class CharacterReviewView {
       : `<p class="review-missing">${escapeHtml(t('review.missing'))}</p>`;
     return `
       <section class="review-section">
-        <h4 class="review-section-title">${escapeHtml(title)}</h4>
+        <h3 class="review-section-title">${escapeHtml(title)}</h3>
         ${body}${this.renderFieldNotes(entry, getLocalizedField(entry.data, 'review'))}
       </section>`;
   }
@@ -208,7 +208,7 @@ class CharacterReviewView {
       if (highAwakenEntries.length > 1){
         groups.push(`
           <div class="review-related-group">
-            <h4 class="review-section-title">${escapeHtml(t('review.otherAwakens'))}</h4>
+            <h3 class="review-section-title">${escapeHtml(t('review.otherAwakens'))}</h3>
             <div class="review-chips">${highAwakenEntries.map(target => this.renderAwakenChip(target, entry, isVisible('highAwaken', target.id))).join('')}</div>
           </div>`);
       }
@@ -226,7 +226,7 @@ class CharacterReviewView {
       // From A0, every High Awaken evaluation is offered; the visitor picks.
       groups.push(`
         <div class="review-related-group">
-          <h4 class="review-section-title">${escapeHtml(t('review.viewHighAwaken'))}</h4>
+          <h3 class="review-section-title">${escapeHtml(t('review.viewHighAwaken'))}</h3>
           <div class="review-chips">${highAwakenEntries.map(target => this.renderAwakenChip(target, null, isVisible('highAwaken', target.id))).join('')}</div>
         </div>`);
     }
