@@ -125,7 +125,7 @@ class CharacterReviewView {
       return `
         <div class="review-stat">
           <dt class="review-stat-label">${label}</dt>
-          <dd class="review-stat-value"><span class="review-stat-grade" data-grade="${grade}">${grade}</span><span class="review-stat-meaning">${escapeHtml(t(GRADE_MEANING_KEY[grade]))}</span></dd>
+          <dd class="review-stat-value"><span class="review-stat-grade" data-grade="${grade}">${grade}</span><span class="review-stat-meaning">${escapeHtml(t(RATING_MEANING_KEY[grade]))}</span></dd>
         </div>`;
     }).join('');
     return `

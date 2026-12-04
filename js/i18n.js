@@ -73,6 +73,12 @@ const TRANSLATIONS = {
     'grade.situational': 'Situational',
     'grade.notRecommended': 'Not Recommended',
 
+    'rating.superStrong': 'Super Strong',
+    'rating.strong': 'Strong',
+    'rating.average': 'Average',
+    'rating.weak': 'Weak',
+    'rating.superWeak': 'Super Weak',
+
     'field.content': 'Overall Evaluation',
     'field.versatility': 'Versatility',
     'field.longevity': 'Longevity',
@@ -207,6 +213,12 @@ const TRANSLATIONS = {
     'grade.solid': '可用',
     'grade.situational': '看情况',
     'grade.notRecommended': '不推荐',
+
+    'rating.superStrong': '超强',
+    'rating.strong': '强',
+    'rating.average': '一般',
+    'rating.weak': '弱',
+    'rating.superWeak': '超弱',
 
     'field.content': '整体评价',
     'field.versatility': '泛用',

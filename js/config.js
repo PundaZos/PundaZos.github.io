@@ -43,8 +43,15 @@ function isA0TierProvisional(character){
 const GRADE_TO_COLOR_VAR = {
   S: '--s-vivid', A: '--a-vivid', B: '--b-vivid', C: '--c-vivid', D: '--d-vivid'
 };
+// What a tier means as a recommendation (legend, tier filter, the
+// tier badge in a review).
 const GRADE_MEANING_KEY = {
   S: 'grade.excellent', A: 'grade.strong', B: 'grade.solid', C: 'grade.situational', D: 'grade.notRecommended'
+};
+// What a single supporting rating means (Damage / Buffs: A = Strong).
+// A separate scale: it describes strength, not whether to pull.
+const RATING_MEANING_KEY = {
+  S: 'rating.superStrong', A: 'rating.strong', B: 'rating.average', C: 'rating.weak', D: 'rating.superWeak'
 };
 
 // A0 system: "is this character worth obtaining at their first copy?"
