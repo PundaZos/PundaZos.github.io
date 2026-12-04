@@ -53,13 +53,16 @@ class TierBoardView {
   }
 
   renderTierRow(grade, entries){
-    const chipsHtml = entries.length === 0
-      ? `<span class="tier-empty">${escapeHtml(t('shared.none'))}</span>`
+    // An empty tier still gets its row (all five always show), with a
+    // one-line message instead of a card-height gap.
+    const isEmpty = entries.length === 0;
+    const chipsHtml = isEmpty
+      ? `<span class="tier-empty">${escapeHtml(t('tierList.emptyTier'))}</span>`
       : entries.map(entry => this.renderChip(entry, grade)).join('');
     return `
     <div class="tier-row" data-tier="${grade}">
       <div class="tier-plaque">${grade}<small>${escapeHtml(t('shared.tier'))}</small></div>
-      <div class="tier-chips">${chipsHtml}</div>
+      <div class="tier-chips${isEmpty ? ' is-empty' : ''}">${chipsHtml}</div>
     </div>`;
   }
 

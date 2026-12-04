@@ -38,6 +38,7 @@ const TRANSLATIONS = {
     'home.lastWords': 'To be fair, these tier lists are still somewhat subjective. While I\'ve consulted several top players and considered their feedback, there may still be gaps, inaccuracies, or things I\'ve overlooked. I appreciate your understanding, and feel free to point out any mistakes or share your suggestions. Feedback is always welcome!',
 
     'tierList.title': 'Gacha Recommendation Tier List',
+    'tierList.emptyTier': 'No characters currently assigned to this tier.',
 
     'characters.title': 'Characters',
     'characters.searchPlaceholder': 'Search characters…',
@@ -53,7 +54,6 @@ const TRANSLATIONS = {
     'shared.review': 'Brief Summary',
     'shared.noCharactersYet': 'No characters in this list yet.',
     'shared.noMatches': 'No characters match',
-    'shared.none': '— none —',
     'shared.tier': 'TIER',
     'shared.day': 'Day',
     'shared.night': 'Night',
@@ -139,6 +139,7 @@ const TRANSLATIONS = {
     'home.lastWords': '说实话，这些榜单仍带有一定的主观性。虽然我咨询了多位高玩并参考了他们的意见，但仍可能存在疏漏或不准确之处。感谢你的理解，也欢迎指出错误或提出建议，非常欢迎反馈！',
 
     'tierList.title': '抽卡推荐梯队榜',
+    'tierList.emptyTier': '该梯队目前没有角色。',
 
     'characters.title': '角色列表',
     'characters.searchPlaceholder': '搜索角色…',
@@ -154,7 +155,6 @@ const TRANSLATIONS = {
     'shared.review': '简评',
     'shared.noCharactersYet': '该榜单暂无角色。',
     'shared.noMatches': '没有符合条件的角色：',
-    'shared.none': '—— 暂无 ——',
     'shared.tier': '级',
     'shared.day': '日间',
     'shared.night': '夜间',

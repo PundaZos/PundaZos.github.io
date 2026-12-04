@@ -270,17 +270,24 @@ strong, b{ font-weight: var(--font-weight-semibold); }
   *{animation-duration: 0.001ms !important; transition-duration: 0.001ms !important;}
 }
 
+/* Tier List header: heading → selector 12px, selector → description
+   16px, description → legend 12px, legend → "What do these ratings
+   mean?" 12px, then 22px down to the first tier row. Scoped to the
+   Tier List so the Characters page's spacing is unchanged. */
 .tier-intro{
-  padding: 0 0 22px;
-  margin-bottom: 18px;
+  padding: 0;
+  margin-bottom: 22px;
 }
 .tier-intro h1{
-  margin: 0 0 6px;
+  margin: 0 0 12px;
 }
+.tier-intro .mode-switch{ margin: 0 0 16px; }
 .tier-intro .lede{
   max-width: none;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
+.tier-intro .legend{ margin-top: 0; }
+.tier-intro .factor-definitions-toggle{ margin-top: 12px; }
 .factor-definitions{
   margin: 0;
   display: grid;
@@ -843,18 +850,40 @@ tbody tr:last-child td{ border-bottom:none; }
 .overall-badge[data-grade="C"]{ background: var(--c-vivid); }
 .overall-badge[data-grade="D"]{ background: var(--d-vivid); }
 
+/* ------------------------------------------------------------
+   Tier board layout. Both boards (A0 and High Awaken) use these
+   rules; every size comes from the variables below, and the media
+   queries further down only change the variables.
+   ------------------------------------------------------------ */
+#tierBoard{
+  --tier-label-width: 64px;       /* coloured tier label column */
+  --tier-row-padding: 12px;       /* inside the card area; also the label-to-cards gap */
+  --tier-row-gap: 10px;           /* between tier rows */
+  --tier-row-radius: 10px;
+  --tier-letter-size: var(--font-size-tier);
+  --character-card-width: 116px;
+  --character-card-height: 154px; /* ~3:4 */
+  --character-card-gap: 10px;     /* between cards, both directions */
+  /* Name size and inset are paired with each card width so the longest
+     names (e.g. "Shizuru the Summer Chaser") fit in two lines. */
+  --character-name-size: var(--font-size-badge);
+  --character-name-inset: 6px;    /* name's distance from the card's sides and bottom */
+  display: flex; flex-direction: column; gap: var(--tier-row-gap);
+}
+/* Label on the left, cards on the right. The label is a grid item, so
+   it stretches to the row's full height however many lines of cards
+   the row wraps onto, and appears once per tier. */
 .tier-row{
-  display:flex; align-items: stretch;
-  /* Panel radius 14px minus its 23px padding is below zero: soft 4px. */
-  border: 1px solid var(--line); border-radius: 4px;
-  overflow:hidden; margin-bottom: 10px;
+  display: grid; grid-template-columns: var(--tier-label-width) minmax(0, 1fr);
+  border: 1px solid var(--line); border-radius: var(--tier-row-radius);
+  overflow: hidden;
   background: var(--bg);
 }
 .tier-plaque{
-  flex: 0 0 78px;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 8px 0;
   font-family: var(--font-display); font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-tier); line-height: 1;
+  font-size: var(--tier-letter-size); line-height: 1;
   color: var(--plaque-ink);
   position:relative;
 }
@@ -869,17 +898,25 @@ tbody tr:last-child td{ border-bottom:none; }
 .tier-row[data-tier="C"] .tier-plaque{ background: var(--c-vivid); }
 .tier-row[data-tier="D"] .tier-plaque{ background: var(--d-vivid); }
 
+/* Fixed-size cards packed from the left and wrapped as needed: a part-
+   filled line is neither stretched nor centred, and the row is only as
+   tall as its lines of cards. */
 .tier-chips{
-  flex:1; display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  align-content: flex-start; gap: 14px;
-  padding: 14px; min-height: 58px;
+  display: flex; flex-wrap: wrap;
+  align-content: flex-start; align-items: flex-start; justify-content: flex-start;
+  gap: var(--character-card-gap);
+  padding: var(--tier-row-padding);
+  min-width: 0;
 }
+/* An empty tier keeps its row but only needs room for one line of text. */
+.tier-chips.is-empty{ align-content: center; align-items: center; }
 .tier-card{
   position: relative;
-  width: 100%; aspect-ratio: 120 / 158;
-  /* Row radius 4px minus the 15px gap to the row edge is below zero:
-     soft 4px. */
+  flex: 0 0 var(--character-card-width);
+  width: var(--character-card-width); height: var(--character-card-height);
+  box-sizing: border-box;
+  /* Row radius 10px minus the 12px padding to the row edge is below
+     zero: soft 4px. */
   border-radius: 4px; overflow: hidden;
   background: var(--panel-2); border: 1px solid var(--line);
   cursor: default;
@@ -903,26 +940,61 @@ tbody tr:last-child td{ border-bottom:none; }
   pointer-events: none;
 }
 .tier-card-name{
-  position:absolute; left:8px; right:8px; bottom:8px; z-index:2;
-  color:#fff; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height:1.25;
+  position:absolute; z-index:2;
+  left: var(--character-name-inset); right: var(--character-name-inset); bottom: var(--character-name-inset);
+  color:#fff; font-weight: var(--font-weight-semibold); font-size: var(--character-name-size); line-height:1.25;
   text-align:center; text-shadow: 0 1px 4px rgba(0,0,0,.7);
+  overflow-wrap: break-word;
 }
 .tier-card-grade{
   position:absolute; top:7px; left:7px; z-index:2;
   width:9px; height:9px; border-radius:2.5px; transform:rotate(45deg);
   box-shadow: 0 0 0 2px rgba(0,0,0,.35);
 }
-.tier-empty{ color: var(--ink-faint); font-size: var(--font-size-sm); }
+.tier-empty{
+  color: var(--ink-faint);
+  font-size: var(--font-size-sm); line-height: var(--line-height-heading);
+}
 
+/* Desktop */
+@media (max-width: 1439px){
+  #tierBoard{
+    --tier-label-width: 60px;
+    --character-card-width: 108px; --character-card-height: 144px;
+    --character-card-gap: 9px;
+    --character-name-size: var(--font-size-xs);
+    --character-name-inset: 5px;
+  }
+}
+/* Tablet */
+@media (max-width: 1023px){
+  #tierBoard{
+    --tier-label-width: 52px;
+    --tier-row-padding: 10px;
+    --tier-letter-size: 1.75rem;
+    --character-card-width: 96px; --character-card-height: 128px;
+    --character-card-gap: 8px;
+    --character-name-size: var(--font-size-2xs);
+    --character-name-inset: 4px;
+  }
+}
+/* Mobile: 80px cards fit three per line on a 390px phone. */
+@media (max-width: 767px){
+  #tierBoard{
+    --tier-label-width: 44px;
+    --tier-row-padding: 8px;
+    --tier-row-gap: 8px;
+    /* Cards sit 9px in (8px padding + 1px border); 8px − 9px is below
+       zero, so the cards' soft 4px corners stay concentric. */
+    --tier-row-radius: 8px;
+    --tier-letter-size: 1.5rem;
+    --character-card-width: 80px; --character-card-height: 107px;
+    --character-card-gap: 6px;
+  }
+  .tier-plaque small{ font-size: 0.5625rem; }
+}
 @media (max-width: 520px){
   .panel{ padding: 16px 14px 20px; }
-  .tier-plaque{ flex-basis: 50px; font-size: 1.5rem; }
-  .tier-plaque small{ font-size: 0.5625rem; }
-  .tier-chips{
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-    padding: 10px; gap: 8px;
-  }
-  .tier-card-name{ font-size: var(--font-size-xs); left: 5px; right: 5px; bottom: 6px; }
 }
 
 .chip-tooltip{
@@ -1033,7 +1105,8 @@ tbody tr:last-child td{ border-bottom:none; }
   border-radius: 2px; padding: 5px 8px;
   box-shadow: 0 2px 6px rgba(0,0,0,.45);
 }
-@media (max-width: 520px){
+/* Smaller badge on the smaller mobile cards. */
+@media (max-width: 767px){
   .tier-card-breakpoint{ top: 5px; right: 5px; font-size: var(--font-size-xs); padding: 4px 6px; }
 }
 .tier-card-provisional{

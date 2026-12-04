@@ -73,13 +73,21 @@ class CardTooltipController {
     return this.tooltipElement.style.display === 'block';
   }
 
+  // Places the tooltip below-right of (x, y), flipping to the other
+  // side when it would run off the viewport, then clamps it so it
+  // always stays fully on screen (on a phone neither side may fit).
   positionAt(x, y){
     const pad = this.edgePadding;
+    const margin = 8;
     const tooltipRect = this.tooltipElement.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
     let left = x + pad;
     let top = y + pad;
-    if (left + tooltipRect.width > window.innerWidth - 8) left = x - tooltipRect.width - pad;
-    if (top + tooltipRect.height > window.innerHeight - 8) top = y - tooltipRect.height - pad;
+    if (left + tooltipRect.width > viewportWidth - margin) left = x - tooltipRect.width - pad;
+    if (top + tooltipRect.height > viewportHeight - margin) top = y - tooltipRect.height - pad;
+    left = Math.max(margin, Math.min(left, viewportWidth - tooltipRect.width - margin));
+    top = Math.max(margin, Math.min(top, viewportHeight - tooltipRect.height - margin));
     this.tooltipElement.style.left = left + 'px';
     this.tooltipElement.style.top = top + 'px';
   }
