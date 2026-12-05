@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+  <!-- Crescent moon: shown in the day theme, on the button that switches
+       to the night theme. Drawn in black; used as a CSS mask. -->
+  <path d="M16.4 12.3A6.6 6.6 0 0 1 7.7 3.6a6.6 6.6 0 1 0 8.7 8.7Z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

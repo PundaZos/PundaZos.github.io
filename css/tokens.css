@@ -1,0 +1,237 @@
+/* ============================================================
+   tokens.css — fonts and design tokens: the Night theme (default),
+   typography, the Day theme ([data-theme="light"]) and the railway
+   identity's sizes and colours. Everything else reads these.
+   Stylesheets load in this order (index.html): tokens, base, home,
+   characters, tier-list, components, identity. Later files may
+   refine earlier ones, so keep the order.
+   ============================================================ */
+/* Fonts: self-hosted WOFF2 (latin subset), only the weights in use.
+   Cinzel = branding and page headings, Inter = interface and reading
+   text, JetBrains Mono = ratings and Awaken levels. Licences (SIL OFL
+   1.1) are in db/fonts/. Chinese text uses the system CJK fonts listed
+   in the fallback stacks below. */
+@font-face{
+  font-family: 'Cinzel'; font-style: normal; font-weight: 700;
+  font-display: swap;
+  src: url('../db/fonts/cinzel-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 400;
+  font-display: swap;
+  src: url('../db/fonts/inter-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 500;
+  font-display: swap;
+  src: url('../db/fonts/inter-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'Inter'; font-style: normal; font-weight: 600;
+  font-display: swap;
+  src: url('../db/fonts/inter-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600;
+  font-display: swap;
+  src: url('../db/fonts/jetbrains-mono-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{
+  /* Night theme: Industrial Minimalism. Surfaces step up in brightness
+     from the page (darkest) to panels, then interactive controls, then
+     hover. */
+  --bg:            #101114; /* page background (darkest)                 */
+  --panel:         #191B20; /* content panels and the navigation bar     */
+  --panel-end:     #191B20; /* bottom of the panel fill (flat at night)  */
+  --panel-2:       #24272E; /* raised areas inside panels: home cards,
+                               expanded character details               */
+  --surface:       #24272E; /* interactive controls at rest: search,
+                               mode switch, settings controls, tags      */
+  --surface-hover: #2C3038; /* hover surfaces                            */
+  --line:          #32353D; /* borders and dividers                      */
+  --ink:           #EAECEF; /* primary text                              */
+  --ink-dim:       #A0A6B0; /* secondary text: descriptions, reviews     */
+  --ink-faint:     #9197A2; /* tertiary text: column headers, labels,
+                               placeholders (>= 4.5:1 on every surface)  */
+
+  /* Solid tier colours: tier plaques, overall tier badges, legend and
+     card diamonds. */
+  /* Stacking order, lowest to highest. Table layers only matter inside
+     the table; the navigation sits above all page content; its own
+     menu sits inside it; tooltips float above everything. */
+  --z-table-column: 1;
+  --z-table-header: 2;
+  --z-table-corner: 3;
+  --z-navigation: 100;
+  --z-menu: 10;
+  --z-tooltip: 200;
+  --nav-transition: 150ms ease;
+  --view-fade-duration: 150ms;
+
+  --s-vivid: #F2AD48;
+  --a-vivid: #BC91E6;
+  --b-vivid: #75B9E4;
+  --c-vivid: #83C99C;
+  --d-vivid: #91909F;
+
+  /* Text on the tinted rating badges. Same hues; A and D are a shade
+     lighter so they stay above 4.5:1 on their tint. */
+  --s: #F2AD48;
+  --a: #C7A3EC;
+  --b: #75B9E4;
+  --c: #83C99C;
+  --d: #ADACBA;
+
+  /* Tinted rating badges: a wash and an edge of the solid tier colour. */
+  --tint-fill: 16%;
+  --tint-edge: 40%;
+
+  --plaque-ink: #16131F;
+
+  --bg-glow:  #15171B;
+  --h1-g1:    #FFFFFF;
+  --h1-g2:    #D5D8DE;
+  --h1-g3:    #8F95A0;
+  --accent:   #EAECEF;
+  --accent-soft: rgba(234,236,239,.16);
+
+  color-scheme: dark;
+}
+
+/* Typography: shared by the Night and Day themes. Sizes are in rem
+   (1rem = 16px) so they follow the reader's browser font size. */
+:root{
+  --font-display: 'Cinzel', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+               'Microsoft YaHei', 'Noto Sans SC', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+               Consolas, monospace;
+
+  --font-size-2xs:  0.6875rem; /* 11px  tiny labels on card art          */
+  --font-size-xs:   0.75rem;   /* 12px  captions, column headers, roles,
+                                  Awaken badges                         */
+  --font-size-badge: 0.8125rem;/* 13px  rating badges, legend, controls  */
+  --font-size-sm:   0.875rem;  /* 14px  navigation, selectors, reviews,
+                                  card names, buttons                   */
+  --font-size-base: 0.9375rem; /* 15px  body text, table names          */
+  --font-size-md:   1rem;      /* 16px  Home paragraphs                  */
+  --font-size-subheading: 1.125rem; /* 18px  Home list-card headings     */
+  --font-size-lg:   1.25rem;   /* 20px  branding, section headings       */
+  --font-size-title: 1.375rem; /* 22px  Home entry card titles           */
+  --font-size-xl:   1.625rem;  /* 26px  main page headings               */
+  /* Home hero heading: 42px on desktop, easing down to 28px on phones. */
+  --font-size-display: clamp(1.75rem, 1.1rem + 2.8vw, 2.625rem);
+  /* Main headings: 26px, easing down to 20px on very narrow phones so a
+     long word like "Recommendation" never runs past the panel. */
+  --font-size-heading: clamp(1.25rem, 7vw, var(--font-size-xl));
+  --font-size-tier: 2rem;      /* 32px  S/A/B/C/D tier board letters     */
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-badge:   1.2;
+  --line-height-tight:   1.3;  /* main headings                          */
+  --line-height-heading: 1.4;  /* section headings                       */
+  --line-height-table:   1.45; /* table content                          */
+  --line-height-normal:  1.6;  /* general body text                      */
+  --line-height-relaxed: 1.75; /* Home paragraphs                        */
+
+  --letter-spacing-heading: 0.02em;
+  --letter-spacing-caps:    0.06em; /* uppercase labels and headers      */
+  --letter-spacing-badge:   0.02em;
+}
+
+[data-theme="light"]{
+  --bg:        #F5F4F2;
+  --panel:     #FFFFFF;
+  --panel-2:   #F0EFEC;
+  --line:      #DEDCD7;
+  --ink:       #1C1B19;
+  --ink-dim:   #5F5D59;
+  --ink-faint: #8C8A85;
+
+  --panel-end: #F0EFEC;
+  --surface:   #F5F4F2;
+  --surface-hover: #F0EFEC;
+
+  --s: #B87418;
+  --a: #7A4FC2;
+  --b: #206FA8;
+  --c: #2F8A4C;
+  --d: #6B6478;
+
+  /* The Day theme keeps its original tier colours. */
+  --s-vivid: #F0A63C;
+  --a-vivid: #B98CE8;
+  --b-vivid: #6FB8E8;
+  --c-vivid: #7FC98F;
+  --d-vivid: #8A8698;
+
+  --plaque-ink: #16131F;
+
+  --bg-glow:  #ECEBE7;
+  --h1-g1:    #111111;
+  --h1-g2:    #3D3B38;
+  --h1-g3:    #706E69;
+  --accent:   #1C1B19;
+  --accent-soft: rgba(0,0,0,.1);
+
+  color-scheme: light;
+}
+
+/* Railway identity (Task 9, see identity.css): its sizes and colours. */
+:root{
+  /* Signal amber (decorative details, A0) and technical blue (High
+     Awaken). Thin lines and hollow shapes only, never a filled
+     diamond, so nothing reads as a tier rating. */
+  --industrial-accent-primary: var(--s-vivid);
+  --industrial-accent-secondary: var(--b-vivid);
+  /* Page background: a 48px technical grid, every fourth line a step
+     stronger, like drafting paper. */
+  --industrial-grid-size: 48px;
+  --industrial-grid-major-size: 192px;
+  --industrial-grid-color: rgba(255,255,255,.016);
+  --industrial-grid-major-color: rgba(255,255,255,.024);
+  /* Home hero: a muted amber signal glow over a finer grid. */
+  --industrial-hero-glow: rgba(242,173,72,.075);
+  --industrial-hero-grid-size: 24px;
+  --industrial-hero-grid-color: rgba(255,255,255,.035);
+  /* Dividers */
+  --industrial-divider-height: 1px;
+  --industrial-divider-accent-height: 2px;
+  --industrial-divider-accent-width: 32px;
+  --industrial-diamond-size: 6px;
+  --industrial-divider-gap: 7px;          /* line to diamond */
+  --industrial-divider-opacity: .6;
+  --industrial-track-height: 7px;         /* rail to rail */
+  --industrial-track-sleeper-spacing: 10px;
+  /* Corner brackets on selected panels */
+  --industrial-corner-size: 12px;
+  --industrial-corner-inset: 6px;
+  --industrial-corner-color: var(--ink-faint);
+  --industrial-corner-opacity: .45;
+  /* Page codes ("02 / Advanced Investment") */
+  --industrial-code-size: var(--font-size-2xs); /* 11px */
+  --industrial-code-spacing: 0.1em;
+  --industrial-code-tick-width: 14px;
+}
+/* Day theme: pale metal and grey drafting lines; the amber and blue
+   are the darker, readable shades. */
+[data-theme="light"]{
+  --industrial-accent-primary: var(--s);
+  --industrial-accent-secondary: var(--b);
+  --industrial-grid-color: rgba(28,27,25,.018);
+  --industrial-grid-major-color: rgba(28,27,25,.026);
+  --industrial-hero-glow: rgba(240,166,60,.10);
+  --industrial-hero-grid-color: rgba(28,27,25,.035);
+  --industrial-corner-opacity: .55;
+  --industrial-divider-opacity: .75;
+}

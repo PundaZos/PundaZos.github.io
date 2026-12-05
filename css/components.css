@@ -1,0 +1,114 @@
+/* ============================================================
+   components.css — controls and badges both lists share: the A0 /
+   High Awaken switch, "Last updated", awaken badges and the badges
+   and collab mark on card art.
+   ============================================================ */
+
+/* ---- Mode switch (A0 / High Awaken segmented control) ---- */
+/* A0 / High Awaken: one neutral track; the chosen list is a raised
+   tile with primary text and a thin line in its accent (gold for A0,
+   light blue for High Awaken). 3px inside the 8px track: 5px tiles. */
+.mode-switch{
+  display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  margin: 4px 0 16px;
+}
+.mode-switch-btn{
+  --mode-accent: var(--s-vivid);
+  position: relative;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); line-height: var(--line-height-badge);
+  min-height: 36px; padding: 8px 14px; border-radius: 5px; border: 1px solid transparent; cursor: pointer;
+  background: none; color: var(--ink-dim);
+  transition: color var(--nav-transition), background-color var(--nav-transition), border-color var(--nav-transition);
+}
+.mode-switch-btn[data-mode="highAwaken"]{ --mode-accent: var(--b-vivid); }
+[data-theme="light"] .mode-switch-btn{ --mode-accent: var(--s); }
+[data-theme="light"] .mode-switch-btn[data-mode="highAwaken"]{ --mode-accent: var(--b); }
+.mode-switch-btn:hover{ color: var(--ink); background: var(--surface-hover); }
+.mode-switch-btn.active{
+  color: var(--ink); background: var(--panel); border-color: var(--line);
+  box-shadow: inset 0 calc(-1 * var(--nav-active-indicator-height, 2px)) 0 var(--mode-accent);
+}
+.mode-switch-btn.active:hover{ background: var(--panel); }
+.mode-switch-btn:focus-visible{ outline-offset: 1px; }
+
+/* Night theme: hovered settings controls step up to the hover surface.
+   The Day theme keeps its original hover (text colour only). */
+:root:not([data-theme="light"]) .settings-row:hover .settings-control,
+:root:not([data-theme="light"]) .settings-control:hover{ background: var(--surface-hover); }
+
+/* "Last updated: …" under a page's description (hidden without a date). */
+.last-updated{
+  margin: -8px 0 16px;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-normal);
+  color: var(--ink-dim);
+}
+.last-updated[hidden]{ display: none; }
+
+.mode-explainer{
+  font-size: var(--font-size-base); color:var(--ink-dim); line-height: var(--line-height-normal); margin: 0 0 16px; max-width:none;
+}
+
+/* Awaken-breakpoint tag on High Awaken tier cards, e.g. "A2" */
+/* Awaken colours follow the spreadsheet's Awaken column (a blue scale
+   that gets darker as the awaken goes up), with the steps spread wide
+   apart so each level is easy to tell from the next. The light shades
+   use dark text so the label stays readable. */
+.awaken-badge, .tier-card-breakpoint{ --awaken-bg: #9CCBF3; --awaken-ink: #0E2A47; }
+[data-awaken="1"]{ --awaken-bg: #E6F0FC; --awaken-ink: #0E2A47; }
+[data-awaken="2"]{ --awaken-bg: #8EC5F5; --awaken-ink: #0E2A47; }
+[data-awaken="3"]{ --awaken-bg: #4C9BE8; --awaken-ink: #0B1F38; }
+[data-awaken="4"]{ --awaken-bg: #1F5FC4; --awaken-ink: #FFFFFF; }
+[data-awaken="5"]{ --awaken-bg: #142670; --awaken-ink: #FFFFFF; }
+/* The awaken breakpoint ("A2") is the key fact of a High Awaken entry,
+   so it gets a solid, high-contrast badge everywhere it appears. */
+.awaken-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width: 34px; height: 26px; padding: 0 9px; box-sizing: border-box;
+  border-radius: 7px; background: var(--awaken-bg); color: var(--awaken-ink);
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-badge);
+  letter-spacing: var(--letter-spacing-badge);
+  /* A thin edge keeps the palest badge visible on light backgrounds and
+     the darkest one visible on night-theme backgrounds. */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 1px rgba(14,42,71,.22);
+}
+/* In the Characters table: the tier cards' badge face (12px mono,
+   4px corners), a fixed height and minimum width, and a hairline edge
+   in the text colour (light at night, dark by day) instead of a shadow,
+   so the palest and darkest levels both keep their outline. */
+.char-table .awaken-badge{
+  min-width: var(--awaken-badge-min-width); height: var(--awaken-badge-height);
+  padding: 0 7px; border-radius: var(--awaken-badge-radius);
+  font-size: var(--font-size-xs); line-height: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+/* Badges on card art (awaken level on High Awaken, "PROV." on A0):
+   same size, corner and position, a solid fill with a thin dark edge
+   and a small shadow so they read on any artwork in both themes. */
+.tier-card-breakpoint, .tier-card-provisional{
+  position:absolute; z-index:2;
+  top: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+  right: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--character-card-badge-size); line-height: 1;
+  letter-spacing: var(--letter-spacing-badge);
+  border-radius: var(--character-card-badge-radius);
+  padding: var(--character-card-badge-padding);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.45);
+}
+.tier-card-breakpoint{ color: var(--awaken-ink); background: var(--awaken-bg); }
+.tier-card-provisional{ color: var(--plaque-ink); background: var(--s-vivid); cursor: default; }
+/* Collab mark: on the top line, just right of the tier diamond. */
+.tier-card-collab{
+  position:absolute; z-index:2;
+  top: calc(var(--character-card-marker-center) - var(--character-card-border-width) - 5px);
+  left: calc(var(--character-card-marker-center) * 2 - var(--character-card-border-width));
+  color: var(--character-card-name-color);
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.8)) drop-shadow(0 1px 2px rgba(0,0,0,.7));
+  cursor: default; line-height: 0;
+}
+.tier-card-collab .icon{ width:16px; height:10px; }

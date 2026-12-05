@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+  <!-- Sun: shown in the night theme, on the button that switches to the
+       day theme. Drawn in black; used as a CSS mask like the other icons. -->
+  <circle cx="10" cy="10" r="3.4" stroke="#000" stroke-width="1.6"/>
+  <path d="M10 2.2v1.9M10 15.9v1.9M2.2 10h1.9M15.9 10h1.9M4.48 4.48l1.35 1.35M14.17 14.17l1.35 1.35M4.48 15.52l1.35-1.35M14.17 5.83l1.35-1.35" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

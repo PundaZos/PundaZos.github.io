@@ -1,8 +1,9 @@
 // ============================================================
 // CONFIG — grading scale and the two independent rating systems.
 // ============================================================
+// Best first. Sorting and every S–D list (legend, tier board, filter)
+// follow this order.
 const GRADE_LETTERS = ['S', 'A', 'B', 'C', 'D'];
-const GRADE_SORT_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
 const PLACEHOLDER_A0_REVIEW = 'Placeholder — A0 review not yet written.';
 
 // ------------------------------------------------------------
@@ -40,11 +41,33 @@ function isA0TierProvisional(character){
   return !character.a0.tierIsManual;
 }
 
+// When each list's evaluations were last revised, shown as "Last
+// updated: …" on the Tier List and Characters pages. Write the date the
+// author confirms as 'YYYY-MM-DD' (e.g. '2026-12-04'). While a value is
+// null the line is hidden: the page never shows today's date instead.
+const UPDATE_METADATA = {
+  a0: null,
+  highAwaken: null
+};
+
 const GRADE_TO_COLOR_VAR = {
   S: '--s-vivid', A: '--a-vivid', B: '--b-vivid', C: '--c-vivid', D: '--d-vivid'
 };
+// What a tier means as a recommendation (legend, tier filter, the
+// tier badge in a review).
 const GRADE_MEANING_KEY = {
   S: 'grade.excellent', A: 'grade.strong', B: 'grade.solid', C: 'grade.situational', D: 'grade.notRecommended'
+};
+// What a single supporting rating means (Damage / Buffs: A = Strong).
+// A separate scale: it describes strength, not whether to pull.
+const RATING_MEANING_KEY = {
+  S: 'rating.superStrong', A: 'rating.strong', B: 'rating.average', C: 'rating.weak', D: 'rating.bricked'
+};
+
+// A small picture shown after a rating's meaning, only in the languages
+// listed (the English "Bricked" gets a brick; the Chinese wording has none).
+const RATING_ICON = {
+  D: { src: 'db/icons/brick.png', languages: ['en'] }
 };
 
 // A0 system: "is this character worth obtaining at their first copy?"
@@ -53,32 +76,65 @@ const GRADE_MEANING_KEY = {
 // to infer a provisional tier when no manual verdict exists yet —
 // but it's not shown as its own column/section, since its only job
 // is feeding the Tier List placement.
+//
+// Each field: key (the property in data.js), labelKey (its name in
+// reviews, the tooltip and the definitions), columnLabelKey (its
+// shorter table heading), descKey (what it measures) and, for A0 only,
+// noteKey (an optional per-field note in data.js).
 const A0_RATING_FIELDS = [
-  { key: 'content', labelKey: 'field.content', noteKey: 'contentNote', descKey: 'fieldDesc.content' },
-  { key: 'versatility', labelKey: 'field.versatility', noteKey: 'versatilityNote', descKey: 'fieldDesc.versatility' },
-  { key: 'longevity', labelKey: 'field.longevity', noteKey: 'longevityNote', descKey: 'fieldDesc.longevity' }
+  { key: 'content', labelKey: 'field.content', columnLabelKey: 'col.content', noteKey: 'contentNote', descKey: 'fieldDesc.content' },
+  { key: 'versatility', labelKey: 'field.versatility', columnLabelKey: 'col.versatility', noteKey: 'versatilityNote', descKey: 'fieldDesc.versatility' },
+  { key: 'longevity', labelKey: 'field.longevity', columnLabelKey: 'col.longevity', noteKey: 'longevityNote', descKey: 'fieldDesc.longevity' }
 ];
 
-// High Awaken system: "is this character worth investing more copies into?"
+// High Awaken system: "is this breakpoint worth investing more copies into?"
+// Rated per breakpoint (see `highAwaken` in data.js). Like A0's
+// priority, the spreadsheet's "High Awaken Priority" column isn't a
+// separate field: it IS the entry's tier. Entries only carry a brief
+// summary (review), so these fields have no per-field notes.
 const HIGH_AWAKEN_RATING_FIELDS = [
-  { key: 'damage', labelKey: 'field.damage', noteKey: 'damageNote', descKey: 'fieldDesc.damage' },
-  { key: 'highDifficulty', labelKey: 'field.highDifficulty', noteKey: 'highDifficultyNote', descKey: 'fieldDesc.highDifficulty' },
-  { key: 'costRecovery', labelKey: 'field.costRecovery', noteKey: 'costRecoveryNote', descKey: 'fieldDesc.costRecovery' },
-  { key: 'cardCycling', labelKey: 'field.cardCycling', noteKey: 'cardCyclingNote', descKey: 'fieldDesc.cardCycling' },
-  { key: 'costEffectiveness', labelKey: 'field.costEffectiveness', noteKey: 'costEffectivenessNote', descKey: 'fieldDesc.costEffectiveness' }
+  { key: 'damage', labelKey: 'field.damage', columnLabelKey: 'col.damage', descKey: 'fieldDesc.damage' },
+  { key: 'highDifficulty', labelKey: 'field.highDifficulty', columnLabelKey: 'col.highDifficulty', descKey: 'fieldDesc.highDifficulty' },
+  { key: 'costRecovery', labelKey: 'field.costRecovery', columnLabelKey: 'col.costRecovery', descKey: 'fieldDesc.costRecovery' },
+  { key: 'cardCycling', labelKey: 'field.cardCycling', columnLabelKey: 'col.cardCycling', descKey: 'fieldDesc.cardCycling' }
 ];
 
 // Everything that differs between the two evaluation systems lives here,
 // in one place, so views can stay mode-agnostic and just read from this.
+// (Values ending in Key are translation keys, see i18n.js.)
+//   listNameKey      the list's full name ("A0 Tier List")
+//   tierLabelKey     the overall tier's name in reviews and the tooltip
+//   tierColumnKey    the same, as the table heading and the tier filter
+//   hasAwakenLevels  one evaluation per awaken level (A2, A4…): adds
+//                    the Awaken column, badge and filter
+//   fields           the supporting ratings, in display order
+//   reviewTitleKey   the written review's heading
+//   explainerKey     the paragraph under each page's list switch
+//   tierListCodeKey / charactersCodeKey   the small page code
+//   pageTitleKeys    the browser tab's title on each page
 const MODE_CONFIG = {
   a0: {
+    listNameKey: 'shared.modeA0Full',
     tierLabelKey: 'shared.tierLabelA0',
+    tierColumnKey: 'col.a0Tier',
+    hasAwakenLevels: false,
     fields: A0_RATING_FIELDS,
-    explainerKey: 'explainer.a0'
+    reviewTitleKey: 'review.textA0',
+    explainerKey: 'explainer.a0',
+    tierListCodeKey: 'section.tierListA0',
+    charactersCodeKey: 'section.charactersA0',
+    pageTitleKeys: { tierList: 'pageTitle.tierListA0', characters: 'pageTitle.charactersA0' }
   },
   highAwaken: {
+    listNameKey: 'shared.modeHighAwakenFull',
     tierLabelKey: 'shared.tierLabelHighAwaken',
+    tierColumnKey: 'col.tier',
+    hasAwakenLevels: true,
     fields: HIGH_AWAKEN_RATING_FIELDS,
-    explainerKey: 'explainer.highAwaken'
+    reviewTitleKey: 'review.textHighAwaken',
+    explainerKey: 'explainer.highAwaken',
+    tierListCodeKey: 'section.tierListHighAwaken',
+    charactersCodeKey: 'section.charactersHighAwaken',
+    pageTitleKeys: { tierList: 'pageTitle.tierListHighAwaken', characters: 'pageTitle.charactersHighAwaken' }
   }
 };

@@ -1,20 +1,15 @@
 // ============================================================
-// ModeDefinitionsView — renders "what does this rating mean" for
-// whichever system (A0 or High Awaken) is currently active.
+// ModeDefinitionsView — renders "what does this rating mean" for a
+// list (A0 or High Awaken): one definition per supporting rating in
+// MODE_CONFIG. Holds no state: the app passes the list to show.
 // ============================================================
 class ModeDefinitionsView {
   constructor(containerElement){
     this.containerElement = containerElement;
-    this.mode = 'a0';
   }
 
-  setMode(mode){
-    this.mode = mode;
-  }
-
-  render(){
-    const fields = MODE_CONFIG[this.mode].fields;
-    this.containerElement.innerHTML = fields.map(field => `
+  render(mode){
+    this.containerElement.innerHTML = MODE_CONFIG[mode].fields.map(field => `
       <div class="factor-definition">
         <dt>${escapeHtml(t(field.labelKey))}</dt>
         <dd>${escapeHtml(t(field.descKey))}</dd>
