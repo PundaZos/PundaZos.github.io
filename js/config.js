@@ -1,8 +1,9 @@
 // ============================================================
 // CONFIG — grading scale and the two independent rating systems.
 // ============================================================
+// Best first. Sorting and every S–D list (legend, tier board, filter)
+// follow this order.
 const GRADE_LETTERS = ['S', 'A', 'B', 'C', 'D'];
-const GRADE_SORT_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
 const PLACEHOLDER_A0_REVIEW = 'Placeholder — A0 review not yet written.';
 
 // ------------------------------------------------------------
@@ -75,10 +76,15 @@ const RATING_ICON = {
 // to infer a provisional tier when no manual verdict exists yet —
 // but it's not shown as its own column/section, since its only job
 // is feeding the Tier List placement.
+//
+// Each field: key (the property in data.js), labelKey (its name in
+// reviews, the tooltip and the definitions), columnLabelKey (its
+// shorter table heading), descKey (what it measures) and, for A0 only,
+// noteKey (an optional per-field note in data.js).
 const A0_RATING_FIELDS = [
-  { key: 'content', labelKey: 'field.content', noteKey: 'contentNote', descKey: 'fieldDesc.content' },
-  { key: 'versatility', labelKey: 'field.versatility', noteKey: 'versatilityNote', descKey: 'fieldDesc.versatility' },
-  { key: 'longevity', labelKey: 'field.longevity', noteKey: 'longevityNote', descKey: 'fieldDesc.longevity' }
+  { key: 'content', labelKey: 'field.content', columnLabelKey: 'col.content', noteKey: 'contentNote', descKey: 'fieldDesc.content' },
+  { key: 'versatility', labelKey: 'field.versatility', columnLabelKey: 'col.versatility', noteKey: 'versatilityNote', descKey: 'fieldDesc.versatility' },
+  { key: 'longevity', labelKey: 'field.longevity', columnLabelKey: 'col.longevity', noteKey: 'longevityNote', descKey: 'fieldDesc.longevity' }
 ];
 
 // High Awaken system: "is this breakpoint worth investing more copies into?"
@@ -87,27 +93,48 @@ const A0_RATING_FIELDS = [
 // separate field: it IS the entry's tier. Entries only carry a brief
 // summary (review), so these fields have no per-field notes.
 const HIGH_AWAKEN_RATING_FIELDS = [
-  { key: 'damage', labelKey: 'field.damage', descKey: 'fieldDesc.damage' },
-  { key: 'highDifficulty', labelKey: 'field.highDifficulty', descKey: 'fieldDesc.highDifficulty' },
-  { key: 'costRecovery', labelKey: 'field.costRecovery', descKey: 'fieldDesc.costRecovery' },
-  { key: 'cardCycling', labelKey: 'field.cardCycling', descKey: 'fieldDesc.cardCycling' }
+  { key: 'damage', labelKey: 'field.damage', columnLabelKey: 'col.damage', descKey: 'fieldDesc.damage' },
+  { key: 'highDifficulty', labelKey: 'field.highDifficulty', columnLabelKey: 'col.highDifficulty', descKey: 'fieldDesc.highDifficulty' },
+  { key: 'costRecovery', labelKey: 'field.costRecovery', columnLabelKey: 'col.costRecovery', descKey: 'fieldDesc.costRecovery' },
+  { key: 'cardCycling', labelKey: 'field.cardCycling', columnLabelKey: 'col.cardCycling', descKey: 'fieldDesc.cardCycling' }
 ];
 
 // Everything that differs between the two evaluation systems lives here,
 // in one place, so views can stay mode-agnostic and just read from this.
+// (Values ending in Key are translation keys, see i18n.js.)
+//   listNameKey      the list's full name ("A0 Tier List")
+//   tierLabelKey     the overall tier's name in reviews and the tooltip
+//   tierColumnKey    the same, as the table heading and the tier filter
+//   hasAwakenLevels  one evaluation per awaken level (A2, A4…): adds
+//                    the Awaken column, badge and filter
+//   fields           the supporting ratings, in display order
+//   reviewTitleKey   the written review's heading
+//   explainerKey     the paragraph under each page's list switch
+//   tierListCodeKey / charactersCodeKey   the small page code
+//   pageTitleKeys    the browser tab's title on each page
 const MODE_CONFIG = {
   a0: {
+    listNameKey: 'shared.modeA0Full',
     tierLabelKey: 'shared.tierLabelA0',
+    tierColumnKey: 'col.a0Tier',
+    hasAwakenLevels: false,
     fields: A0_RATING_FIELDS,
+    reviewTitleKey: 'review.textA0',
     explainerKey: 'explainer.a0',
     tierListCodeKey: 'section.tierListA0',
-    charactersCodeKey: 'section.charactersA0'
+    charactersCodeKey: 'section.charactersA0',
+    pageTitleKeys: { tierList: 'pageTitle.tierListA0', characters: 'pageTitle.charactersA0' }
   },
   highAwaken: {
+    listNameKey: 'shared.modeHighAwakenFull',
     tierLabelKey: 'shared.tierLabelHighAwaken',
+    tierColumnKey: 'col.tier',
+    hasAwakenLevels: true,
     fields: HIGH_AWAKEN_RATING_FIELDS,
+    reviewTitleKey: 'review.textHighAwaken',
     explainerKey: 'explainer.highAwaken',
     tierListCodeKey: 'section.tierListHighAwaken',
-    charactersCodeKey: 'section.charactersHighAwaken'
+    charactersCodeKey: 'section.charactersHighAwaken',
+    pageTitleKeys: { tierList: 'pageTitle.tierListHighAwaken', characters: 'pageTitle.charactersHighAwaken' }
   }
 };

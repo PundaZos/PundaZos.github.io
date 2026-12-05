@@ -47,29 +47,22 @@ class CardTooltipController {
 
   // ---------- Content ----------
 
-  renderIcon(character){
-    const src = escapeHtml(this.imageResolver.getClosedUpIconSrc(character));
-    const initial = escapeHtml(this.imageResolver.getInitial(character));
-    return `<img class="tt-icon" src="${src}" alt="" width="40" height="40" decoding="async" data-initial="${initial}">`;
-  }
-
-  renderRoles(data){
-    const roles = CharacterQuery.splitRoles(getLocalizedField(data, 'role') || '');
-    return roles.map(role => `<span class="role-part">${escapeHtml(role)}</span>`).join(' / ');
-  }
-
   renderHeader(entry){
     const character = entry.character;
-    // Only the High Awaken list names a level: every A0 entry is A0.
-    const awaken = this.mode === 'highAwaken'
-      ? `<span class="awaken-badge tt-awaken" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span>`
+    // Only a list rated per awaken level names the level.
+    const awaken = MODE_CONFIG[this.mode].hasAwakenLevels
+      ? EvaluationMarkup.awakenBadge(entry, 'awaken-badge tt-awaken')
       : '';
+    // Shown the moment it is drawn, so not lazy-loaded.
+    const icon = this.imageResolver.renderIcon(character, {
+      className: 'tt-icon', fallbackClass: 'tt-icon tt-icon-fallback', size: 40, eager: true
+    });
     return `
       <div class="tt-header">
-        ${this.renderIcon(character)}
+        ${icon}
         <div class="tt-identity">
           <p class="tt-name">${escapeHtml(getDisplayName(character))}</p>
-          <p class="tt-role">${this.renderRoles(entry.data)}</p>
+          <p class="tt-role">${EvaluationMarkup.roles(entry.data)}</p>
         </div>
         ${awaken}
       </div>`;
@@ -77,46 +70,16 @@ class CardTooltipController {
 
   // The overall tier as entered by the author (never derived here).
   renderVerdict(entry){
-    const tier = entry.tier;
-    const isGraded = GRADE_LETTERS.includes(tier);
-    const label = escapeHtml(t(MODE_CONFIG[this.mode].tierLabelKey));
-    const meaning = escapeHtml(isGraded ? t(GRADE_MEANING_KEY[tier]) : t('shared.notRated'));
-    const isProvisional = entry.isProvisional && isGraded;
-    const provisional = isProvisional
-      ? `<span class="tt-verdict-prov">${escapeHtml(t('shared.provisionalSuffix'))}</span>` : '';
-    let badge;
-    if (!isGraded){
-      badge = `<span class="overall-badge tt-verdict-badge is-unrated" aria-hidden="true">–</span>`;
-    } else {
-      const provisionalAttrs = isProvisional
-        ? ` title="${escapeHtml(t('shared.provisionalTitle'))}"` : '';
-      badge = `<span class="overall-badge tt-verdict-badge${isProvisional ? ' is-provisional' : ''}" data-grade="${tier}"${provisionalAttrs}>${tier}</span>`;
-    }
-    return `
-      <div class="tt-verdict">
-        <div class="tt-verdict-text">
-          <span class="tt-verdict-label">${label}</span>
-          <span class="tt-verdict-meaning">${meaning}${provisional}</span>
-        </div>
-        ${badge}
-      </div>`;
-  }
-
-  // A missing rating shows a dash with "Not rated" for screen readers,
-  // never a letter: a missing rating is not a D.
-  renderGrade(grade){
-    if (!GRADE_LETTERS.includes(grade)){
-      const label = escapeHtml(t('shared.notRated'));
-      return `<span class="grade-badge tt-grade is-unrated" title="${label}"><span aria-hidden="true">–</span><span class="visually-hidden">${label}</span></span>`;
-    }
-    return `<span class="grade-badge tt-grade" data-grade="${grade}">${grade}</span>`;
+    return EvaluationMarkup.verdictBlock(entry, {
+      classPrefix: 'tt-verdict', badgeClass: 'tt-verdict-badge', provisionalKey: 'shared.provisionalSuffix'
+    });
   }
 
   renderRatings(entry){
     const rows = MODE_CONFIG[this.mode].fields.map(field => `
       <div class="tt-row">
         <dt>${escapeHtml(t(field.labelKey))}</dt>
-        <dd>${this.renderGrade(entry.data[field.key])}</dd>
+        <dd>${EvaluationMarkup.gradeBadge(entry.data[field.key], 'grade-badge tt-grade')}</dd>
       </div>`).join('');
     return `
       <div class="tt-ratings">
@@ -130,21 +93,7 @@ class CardTooltipController {
     if (!entry) return false;
     this.tooltipElement.dataset.tier = GRADE_LETTERS.includes(entry.tier) ? entry.tier : 'none';
     this.tooltipElement.innerHTML = this.renderHeader(entry) + this.renderVerdict(entry) + this.renderRatings(entry);
-    this.attachIconFallback();
     return true;
-  }
-
-  // Missing icon: the initial letter in the same box, as in the table.
-  attachIconFallback(){
-    const imageElement = this.tooltipElement.querySelector('img.tt-icon');
-    if (!imageElement) return;
-    imageElement.addEventListener('error', () => {
-      const fallback = document.createElement('span');
-      fallback.className = 'tt-icon tt-icon-fallback';
-      fallback.setAttribute('aria-hidden', 'true');
-      fallback.textContent = imageElement.dataset.initial;
-      imageElement.replaceWith(fallback);
-    }, { once: true });
   }
 
   // ---------- Showing and hiding ----------

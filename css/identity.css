@@ -1,0 +1,224 @@
+/* ============================================================
+   identity.css — the railway-inspired identity (Task 9), the footer,
+   and the last spacing adjustments for small screens.
+   Decoration only. Every layer below is a pseudo-element or an
+   aria-hidden element that takes no pointer events and, apart from
+   the page codes and the footer, no space. Panels stay opaque, so
+   the background grid never shows behind the tier board, the table
+   or a review.
+   ============================================================ */
+
+/* Each list page takes the accent of the list on show. */
+.tab-panel{ --industrial-mode-accent: var(--industrial-accent-primary); }
+.tab-panel[data-mode="highAwaken"]{ --industrial-mode-accent: var(--industrial-accent-secondary); }
+
+/* ---- Background: fixed drafting grid, fading towards the bottom ---- */
+body::after{
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(var(--industrial-grid-major-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--industrial-grid-major-color) 1px, transparent 1px),
+    linear-gradient(var(--industrial-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--industrial-grid-color) 1px, transparent 1px);
+  background-size:
+    var(--industrial-grid-major-size) var(--industrial-grid-major-size),
+    var(--industrial-grid-major-size) var(--industrial-grid-major-size),
+    var(--industrial-grid-size) var(--industrial-grid-size),
+    var(--industrial-grid-size) var(--industrial-grid-size);
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, rgba(0,0,0,.3) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, rgba(0,0,0,.3) 100%);
+}
+
+/* ---- Home hero: amber signal glow and a finer grid, faded out on
+   every side so the hero melts into the page. CSS only: the project
+   has no railway or environment artwork to use here. ---- */
+.home-hero{ position: relative; isolation: isolate; }
+.home-hero::before{
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  top: -28px; right: 0; bottom: 0; left: 0; /* up to the bar */
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 0%, var(--industrial-hero-glow), transparent 72%),
+    linear-gradient(var(--industrial-hero-grid-color) 1px, transparent 1px) center top / var(--industrial-hero-grid-size) var(--industrial-hero-grid-size),
+    linear-gradient(90deg, var(--industrial-hero-grid-color) 1px, transparent 1px) center top / var(--industrial-hero-grid-size) var(--industrial-hero-grid-size);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 40%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(closest-side at 50% 40%, #000 35%, transparent 100%);
+}
+/* "01 / Overview", in the hero's top padding. */
+.home-code{
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  margin: 0; width: max-content; max-width: 100%;
+}
+.home-code::after{ flex: 0 0 var(--industrial-code-tick-width); }
+/* The track along the hero's lower edge, in its bottom padding. */
+.rail-divider.home-hero-rail{ position: absolute; left: 0; right: 0; bottom: 14px; }
+
+/* ---- Page codes: small mono label, a signal tick before it and a
+   hairline after it running to the panel edge (like the review
+   section titles). ---- */
+.section-code{
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--industrial-code-size); line-height: 1.3;
+  letter-spacing: var(--industrial-code-spacing); text-transform: uppercase;
+  color: var(--ink-dim);
+  pointer-events: none; user-select: none;
+}
+.section-code::before{
+  content: ''; flex: 0 0 var(--industrial-code-tick-width); height: 2px;
+  background: var(--industrial-mode-accent, var(--industrial-accent-primary));
+}
+.section-code::after{
+  content: ''; flex: 1 1 0; min-width: 0; height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.section-code-text{ min-width: 0; }
+
+/* ---- Dividers ----
+   .rail-divider:           ──────── ━━ ◇ ━━ ────────
+   .rail-divider.is-track:  two rails with sleepers, the same signal
+   Both fade out at the ends and leave a gap for the diamond. */
+.rail-divider{
+  position: relative; height: var(--industrial-track-height);
+  pointer-events: none;
+  --rail-gap: calc(var(--industrial-diamond-size) / 2 + var(--industrial-divider-gap));
+}
+.rail-divider::before{
+  content: ''; position: absolute; inset: 0;
+  opacity: var(--industrial-divider-opacity);
+  background:
+    /* accents either side of the signal */
+    linear-gradient(var(--industrial-accent-primary), var(--industrial-accent-primary))
+      calc(50% - var(--rail-gap) - var(--industrial-divider-accent-width) / 2) 50% / var(--industrial-divider-accent-width) var(--industrial-divider-accent-height) no-repeat,
+    linear-gradient(var(--industrial-accent-primary), var(--industrial-accent-primary))
+      calc(50% + var(--rail-gap) + var(--industrial-divider-accent-width) / 2) 50% / var(--industrial-divider-accent-width) var(--industrial-divider-accent-height) no-repeat,
+    /* the line */
+    linear-gradient(var(--ink-faint), var(--ink-faint)) 0 50% / 100% var(--industrial-divider-height) no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 calc(50% - var(--rail-gap)), transparent calc(50% - var(--rail-gap)), transparent calc(50% + var(--rail-gap)), #000 calc(50% + var(--rail-gap)), #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 calc(50% - var(--rail-gap)), transparent calc(50% - var(--rail-gap)), transparent calc(50% + var(--rail-gap)), #000 calc(50% + var(--rail-gap)), #000 82%, transparent);
+}
+.rail-divider.is-track::before{
+  background:
+    linear-gradient(var(--industrial-accent-primary), var(--industrial-accent-primary))
+      calc(50% - var(--rail-gap) - var(--industrial-divider-accent-width) / 2) 50% / var(--industrial-divider-accent-width) var(--industrial-divider-accent-height) no-repeat,
+    linear-gradient(var(--industrial-accent-primary), var(--industrial-accent-primary))
+      calc(50% + var(--rail-gap) + var(--industrial-divider-accent-width) / 2) 50% / var(--industrial-divider-accent-width) var(--industrial-divider-accent-height) no-repeat,
+    /* rails */
+    linear-gradient(var(--ink-faint), var(--ink-faint)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--ink-faint), var(--ink-faint)) 0 100% / 100% 1px no-repeat,
+    /* sleepers, fainter than the rails */
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink-faint) 55%, transparent) 0 1px, transparent 1px var(--industrial-track-sleeper-spacing));
+}
+/* Hollow signal diamond (outlined, unlike the filled tier diamonds). */
+.rail-divider::after{
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: var(--industrial-diamond-size); height: var(--industrial-diamond-size);
+  border: 1px solid var(--industrial-accent-primary); border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: calc(var(--industrial-divider-opacity) + .2);
+}
+/* The disclaimer's divider sits where its 1px rule was. */
+.rail-divider.home-note-rail{ position: absolute; top: calc(var(--industrial-track-height) / -2 + .5px); left: 0; right: 0; }
+
+/* ---- Corner brackets: thin L-shaped marks just inside a panel's
+   corners, following its rounded corner (14px outer - 6px inset =
+   8px). Only on major containers. ---- */
+.panel.tab-panel::after,
+.panel.home-about::after,
+.entry-card::after{
+  content: ''; position: absolute; pointer-events: none;
+  inset: var(--industrial-corner-inset);
+  border: 1px solid var(--industrial-corner-color);
+  border-radius: calc(14px - var(--industrial-corner-inset));
+  opacity: var(--industrial-corner-opacity);
+  --c: var(--industrial-corner-size);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) right top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) right bottom / var(--c) var(--c) no-repeat;
+          mask:
+    linear-gradient(#000 0 0) left top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) right top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) right bottom / var(--c) var(--c) no-repeat;
+}
+/* Entry cards: the card's own accent, and only on the text side so
+   the artwork on the right stays clear. */
+.entry-card::after{
+  --industrial-corner-color: var(--entry-accent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat;
+          mask:
+    linear-gradient(#000 0 0) left top / var(--c) var(--c) no-repeat,
+    linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat;
+}
+
+/* ---- Characters toolbar: a hairline with a short accent tick above
+   the search and filters, in the 16px gap already there. ---- */
+.char-toolbar{ position: relative; }
+.char-toolbar::before{
+  content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--industrial-mode-accent), var(--industrial-mode-accent)) 0 0 / 24px 1px no-repeat,
+    linear-gradient(90deg, var(--line), transparent 85%);
+}
+
+/* ---- Footer: track divider, the text brand, what the site is ---- */
+.site-footer{
+  max-width: 1300px; margin: 48px auto 0; padding: 0 0 36px;
+  --brand-primary-size: var(--font-size-sm);
+  --brand-secondary-size: 0.625rem; /* 10px */
+}
+.site-footer-inner::before{
+  content: ''; display: block; flex: 0 0 100%;
+  height: var(--industrial-track-height); margin-bottom: 20px;
+  opacity: .5; pointer-events: none;
+  background:
+    linear-gradient(var(--ink-faint), var(--ink-faint)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--ink-faint), var(--ink-faint)) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink-faint) 55%, transparent) 0 1px, transparent 1px var(--industrial-track-sleeper-spacing));
+  /* Fades out at both ends, like the other dividers. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.site-footer-inner{
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px 32px;
+}
+.site-footer-brand{
+  display: flex; flex-direction: column; gap: 4px; margin: 0; color: var(--ink);
+}
+.site-footer-brand .brand-secondary{ color: var(--ink-dim); }
+.site-footer-note{
+  margin: 0;
+  font-size: var(--font-size-xs); line-height: var(--line-height-normal); color: var(--ink-dim);
+}
+.site-footer-sep{ margin: 0 6px; opacity: .6; }
+
+/* ---- Smaller screens: less of everything ---- */
+@media (max-width: 640px){
+  :root{
+    --industrial-corner-size: 8px;
+    --industrial-corner-inset: 4px;
+    --industrial-code-spacing: 0.06em;
+  }
+  body::after{ opacity: .6; }
+  .site-footer{ margin-top: 36px; padding-bottom: 28px; }
+}
+@media (max-width: 520px){
+  /* The hero's top padding is too short for its code; the track stays. */
+  .home-code{ display: none; }
+  .rail-divider.home-hero-rail{ bottom: 8px; }
+  /* The artwork becomes a banner across the top: keep the brackets on
+     the bottom corners only. */
+  .entry-card::after{
+    -webkit-mask: linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat,
+                  linear-gradient(#000 0 0) right bottom / var(--c) var(--c) no-repeat;
+            mask: linear-gradient(#000 0 0) left bottom / var(--c) var(--c) no-repeat,
+                  linear-gradient(#000 0 0) right bottom / var(--c) var(--c) no-repeat;
+  }
+}

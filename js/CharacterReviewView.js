@@ -29,13 +29,13 @@ class CharacterReviewView {
   }
 
   getListName(mode){
-    return t(mode === 'a0' ? 'shared.modeA0Full' : 'shared.modeHighAwakenFull');
+    return t(MODE_CONFIG[mode].listNameKey);
   }
 
   // "D-Ramis A2" / "D-Ramis": how an evaluation is named in messages.
   getEvaluationName(entry){
     const name = getDisplayName(entry.character);
-    return entry.mode === 'highAwaken' ? `${name} ${entry.awakenLabel}` : name;
+    return MODE_CONFIG[entry.mode].hasAwakenLevels ? `${name} ${entry.awakenLabel}` : name;
   }
 
   // The written review, or null when there isn't one yet (missing,
@@ -55,53 +55,30 @@ class CharacterReviewView {
       .join('');
   }
 
-  renderRoles(entry){
-    const roles = CharacterQuery.splitRoles(getLocalizedField(entry.data, 'role'));
-    return roles.map(role => `<span class="role-part">${escapeHtml(role)}</span>`).join(' / ');
-  }
-
   // ---------- Header ----------
 
   renderVerdict(entry){
-    const tier = entry.tier;
-    const tierLabel = escapeHtml(t(MODE_CONFIG[entry.mode].tierLabelKey));
-    const isGraded = GRADE_LETTERS.includes(tier);
-    const meaning = isGraded ? escapeHtml(t(GRADE_MEANING_KEY[tier])) : escapeHtml(t('shared.notRated'));
-    let badge;
-    if (!isGraded){
-      badge = `<span class="overall-badge review-tier-badge is-unrated" aria-hidden="true">–</span>`;
-    } else if (entry.isProvisional){
-      badge = `<span class="overall-badge review-tier-badge is-provisional" data-grade="${tier}" title="${escapeHtml(t('shared.provisionalTitle'))}">${tier}</span>`;
-    } else {
-      badge = `<span class="overall-badge review-tier-badge" data-grade="${tier}">${tier}</span>`;
-    }
-    const provisional = entry.isProvisional && isGraded
-      ? `<span class="review-verdict-prov">${escapeHtml(t('shared.provisionalShort'))}</span>` : '';
-    return `
-      <div class="review-verdict">
-        <div class="review-verdict-text">
-          <span class="review-verdict-label">${tierLabel}</span>
-          <span class="review-verdict-meaning">${meaning}${provisional}</span>
-        </div>
-        ${badge}
-      </div>`;
+    return EvaluationMarkup.verdictBlock(entry, {
+      classPrefix: 'review-verdict', badgeClass: 'review-tier-badge', provisionalKey: 'shared.provisionalShort'
+    });
   }
 
   renderHeader(entry){
     const character = entry.character;
-    const collabIcon = character.isCollab
-      ? `<span class="char-name-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
+    // Only a list rated per awaken level names the level: every A0
+    // review is A0.
+    const awaken = MODE_CONFIG[entry.mode].hasAwakenLevels
+      ? EvaluationMarkup.awakenBadge(entry, 'awaken-badge review-awaken')
       : '';
-    // Only the High Awaken list names a level: every A0 review is A0.
-    const awaken = entry.mode === 'highAwaken'
-      ? `<span class="awaken-badge review-awaken" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span>`
-      : '';
+    const icon = this.imageResolver.renderIcon(character, {
+      className: 'char-avatar review-icon', fallbackClass: 'char-avatar review-icon char-avatar-fallback'
+    });
     return `
       <header class="review-header">
-        <img class="char-avatar review-icon" src="${escapeHtml(this.imageResolver.getClosedUpIconSrc(character))}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(this.imageResolver.getInitial(character))}">
+        ${icon}
         <div class="review-identity">
-          <h2 class="review-name">${escapeHtml(getDisplayName(character))}${collabIcon}</h2>
-          <p class="review-role">${this.renderRoles(entry)}</p>
+          <h2 class="review-name">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}</h2>
+          <p class="review-role">${EvaluationMarkup.roles(entry.data)}</p>
         </div>
         <div class="review-badges">${awaken}${this.renderVerdict(entry)}</div>
       </header>`;
@@ -164,7 +141,7 @@ class CharacterReviewView {
 
   renderReview(entry){
     const reviewText = this.getReviewText(entry);
-    const title = t(entry.mode === 'a0' ? 'review.textA0' : 'review.textHighAwaken');
+    const title = t(MODE_CONFIG[entry.mode].reviewTitleKey);
     const body = reviewText
       ? `<div class="review-text">${this.renderParagraphs(reviewText)}</div>`
       : `<p class="review-missing">${escapeHtml(t('review.missing'))}</p>`;
@@ -181,16 +158,14 @@ class CharacterReviewView {
   // viewed is marked and isn't a button.
   renderAwakenChip(target, current, isTargetVisible){
     const tierLabel = t(MODE_CONFIG.highAwaken.tierLabelKey);
-    const grade = GRADE_LETTERS.includes(target.tier) ? target.tier : null;
-    const gradeBadge = grade
-      ? `<span class="grade-badge" data-grade="${grade}">${grade}</span>`
-      : `<span class="grade-badge is-unrated">–</span>`;
-    const inner = `<span class="awaken-badge" data-awaken="${target.awakenLevel}">${escapeHtml(target.awakenLabel)}</span>${gradeBadge}`;
+    const grade = EvaluationMarkup.isGrade(target.tier) ? target.tier : null;
+    const inner = EvaluationMarkup.awakenBadge(target) + EvaluationMarkup.gradeBadge(target.tier);
     const description = formatText(t('review.chipLabel'), {
       awaken: target.awakenLabel, tierLabel, grade: grade || t('shared.notRated')
     });
     if (current && target.id === current.id){
-      return `<span class="review-chip is-current" aria-current="true" aria-label="${escapeHtml(`${description} — ${t('review.current')}`)}">${inner}<span class="review-chip-note" aria-hidden="true">${escapeHtml(t('review.current'))}</span></span>`;
+      // One labelled item (role="img": a plain span can't carry a name).
+      return `<span class="review-chip is-current" role="img" aria-current="true" aria-label="${escapeHtml(`${description} — ${t('review.current')}`)}">${inner}<span class="review-chip-note" aria-hidden="true">${escapeHtml(t('review.current'))}</span></span>`;
     }
     const filteredNote = isTargetVisible ? '' : ` — ${t('review.chipFiltered')}`;
     return `<button type="button" class="review-chip${isTargetVisible ? '' : ' is-filtered'}" data-action="open-evaluation" data-target-mode="highAwaken" data-target-entry="${escapeHtml(target.id)}" aria-label="${escapeHtml(description + filteredNote)}">${inner}</button>`;
@@ -243,9 +218,7 @@ class CharacterReviewView {
 
   render(entry, isVisible, options){
     const isEntering = options && options.isEntering;
-    const label = entry.mode === 'highAwaken'
-      ? `${this.getEvaluationName(entry)} — ${this.getListName(entry.mode)}`
-      : `${getDisplayName(entry.character)} — ${this.getListName(entry.mode)}`;
+    const label = `${this.getEvaluationName(entry)} — ${this.getListName(entry.mode)}`;
     const accent = GRADE_LETTERS.includes(entry.tier) ? entry.tier : 'none';
     return `
       <div class="char-detail" data-review-tier="${accent}">

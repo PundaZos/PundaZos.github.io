@@ -1,28 +1,18 @@
 // ============================================================
 // TabController — the three main navigation links (Home, Tier List,
 // Characters) and the single top-level panel each one shows.
-// Each link is a real link to its page's URL (see urlState.js), so it
-// can be opened in a new tab or copied. A plain click is handled in
-// place: onNavigate(panelId) lets the app switch pages without a
-// reload. The current page's link carries aria-current="page".
+// Each link is a plain link to its page's URL (see urlState.js): the
+// browser follows it (so it can also be opened in a new tab or
+// copied), and the app shows the page the new URL names. The current
+// page's link carries aria-current="page".
 // ============================================================
 class TabController {
-  constructor(tabLinkElements, onNavigate){
+  constructor(tabLinkElements){
     this.tabLinkElements = tabLinkElements;
-    this.onNavigate = onNavigate || function(){};
     this.panelElements = tabLinkElements
       .map(tabLink => document.getElementById(tabLink.dataset.target))
       .filter(Boolean);
     this.activeTabId = null;
-
-    this.tabLinkElements.forEach(tabLink => {
-      tabLink.addEventListener('click', event => {
-        // Let the browser handle "open in new tab/window" gestures.
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        this.onNavigate(tabLink.dataset.target);
-      });
-    });
   }
 
   // Shows one panel. Returns whether the page actually changed.
@@ -39,6 +29,10 @@ class TabController {
       panelElement.classList.toggle('active', panelElement.id === targetPanelId)
     );
     return changed;
+  }
+
+  getActivePanel(){
+    return this.panelElements.find(panelElement => panelElement.id === this.activeTabId) || null;
   }
 
   // Keeps each link pointing at its page as currently set up, e.g.

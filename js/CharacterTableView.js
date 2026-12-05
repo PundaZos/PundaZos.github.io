@@ -58,29 +58,20 @@ class CharacterTableView {
   //   rating   — one evaluation factor
   // firstSort is the order a first click gives: A→Z for names, low→high
   // for awaken levels, best→worst (S first) for ratings.
+  // The columns follow MODE_CONFIG: the Awaken column only on a list
+  // rated per awaken level, then one column per supporting rating.
   getColumns(){
-    const name = { key: 'name', kind: 'identity', labelKey: 'col.character', sortType: 'text', firstSort: 'asc' };
-    const role = { key: 'role', kind: 'role', labelKey: 'col.role' };
-    const rating = (key, labelKey) => ({ key, kind: 'rating', labelKey, sortType: 'grade', firstSort: 'desc' });
-    if (this.mode === 'a0'){
-      return [
-        name,
-        role,
-        { key: 'tier', kind: 'primary', labelKey: 'col.a0Tier', sortType: 'grade', firstSort: 'desc' },
-        rating('content', 'col.content'),
-        rating('versatility', 'col.versatility'),
-        rating('longevity', 'col.longevity')
-      ];
-    }
+    const config = MODE_CONFIG[this.mode];
     return [
-      name,
-      { key: 'awakenLevel', kind: 'awaken', labelKey: 'col.awaken', sortType: 'number', firstSort: 'asc' },
-      role,
-      { key: 'tier', kind: 'primary', labelKey: 'col.tier', sortType: 'grade', firstSort: 'desc' },
-      rating('damage', 'col.damage'),
-      rating('highDifficulty', 'col.highDifficulty'),
-      rating('costRecovery', 'col.costRecovery'),
-      rating('cardCycling', 'col.cardCycling')
+      { key: 'name', kind: 'identity', labelKey: 'col.character', sortType: 'text', firstSort: 'asc' },
+      ...(config.hasAwakenLevels
+        ? [{ key: 'awakenLevel', kind: 'awaken', labelKey: 'col.awaken', sortType: 'number', firstSort: 'asc' }]
+        : []),
+      { key: 'role', kind: 'role', labelKey: 'col.role' },
+      { key: 'tier', kind: 'primary', labelKey: config.tierColumnKey, sortType: 'grade', firstSort: 'desc' },
+      ...config.fields.map(field => ({
+        key: field.key, kind: 'rating', labelKey: field.columnLabelKey, sortType: 'grade', firstSort: 'desc'
+      }))
     ];
   }
 
@@ -88,7 +79,7 @@ class CharacterTableView {
 
   renderHeader(){
     this.captionElement.textContent =
-      `${t('characters.title')} — ${t(this.mode === 'a0' ? 'shared.modeA0Full' : 'shared.modeHighAwakenFull')}`;
+      `${t('characters.title')} — ${t(MODE_CONFIG[this.mode].listNameKey)}`;
     const columns = this.getColumns();
     this.theadElement.innerHTML = `<tr>${columns.map(column => {
       const label = escapeHtml(t(column.labelKey));
@@ -128,14 +119,14 @@ class CharacterTableView {
     if (sameButton) sameButton.focus();
   }
 
-  // Grades become numbers on the existing S–D scale (GRADE_SORT_RANK),
+  // Grades become numbers on the existing S–D scale (GRADE_LETTERS),
   // with S highest. A missing or unknown grade gives null.
   getSortValue(entry, column){
     if (column.sortType === 'text') return getDisplayName(entry.character);
     if (column.sortType === 'number') return entry.awakenLevel;
     const grade = column.key === 'tier' ? entry.tier : entry.data[column.key];
-    const rank = GRADE_SORT_RANK[grade];
-    return rank === undefined ? null : GRADE_LETTERS.length - 1 - rank;
+    const rank = GRADE_LETTERS.indexOf(grade);
+    return rank === -1 ? null : GRADE_LETTERS.length - 1 - rank;
   }
 
   // Default order and tie-breaker: English name, then awaken level, so
@@ -272,49 +263,37 @@ class CharacterTableView {
     rowElement.focus({ preventScroll: true });
   }
 
-  renderGradeBadge(grade, className){
-    if (!GRADE_LETTERS.includes(grade)){
-      // Kept apart from D: a missing rating is not a bad one.
-      const label = escapeHtml(t('shared.notRated'));
-      return `<span class="${className} is-unrated" title="${label}" aria-label="${label}">–</span>`;
-    }
-    return `<span class="${className}" data-grade="${grade}">${grade}</span>`;
-  }
-
   renderCell(entry, column){
     const character = entry.character;
-    const data = entry.data;
     const cellClass = `col-${column.kind}`;
 
     if (column.kind === 'identity'){
-      const avatarSrc = this.imageResolver.getClosedUpIconSrc(character);
-      const initial = this.imageResolver.getInitial(character);
-      const collabIcon = character.isCollab
-        ? `<span class="char-name-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
-        : '';
+      const icon = this.imageResolver.renderIcon(character, {
+        className: 'char-avatar', fallbackClass: 'char-avatar char-avatar-fallback'
+      });
       return `<td class="${cellClass}"><div class="char-name">
         <span class="char-chevron">${CHEVRON_ICON}</span>
-        <img class="char-avatar" src="${escapeHtml(avatarSrc)}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(initial)}">
-        <span class="char-name-text">${escapeHtml(getDisplayName(character))}${collabIcon}</span>
+        ${icon}
+        <span class="char-name-text">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}</span>
       </div></td>`;
     }
     if (column.kind === 'role'){
-      // The role exactly as written; spaces around "/" only so a long
-      // pair can wrap onto two lines.
-      const roles = CharacterQuery.splitRoles(getLocalizedField(data, 'role'));
-      return `<td class="${cellClass}"><span class="role-text">${roles.map(role => `<span class="role-part">${escapeHtml(role)}</span>`).join(' / ')}</span></td>`;
+      return `<td class="${cellClass}"><span class="role-text">${EvaluationMarkup.roles(entry.data)}</span></td>`;
     }
     if (column.kind === 'awaken'){
-      return `<td class="${cellClass}"><span class="awaken-badge" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span></td>`;
+      return `<td class="${cellClass}">${EvaluationMarkup.awakenBadge(entry)}</td>`;
     }
     if (column.kind === 'primary'){
-      const tier = entry.tier;
-      if (entry.isProvisional && GRADE_LETTERS.includes(tier)){
-        return `<td class="${cellClass}"><div class="overall-badge is-provisional" data-grade="${tier}" title="${escapeHtml(t('shared.provisionalTitle'))}">${tier}</div><div class="level-note">${escapeHtml(t('shared.provisionalShort'))}</div></td>`;
+      // An unrated tier needs its own "Not rated" label here (nothing
+      // next to it says so); a provisional one gets a note under it.
+      if (!EvaluationMarkup.isGrade(entry.tier)){
+        return `<td class="${cellClass}">${EvaluationMarkup.gradeBadge(entry.tier, 'overall-badge')}</td>`;
       }
-      return `<td class="${cellClass}">${this.renderGradeBadge(tier, 'overall-badge')}</td>`;
+      const note = entry.isProvisional
+        ? `<div class="level-note">${escapeHtml(t('shared.provisionalShort'))}</div>` : '';
+      return `<td class="${cellClass}">${EvaluationMarkup.verdictBadge(entry)}${note}</td>`;
     }
-    return `<td class="${cellClass}">${this.renderGradeBadge(data[column.key], 'grade-badge')}</td>`;
+    return `<td class="${cellClass}">${EvaluationMarkup.gradeBadge(entry.data[column.key])}</td>`;
   }
 
   // The evaluation panel, in one cell across the whole row.
@@ -359,7 +338,7 @@ class CharacterTableView {
     const isFiltered = visibleEntries.length !== allEntries.length;
     const plural = (count, oneKey, manyKey) => formatText(t(count === 1 ? oneKey : manyKey), { count });
     let text;
-    if (this.mode === 'a0'){
+    if (!MODE_CONFIG[this.mode].hasAwakenLevels){
       text = isFiltered
         ? formatText(t('count.showingCharacters'), { shown: visibleEntries.length, total: allEntries.length })
         : plural(allEntries.length, 'count.character', 'count.characters');
@@ -399,17 +378,6 @@ class CharacterTableView {
     </tr>`;
   }
 
-  attachAvatarFallbacks(){
-    this.tbodyElement.querySelectorAll('img.char-avatar').forEach(imageElement => {
-      imageElement.addEventListener('error', () => {
-        const fallback = document.createElement('span');
-        fallback.className = `${imageElement.className} char-avatar-fallback`;
-        fallback.textContent = imageElement.dataset.initial;
-        imageElement.replaceWith(fallback);
-      }, { once: true });
-    });
-  }
-
   render(){
     this.tableElement.dataset.mode = this.mode;
     this.visibleIdsByMode = null;
@@ -424,7 +392,6 @@ class CharacterTableView {
     } else {
       this.tbodyElement.innerHTML = visibleEntries
         .map((entry, index) => this.renderRow(entry, index % 2 === 1)).join('');
-      this.attachAvatarFallbacks();
     }
     this.enteringEntryId = null;
     this.onRendered();

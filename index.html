@@ -8,7 +8,14 @@
 <!-- Self-hosted fonts: preload the two used above the fold on every page. -->
 <link rel="preload" href="db/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="db/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<!-- Stylesheets, in cascade order (see the header of each file). -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/characters.css">
+<link rel="stylesheet" href="css/tier-list.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/identity.css">
 </head>
 <body>
 <!-- Navigation bar: brand (links Home) · the three pages · theme and
@@ -60,7 +67,7 @@
     </div>
   </div>
 </header>
-<div class="app">
+<main class="app">
 
   <section class="tab-panel home" id="home-section">
 
@@ -69,7 +76,7 @@
       <!-- Decorative page code (Task 9); the heading below names the page. -->
       <p class="section-code home-code" aria-hidden="true"><span class="section-code-text" data-i18n="section.home">01 / Overview</span></p>
       <p class="home-eyebrow" data-i18n="home.heroEyebrow">Community Character Investment Guide</p>
-      <h1 class="home-title">
+      <h1 class="home-title" tabindex="-1">
         <span class="home-title-line" data-i18n="home.heroGame">Resonance Solstice</span>
         <span class="home-title-line" data-i18n="nav.brand">Gacha Tier List</span>
       </h1>
@@ -78,13 +85,13 @@
       <div class="rail-divider is-track home-hero-rail" aria-hidden="true"></div>
     </header>
 
-    <!-- 2. Tier list entry cards. Each is a real link to the tier list
-         view (#tier-list/<mode>); HomeEntryController handles plain
-         clicks in place so the page never reloads. The artwork is
-         decorative: the card's own text says where it goes. -->
+    <!-- 2. Tier list entry cards. Each is a plain link to the tier list
+         view (#tier-list/<mode>): only the hash changes, so the page
+         never reloads. The artwork is decorative: the card's own text
+         says where it goes. -->
     <nav class="home-entries" id="homeEntries" aria-labelledby="homeEntriesLabel">
       <h2 class="visually-hidden" id="homeEntriesLabel" data-i18n="home.entriesLabel">Choose a tier list</h2>
-      <a class="entry-card entry-card-a0" href="#tier-list/a0" data-mode="a0">
+      <a class="entry-card entry-card-a0" href="#tier-list/a0">
         <img class="entry-card-art" src="db/characters/HalfBodyArt/Nayuta.png" alt="" width="250" height="430">
         <span class="entry-card-body">
           <span class="entry-card-eyebrow" data-i18n="home.a0Eyebrow">First-copy value</span>
@@ -93,7 +100,7 @@
           <span class="entry-card-cta"><span data-i18n="home.a0Cta">Explore A0 Rankings</span><span class="icon icon-arrow-right entry-card-arrow" aria-hidden="true"></span></span>
         </span>
       </a>
-      <a class="entry-card entry-card-high-awaken" href="#tier-list/high-awaken" data-mode="highAwaken">
+      <a class="entry-card entry-card-high-awaken" href="#tier-list/high-awaken">
         <img class="entry-card-art" src="db/characters/HalfBodyArt/Ushana.png" alt="" width="250" height="430">
         <span class="entry-card-body">
           <span class="entry-card-eyebrow" data-i18n="home.highAwakenEyebrow">Advanced investment</span>
@@ -158,7 +165,7 @@
 
   <section class="panel tab-panel" id="characters-section">
     <p class="section-code" id="charactersSectionCode" aria-hidden="true"><span class="section-code-text"></span></p>
-    <h1 data-i18n="characters.title">Characters</h1>
+    <h1 tabindex="-1" data-i18n="characters.title">Characters</h1>
     <div class="mode-switch" data-scope="characters" id="charactersModeSwitch">
       <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="a0" data-i18n="shared.modeA0Short">A0</button>
       <button type="button" class="mode-switch-btn" aria-pressed="false" data-mode="highAwaken" data-i18n="shared.modeHighAwakenShort">High Awaken</button>
@@ -167,10 +174,10 @@
     <p class="last-updated" id="charactersUpdated" hidden></p>
     <div class="legend" id="charactersLegend"></div>
 
-    <button type="button" class="def-toggle" id="charactersDefToggle">
-      <span class="def-toggle-arrow"></span><span data-i18n="shared.whatDoTheseMean">What do these mean?</span>
-    </button>
-    <dl class="factor-definitions factor-definitions-compact" id="charactersFactorDefinitions" hidden></dl>
+    <details class="factor-definitions-toggle is-compact">
+      <summary data-i18n="shared.whatDoTheseMean">What do these mean?</summary>
+      <dl class="factor-definitions factor-definitions-compact" id="charactersFactorDefinitions"></dl>
+    </details>
 
     <!-- Search, filters and the result count, all applied to the table
          below (CharacterToolbarController / CharacterQuery). The awaken
@@ -202,7 +209,7 @@
     </div>
   </section>
 
-</div>
+</main>
 
 <!-- Compact footer: what the site is, nothing more (no links or credits
      beyond what the site already states). -->
@@ -227,11 +234,13 @@
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/utils.js"></script>
+<script src="js/EvaluationMarkup.js"></script>
 
 <!-- Core model classes -->
 <script src="js/RatingEntry.js"></script>
 <script src="js/CharacterRepository.js"></script>
 <script src="js/CharacterImageResolver.js"></script>
+<script src="js/ImageFallbackController.js"></script>
 <script src="js/PreferenceStore.js"></script>
 
 <!-- View classes -->
@@ -245,7 +254,6 @@
 <script src="js/CardTooltipController.js"></script>
 
 <!-- Controller classes -->
-<script src="js/CollapsibleSectionController.js"></script>
 <script src="js/ThemeController.js"></script>
 <script src="js/TabController.js"></script>
 <script src="js/ModeSwitchController.js"></script>
@@ -254,7 +262,6 @@
 <script src="js/CharacterToolbarController.js"></script>
 <script src="js/TableLayoutController.js"></script>
 <script src="js/SettingsMenuController.js"></script>
-<script src="js/HomeEntryController.js"></script>
 
 <!-- URL <-> app-state helpers -->
 <script src="js/urlState.js"></script>

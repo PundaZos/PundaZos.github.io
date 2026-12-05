@@ -322,11 +322,6 @@ const TRANSLATIONS = {
 
 let currentLanguage = 'en';
 
-// Both default to false: future and collab characters are hidden
-// until the visitor explicitly opts in via the topbar toggles.
-let showFutureCharacters = false;
-let showCollabCharacters = false;
-
 function t(key){
   return (TRANSLATIONS[currentLanguage] && TRANSLATIONS[currentLanguage][key])
     || TRANSLATIONS.en[key]

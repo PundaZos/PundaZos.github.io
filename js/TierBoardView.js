@@ -16,39 +16,40 @@ class TierBoardView {
   }
 
   // Entries arrive sorted by name, then breakpoint; that order is kept
-  // inside each tier.
+  // inside each tier. An entry whose tier isn't S–D has no row to go in:
+  // it is left off the board (and reported in the console) instead of
+  // stopping the whole board from drawing.
   groupEntriesByTier(){
-    const buckets = { S: [], A: [], B: [], C: [], D: [] };
+    const buckets = Object.fromEntries(GRADE_LETTERS.map(grade => [grade, []]));
     for (const entry of this.characterRepository.getEntriesForMode(this.mode)){
-      buckets[entry.tier].push(entry);
+      if (buckets[entry.tier]) buckets[entry.tier].push(entry);
+      else console.warn(`Tier board: "${entry.id}" has no S–D tier (${entry.tier}) and is not shown.`);
     }
     return buckets;
   }
 
   renderChip(entry){
     const character = entry.character;
-    const artSrc = this.imageResolver.getHalfBodyArtSrc(character);
-    const initial = this.imageResolver.getInitial(character);
-    const breakpointBadge = this.mode === 'highAwaken'
-      ? `<span class="tier-card-breakpoint" data-awaken="${entry.awakenLevel}">${escapeHtml(entry.awakenLabel)}</span>`
+    // Only a list rated per awaken level names the level on the card.
+    const breakpointBadge = MODE_CONFIG[this.mode].hasAwakenLevels
+      ? EvaluationMarkup.awakenBadge(entry, 'tier-card-breakpoint')
       : '';
     const isProvisional = entry.isProvisional;
-    const provisionalClass = isProvisional ? ' is-provisional' : '';
     const provisionalBadge = isProvisional
       ? `<span class="tier-card-provisional" title="${escapeHtml(t('shared.provisionalTitle'))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
       : '';
-    const collabIcon = character.isCollab
-      ? `<span class="tier-card-collab" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`
-      : '';
+    const art = this.imageResolver.renderHalfBodyArt(character, {
+      className: 'tier-card-img', fallbackClass: 'tier-card-fallback'
+    });
     // The tier diamond takes its colour from the row (--card-tier-color
-    // in style.css), as does the card border.
+    // in css/tier-list.css), as does the card border.
     return `
-      <div class="tier-card${provisionalClass}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
-        <img class="tier-card-img" src="${escapeHtml(artSrc)}" alt="" loading="lazy" decoding="async" data-initial="${escapeHtml(initial)}">
+      <div class="tier-card${isProvisional ? ' is-provisional' : ''}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
+        ${art}
         <span class="tier-card-grade"></span>
         ${breakpointBadge}
         ${provisionalBadge}
-        ${collabIcon}
+        ${EvaluationMarkup.collabMark(character, 'tier-card-collab')}
         <div class="tier-card-scrim"></div>
         <div class="tier-card-name">${escapeHtml(getDisplayName(character))}</div>
       </div>`;
@@ -68,22 +69,10 @@ class TierBoardView {
     </div>`;
   }
 
-  attachAvatarFallbacks(){
-    this.boardElement.querySelectorAll('img.tier-card-img').forEach(imageElement => {
-      imageElement.addEventListener('error', () => {
-        const fallback = document.createElement('div');
-        fallback.className = 'tier-card-fallback';
-        fallback.textContent = imageElement.dataset.initial;
-        imageElement.replaceWith(fallback);
-      }, { once: true });
-    });
-  }
-
   render(){
     const buckets = this.groupEntriesByTier();
     this.boardElement.innerHTML = GRADE_LETTERS
       .map(grade => this.renderTierRow(grade, buckets[grade]))
       .join('');
-    this.attachAvatarFallbacks();
   }
 }

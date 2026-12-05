@@ -3,15 +3,11 @@
 // under a page's description. The date comes only from
 // UPDATE_METADATA in config.js (one per list), never from the
 // visitor's clock; with no date set for a list, the line is hidden.
+// Holds no state: the app passes the list to show.
 // ============================================================
 class LastUpdatedView {
   constructor(element){
     this.element = element;
-    this.mode = 'a0';
-  }
-
-  setMode(mode){
-    this.mode = mode;
   }
 
   // "2026-12-04" → a Date at midnight UTC, or null if it isn't a real date.
@@ -22,8 +18,8 @@ class LastUpdatedView {
     return date.getUTCDate() === +match[3] ? date : null;
   }
 
-  render(){
-    const isoDate = UPDATE_METADATA[this.mode];
+  render(mode){
+    const isoDate = UPDATE_METADATA[mode];
     const date = LastUpdatedView.parseDate(isoDate);
     if (!date){
       this.element.hidden = true;

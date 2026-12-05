@@ -1,0 +1,642 @@
+/* ============================================================
+   characters.css — the Characters page: toolbar, table, rating
+   badges, then the evaluation panel under an open row. (The
+   [data-grade] tint at the end is shared by every rating badge.)
+   ============================================================ */
+#characters-section{
+  /* Toolbar */
+  --filter-control-height: 40px;
+  --filter-control-radius: 8px;
+  --search-width: 280px;
+  /* Table cells */
+  --table-cell-padding-x: 14px;
+  --table-cell-padding-y: 10px;
+  --table-icon-size: 42px;
+  --table-icon-radius: 6px;
+  /* Column widths. Every column has one, so on a wide screen the spare
+     width is shared out in proportion instead of all going to one
+     column; on a narrow one they're the minimums. */
+  --table-col-identity: 220px;
+  --table-col-awaken: 76px;
+  --table-col-role: 150px;
+  --table-col-primary: 112px;
+  --table-col-rating: 100px;
+  /* Rating badges: primary = the list's overall tier, secondary = factors */
+  --rating-badge-primary-width: 34px;
+  --rating-badge-primary-height: 30px;
+  --rating-badge-width: 30px;
+  --rating-badge-height: 28px;
+  --rating-badge-radius: 6px;
+  /* Awaken badge (same face and corners as on the tier cards) */
+  --awaken-badge-min-width: 36px;
+  --awaken-badge-height: 24px;
+  --awaken-badge-radius: 4px;
+  /* Row surfaces. Mixed from the panel and text colours, so they're
+     opaque (the pinned column needs that) and follow either theme. */
+  --table-head-bg: var(--bg);
+  --table-row-bg: var(--panel);
+  --table-row-alt: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+  --table-row-hover: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  --table-row-expanded: color-mix(in srgb, var(--ink) 4.5%, var(--panel));
+}
+
+/* ---- Toolbar: search, filters, reset, count on one line, wrapping
+   when the screen is narrower ---- */
+.char-toolbar{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 16px 0 12px;
+}
+.search-wrap{
+  position: relative;
+  flex: 0 1 var(--search-width); min-width: 0;
+}
+.search-icon{
+  position:absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--ink-faint); pointer-events:none;
+}
+#searchInput{
+  display: block; width: 100%; height: var(--filter-control-height); box-sizing: border-box;
+  padding: 0 38px 0 36px; border-radius: var(--filter-control-radius);
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+}
+#searchInput::placeholder{ color: var(--ink-faint); }
+#searchInput:hover{ border-color: var(--ink-faint); }
+#searchInput:focus{ border-color: var(--ink-faint); }
+/* 28px button 6px inside the 8px field: 8 - 6 = 2px, soft 4px. */
+.search-clear{
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; padding: 0; border: none; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; color: var(--ink-faint); cursor: pointer;
+}
+.search-clear[hidden]{ display: none; }
+.search-clear:hover{ color: var(--ink); background: var(--surface-hover); }
+.search-clear .icon{ width: 12px; height: 12px; }
+.filter-select{
+  -webkit-appearance: none; appearance: none;
+  height: var(--filter-control-height); box-sizing: border-box; max-width: 100%;
+  padding: 0 32px 0 12px; border-radius: var(--filter-control-radius);
+  background: var(--surface) url('../db/icons/dropdown-arrow.svg') no-repeat right 12px center / 9px 6px;
+  border: 1px solid var(--line); color: var(--ink-dim);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); cursor: pointer;
+}
+.filter-select:hover{ color: var(--ink); border-color: var(--ink-faint); }
+/* A filter that is narrowing the list reads like a set control. */
+.filter-select.is-active{ color: var(--ink); border-color: var(--ink-faint); }
+.filter-select option{ background: var(--panel); color: var(--ink); }
+.filter-field{ display: contents; }
+.filter-field[hidden]{ display: none; }
+.filter-reset{
+  height: var(--filter-control-height); padding: 0 12px;
+  border: 1px solid transparent; border-radius: var(--filter-control-radius);
+  background: none; color: var(--ink-dim); cursor: pointer;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge);
+}
+.filter-reset:hover:not(:disabled){ color: var(--ink); background: var(--surface-hover); }
+.filter-reset:disabled{ opacity: .45; cursor: default; }
+.char-count{
+  margin: 0 0 0 auto;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-badge);
+  color: var(--ink-dim); font-variant-numeric: tabular-nums;
+}
+
+/* Shown by TableLayoutController only while the table scrolls sideways. */
+.table-scroll-hint{
+  display: block;
+  font-family: var(--font-body); font-size: var(--font-size-xs);
+  color: var(--ink-faint); margin: 0 0 8px;
+}
+.table-scroll-hint[hidden]{ display: none; }
+
+/* ---- Table frame ----
+   Panel radius 14px minus its 23px padding is below zero, so the frame
+   gets a soft 4px edge (same as the tier rows); cells in its corners
+   take the 3px inside it. When the table fits (.fits) the frame stays
+   open so the header can stick under the navigation bar; otherwise it
+   scrolls sideways with the character column pinned. */
+.table-wrap{
+  overflow-x: auto; border-radius: 4px; border: 1px solid var(--line);
+  background: var(--table-row-bg);
+}
+.table-wrap.fits{ overflow: visible; }
+.char-table{ width: 100%; border-collapse: separate; border-spacing: 0; }
+.char-table th, .char-table td{ box-sizing: border-box; }
+
+/* ---- Column headers ---- */
+.char-table thead th{
+  text-align: left; vertical-align: bottom;
+  padding: 10px var(--table-cell-padding-x);
+  background: var(--table-head-bg); border-bottom: 1px solid var(--line);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.char-table thead th:first-child{ border-top-left-radius: 3px; }
+.char-table thead th:last-child{ border-top-right-radius: 3px; }
+.table-wrap.fits .char-table thead th{
+  position: sticky; top: var(--topbar-height, 0px); z-index: var(--z-table-header);
+}
+.char-table .col-awaken, .char-table .col-primary, .char-table .col-rating{ text-align: center; }
+.char-table th.col-identity{ width: var(--table-col-identity); }
+.char-table th.col-awaken{ width: var(--table-col-awaken); }
+.char-table th.col-role{ width: var(--table-col-role); }
+.char-table th.col-primary{ width: var(--table-col-primary); }
+.char-table th.col-rating{ width: var(--table-col-rating); }
+
+/* Sort control: the whole heading is a button. Arrows: both ways =
+   not sorted, up = ascending (A→Z, A1→A5, D→S), down = descending. */
+/* Inline (not flex), so on a heading that wraps the arrow follows the
+   last word instead of floating at the column's edge. */
+.sort-button{
+  display: inline;
+  /* 24px+ tap height; the negative margin keeps the row height unchanged. */
+  margin: -5px 0; padding: 5px 0; border: none; background: none; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+  color: inherit; text-align: inherit;
+}
+.sort-button:hover{ color: var(--ink); }
+.sort-button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.sort-icon{
+  display: inline-block; vertical-align: -1px; margin-left: 5px;
+  width: 8px; height: 12px; opacity: .55;
+}
+.char-table th.sort-active{ color: var(--ink); }
+.char-table th.sort-active .sort-icon{ opacity: 1; }
+
+/* ---- Rows ---- */
+.char-table tbody td{
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  border-bottom: 1px solid var(--line);
+  line-height: var(--line-height-table);
+  vertical-align: middle;
+}
+.char-table tbody tr:last-child > td{ border-bottom: none; }
+.table-wrap.fits .char-table tbody tr:last-child > td:first-child{ border-bottom-left-radius: 3px; }
+.table-wrap.fits .char-table tbody tr:last-child > td:last-child{ border-bottom-right-radius: 3px; }
+/* Faint alternate stripe; hover and the open row step a little
+   brighter. Colour only, so nothing moves. */
+.char-row{ --row-bg: var(--table-row-bg); cursor: pointer; }
+.char-row.is-alt{ --row-bg: var(--table-row-alt); }
+.char-row.expanded{ --row-bg: var(--table-row-expanded); }
+.char-row:hover{ --row-bg: var(--table-row-hover); }
+/* An open row and its review are one block: no divider between them
+   (1px of padding replaces the border, so nothing moves, and the tier
+   stripe on the left runs on without a gap), and hovering the open row
+   keeps the shared colour instead of splitting the block. */
+.char-table tbody .char-row.expanded > td{
+  border-bottom: 0;
+  padding-bottom: calc(var(--table-cell-padding-y) + 1px);
+}
+.char-row.expanded:hover{ --row-bg: var(--table-row-expanded); }
+.char-row > td{ background: var(--row-bg); }
+.char-row:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Pinned character column while the table scrolls sideways. */
+.table-wrap:not(.fits) .char-table .col-identity{ position: sticky; left: 0; z-index: var(--z-table-column); }
+.table-wrap:not(.fits) .char-table thead th.col-identity{ z-index: var(--z-table-corner); }
+.table-wrap.is-scrolled .char-table .col-identity{
+  box-shadow: 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
+}
+/* An open review and the empty-results message stay as wide as the
+   visible frame instead of the whole scrolling table. */
+.table-wrap:not(.fits) .char-detail,
+.table-wrap:not(.fits) .table-empty{
+  position: sticky; left: 0; box-sizing: border-box;
+  width: var(--table-visible-width, 100%);
+}
+
+/* ---- Character column: chevron, icon, name ---- */
+.char-name{
+  display: flex; align-items: center; gap: 10px;
+  /* The column's width less its padding, so it can't be squeezed. */
+  min-width: calc(var(--table-col-identity) - 2 * var(--table-cell-padding-x));
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base); line-height: var(--line-height-tight);
+  color: var(--ink);
+}
+.char-name-text{ min-width: 0; overflow-wrap: break-word; }
+.char-avatar{
+  width: var(--table-icon-size); height: var(--table-icon-size); box-sizing: border-box;
+  border-radius: var(--table-icon-radius);
+  object-fit: cover; object-position: center 15%;
+  border: 1px solid var(--line); flex-shrink: 0; background: var(--bg);
+}
+.char-avatar-fallback{
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); color: var(--ink-dim); background: var(--panel-2);
+}
+.char-chevron{
+  display:inline-flex; align-items:center; justify-content:center;
+  width: 8px; color: var(--ink-faint);
+  transition: transform .18s ease; flex-shrink:0;
+}
+.char-chevron .icon{ width: 8px; height: 12px; }
+.char-row:hover .char-chevron{ color: var(--ink-dim); }
+.char-row.expanded .char-chevron{ transform: rotate(90deg); color: var(--ink); }
+.char-name-collab{
+  display:inline-flex; align-items:center; vertical-align: -1px;
+  margin-left: 6px; color: var(--b); cursor: default;
+}
+.char-name-collab .icon{ width:15px; height:9.5px; }
+
+/* ---- Role: plain text, quieter than the name and the tier ---- */
+.role-text{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+/* A two-role entry only breaks at the "/", never inside a role. */
+.role-part{ white-space: nowrap; }
+
+/* ---- Rating badges ----
+   Secondary (each factor): a tint of the tier colour with tier-coloured
+   text. Primary (the overall tier): solid tier colour, dark text,
+   a size up. An unrated value gets a dashed neutral box, never a D. */
+.grade-badge, .overall-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing: border-box; border-radius: var(--rating-badge-radius);
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  line-height: 1; letter-spacing: var(--letter-spacing-badge);
+  vertical-align: middle;
+}
+.grade-badge{
+  width: var(--rating-badge-width); height: var(--rating-badge-height);
+  font-size: var(--font-size-badge); border: 1px solid transparent;
+}
+/* Day theme: on the pale rows each tier's text colour is taken a
+   step darker (just far enough for 4.5:1), keeping its hue. */
+[data-theme="light"] .char-table .grade-badge[data-grade]{
+  color: color-mix(in srgb, var(--grade-ink) var(--grade-ink-depth, 88%), #000);
+}
+[data-theme="light"] .char-table .grade-badge[data-grade="S"]{ --grade-ink-depth: 72%; }
+[data-theme="light"] .char-table .grade-badge[data-grade="C"]{ --grade-ink-depth: 80%; }
+.grade-badge.is-unrated, .overall-badge.is-unrated{
+  color: var(--ink-faint); background: none; border: 1px dashed var(--line);
+}
+/* ---- No results ---- */
+.char-table .table-empty-row td{ padding: 0; border-bottom: none; }
+.table-empty{ padding: 40px 20px; text-align: center; }
+.table-empty-title{
+  margin: 0 0 6px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base); line-height: var(--line-height-heading); color: var(--ink);
+}
+.table-empty-hint{
+  margin: 0 auto 16px; max-width: 460px;
+  font-size: var(--font-size-sm); line-height: var(--line-height-normal); color: var(--ink-dim);
+}
+.table-empty-reset{
+  height: 36px; padding: 0 14px; border-radius: var(--filter-control-radius);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); cursor: pointer;
+}
+.table-empty-reset:hover{ border-color: var(--ink-faint); background: var(--surface-hover); }
+
+/* ---- Tablet and mobile ---- */
+@media (max-width: 1023px){
+  #characters-section{
+    --table-cell-padding-x: 10px;
+    --table-col-identity: 180px;
+    --table-col-awaken: 68px;
+    --table-col-role: 128px;
+    --table-col-primary: 96px;
+    --table-col-rating: 88px;
+  }
+}
+@media (max-width: 640px){
+  #characters-section{
+    --table-cell-padding-x: 8px;
+    --table-cell-padding-y: 8px;
+    --table-icon-size: 34px;
+    --table-col-identity: 128px;
+    --table-col-awaken: 60px;
+    --table-col-role: 96px;
+    --table-col-primary: 80px;
+    --table-col-rating: 76px;
+  }
+  /* Search on its own line, then the filters two to a line, then the
+     count with Reset at the end of its line. */
+  .search-wrap{ flex-basis: 100%; }
+  .filter-select{ flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .char-count{ order: 1; flex: 1 1 auto; margin: 0; }
+  .filter-reset{ order: 2; margin-right: -12px; }
+  .char-name{ gap: 8px; font-size: var(--font-size-sm); }
+}
+
+/* ------------------------------------------------------------
+   Evaluation panel under an open row (CharacterReviewView).
+   The open row and its panel share one strip: the same background
+   and a bar in the tier colour down the left edge, so they read as
+   one unit. Inside it sits one card: header, supporting ratings,
+   written review, related evaluations.
+   ------------------------------------------------------------ */
+#characters-section{
+  --review-inset: 12px;            /* strip around the card            */
+  --review-panel-padding: 24px;
+  --review-panel-radius: 10px;
+  --review-section-gap: 24px;
+  --review-header-gap: 14px;
+  --review-icon-size: 60px;
+  --review-icon-radius: 8px;
+  --review-name-size: 1.1875rem;   /* 19px */
+  --review-tier-badge-width: 44px;
+  --review-tier-badge-height: 40px;
+  --review-tier-badge-size: 1.1875rem;
+  --review-stat-gap: 12px;
+  --review-stat-padding: 14px;
+  --review-stat-radius: 8px;
+  --review-stat-grade-size: 1.625rem; /* 26px */
+  --review-stat-max-width: 200px;  /* per card, so a few cards stay compact */
+  --review-text-size: var(--font-size-base);
+  --review-text-line-height: var(--line-height-relaxed); /* 1.75 */
+  --review-text-width: 72ch;       /* about 80–90 characters a line */
+  --review-paragraph-gap: 14px;
+  --review-accent-width: 3px;
+  --review-chip-radius: 8px;
+}
+/* The tier colour of the open evaluation (not data-grade, which
+   would tint the whole strip). */
+[data-review-tier]{ --review-accent: var(--ink-faint); }
+[data-review-tier="S"]{ --review-accent: var(--s-vivid); }
+[data-review-tier="A"]{ --review-accent: var(--a-vivid); }
+[data-review-tier="B"]{ --review-accent: var(--b-vivid); }
+[data-review-tier="C"]{ --review-accent: var(--c-vivid); }
+[data-review-tier="D"]{ --review-accent: var(--d-vivid); }
+.char-row.expanded > td:first-child{ box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent); }
+.table-wrap.is-scrolled .char-row.expanded > td.col-identity{
+  box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent), 1px 0 0 var(--line), 6px 0 8px -6px rgba(0,0,0,.35);
+}
+
+.char-detail-row td, .char-table .char-detail-row td{
+  padding: 0; border-bottom: 1px solid var(--line);
+  background: var(--table-row-expanded);
+}
+.char-detail{
+  padding: 0 var(--review-inset) var(--review-inset);
+  background: var(--table-row-expanded);
+  box-shadow: inset var(--review-accent-width) 0 0 var(--review-accent);
+  cursor: auto;
+}
+.review-panel{
+  display: flex; flex-direction: column; gap: var(--review-section-gap);
+  min-width: 0; padding: var(--review-panel-padding);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--review-panel-radius);
+}
+.review-panel.is-entering{ animation: review-enter .18s ease-out; }
+@keyframes review-enter{ from{ opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce){
+  .review-panel.is-entering{ animation: none; }
+}
+
+/* ---- Header: icon, name and role; awaken and tier on the right ---- */
+.review-header{
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 12px var(--review-header-gap);
+}
+.char-table .review-icon{
+  width: var(--review-icon-size); height: var(--review-icon-size);
+  border-radius: var(--review-icon-radius);
+}
+.review-icon.char-avatar-fallback{ font-size: var(--font-size-lg); }
+.review-identity{ flex: 1 1 120px; min-width: 0; }
+.review-name{
+  margin: 0;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--review-name-size); line-height: var(--line-height-tight);
+  letter-spacing: 0; color: var(--ink); overflow-wrap: break-word;
+}
+.review-name .char-name-collab .icon{ width: 17px; height: 11px; }
+.review-role{
+  margin: 4px 0 0;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+.review-badges{
+  display: flex; align-items: center; gap: 12px; margin-left: auto;
+}
+.char-table .review-awaken{
+  min-width: 42px; height: 30px; padding: 0 9px;
+  font-size: var(--font-size-badge);
+}
+.review-verdict{ display: flex; align-items: center; gap: 10px; }
+.review-verdict-text{
+  display: flex; flex-direction: column; align-items: flex-end; text-align: right;
+  gap: 2px;
+}
+.review-verdict-label{
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.review-verdict-meaning{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: var(--line-height-tight);
+  color: var(--ink);
+}
+.review-verdict-prov{
+  margin-left: 6px;
+  font-family: var(--font-mono); font-size: var(--font-size-2xs); color: var(--ink-dim);
+}
+.char-table .review-tier-badge{
+  width: var(--review-tier-badge-width); height: var(--review-tier-badge-height);
+  font-size: var(--review-tier-badge-size); border-radius: var(--rating-badge-radius);
+}
+
+/* ---- Section headings: small caps label, then a hairline ---- */
+.review-section{ min-width: 0; }
+.review-section-title{
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 12px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-caps); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.review-section-title::after{
+  content: ''; flex: 1 1 auto; height: 1px; background: var(--line);
+}
+
+/* ---- Supporting ratings: neutral cards, coloured letters ---- */
+.review-stats{
+  display: grid; gap: var(--review-stat-gap); margin: 0;
+  grid-template-columns: repeat(var(--review-stat-count, 4), minmax(0, 1fr));
+  max-width: calc(var(--review-stat-count, 4) * var(--review-stat-max-width));
+}
+.review-stat{
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  min-width: 0; padding: var(--review-stat-padding);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--review-stat-radius);
+}
+.review-stat-label{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+.review-stat-value{
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0;
+}
+.review-stat .review-stat-grade{
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--review-stat-grade-size); line-height: 1;
+  background: none; border: none;
+}
+.review-stat.is-unrated .review-stat-grade{ color: var(--ink-faint); }
+.review-stat-meaning{
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-tight);
+  color: var(--ink-dim);
+}
+.review-stat-meaning .rating-icon{
+  display: inline-block; width: 1.25em; height: 1.25em;
+  margin-left: 4px; vertical-align: -0.3em;
+}
+/* Day theme: the tier colours a step darker on the pale cards. */
+[data-theme="light"] .review-stat .review-stat-grade[data-grade]{
+  color: color-mix(in srgb, var(--grade-ink) var(--grade-ink-depth, 88%), #000);
+}
+[data-theme="light"] .review-stat .review-stat-grade[data-grade="S"]{ --grade-ink-depth: 72%; }
+[data-theme="light"] .review-stat .review-stat-grade[data-grade="C"]{ --grade-ink-depth: 80%; }
+
+/* ---- Written review, exactly as stored ---- */
+.review-text p{
+  margin: 0 0 var(--review-paragraph-gap); max-width: var(--review-text-width);
+  font-family: var(--font-body); font-weight: var(--font-weight-regular);
+  font-size: var(--review-text-size); line-height: var(--review-text-line-height);
+  color: var(--ink-dim);
+}
+.review-text p:last-child{ margin-bottom: 0; }
+.review-missing{
+  margin: 0;
+  font-size: var(--font-size-sm); line-height: var(--line-height-normal); color: var(--ink-dim);
+}
+.review-note{ margin-top: 20px; }
+.review-note-title{
+  margin: 0 0 6px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-badge); line-height: var(--line-height-heading);
+  color: var(--ink);
+}
+
+/* ---- Related evaluations: other awaken levels, the other list ---- */
+.review-related-group + .review-related-group{ margin-top: 16px; }
+.review-chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+/* 4px padding inside an 8px chip: inner corners 8 - 4 = 4px. */
+.review-chip, .review-link{
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 36px; padding: 4px; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: var(--review-chip-radius);
+  background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); line-height: 1;
+}
+.char-table .review-chip .awaken-badge{ height: 26px; border-radius: 4px; }
+.char-table .review-chip .grade-badge{ width: 26px; height: 26px; border-radius: 4px; }
+button.review-chip, .review-link{ cursor: pointer; }
+button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); background: var(--surface-hover); }
+.review-chip:focus-visible, .review-link:focus-visible, .review-notice-button:focus-visible{
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.review-chip.is-current{
+  border-color: var(--ink-dim); background: transparent; padding-right: 10px; cursor: default;
+}
+.review-chip-note{ margin-left: 4px; font-size: var(--font-size-xs); color: var(--ink-dim); }
+/* Hidden by the search or filters: still offered, marked dashed. */
+.review-chip.is-filtered, .review-link.is-filtered{ border-style: dashed; border-color: var(--ink-faint); }
+.review-link{ gap: 8px; padding: 0 12px; }
+.review-link .icon{ width: 14px; height: 14px; }
+
+.review-notice-body{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--review-chip-radius);
+  background: var(--surface);
+}
+.review-notice-text{
+  flex: 1 1 240px; margin: 0;
+  font-size: var(--font-size-badge); line-height: var(--line-height-normal); color: var(--ink);
+}
+.review-notice-button{
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-badge); cursor: pointer;
+}
+.review-notice-button:hover{ border-color: var(--ink-faint); }
+
+@media (max-width: 1023px){
+  #characters-section{
+    --review-panel-padding: 20px;
+    --review-section-gap: 20px;
+  }
+}
+@media (max-width: 640px){
+  #characters-section{
+    --review-inset: 8px;
+    --review-panel-padding: 14px;
+    --review-section-gap: 20px;
+    --review-header-gap: 12px;
+    --review-icon-size: 48px;
+    --review-name-size: 1.0625rem; /* 17px */
+    --review-tier-badge-width: 40px;
+    --review-tier-badge-height: 36px;
+    --review-tier-badge-size: var(--font-size-subheading);
+    --review-stat-gap: 10px;
+    --review-stat-padding: 12px;
+    --review-stat-grade-size: 1.5rem;
+    --review-text-size: var(--font-size-sm);
+  }
+  /* The awaken and tier move under the name, starting on the left. */
+  .review-badges{ flex: 1 1 100%; margin-left: 0; }
+  .review-verdict-text{ order: 1; align-items: flex-start; text-align: left; }
+  .review-stats{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+}
+/* Very narrow: one card per line, label on the left and the grade
+   on the right, so four ratings still take little height. */
+@media (max-width: 359px){
+  #characters-section{ --review-panel-padding: 12px; --review-stat-grade-size: 1.375rem; }
+  .review-stats{ grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .review-stat{ flex-direction: row; align-items: center; padding: 8px 12px; }
+  .review-stat-value{ flex-wrap: nowrap; }
+}
+
+/* Tinted rating badges: a wash and an edge of the solid tier colour,
+   with the tier text colour on top. */
+[data-grade="S"]{ --tier: var(--s-vivid); --grade-ink: var(--s); color: var(--s); }
+[data-grade="A"]{ --tier: var(--a-vivid); --grade-ink: var(--a); color: var(--a); }
+[data-grade="B"]{ --tier: var(--b-vivid); --grade-ink: var(--b); color: var(--b); }
+[data-grade="C"]{ --tier: var(--c-vivid); --grade-ink: var(--c); color: var(--c); }
+[data-grade="D"]{ --tier: var(--d-vivid); --grade-ink: var(--d); color: var(--d); --tint-fill: 18%; }
+[data-grade]{
+  background-color: color-mix(in srgb, var(--tier) var(--tint-fill), transparent);
+  border-color: color-mix(in srgb, var(--tier) var(--tint-edge), transparent);
+}
+
+.overall-badge{
+  width: var(--rating-badge-primary-width); height: var(--rating-badge-primary-height);
+  font-size: var(--font-size-sm); color: var(--plaque-ink); border: none;
+}
+.overall-badge.is-provisional{
+  border: 2px dashed var(--ink-faint); cursor: default;
+}
+.overall-badge[data-grade="S"]{ background: var(--s-vivid); }
+.overall-badge[data-grade="A"]{ background: var(--a-vivid); }
+.overall-badge[data-grade="B"]{ background: var(--b-vivid); }
+.overall-badge[data-grade="C"]{ background: var(--c-vivid); }
+.overall-badge[data-grade="D"]{ background: var(--d-vivid); }
+.level-note{
+  margin-top: 4px;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); color: var(--ink-faint);
+}

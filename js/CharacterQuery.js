@@ -14,12 +14,6 @@ class CharacterQuery {
     this.awaken = '';  // awaken level as text, e.g. "2" (High Awaken only)
   }
 
-  // "DPS Carry/Support" → ["DPS Carry", "Support"]: a character with
-  // two roles can be found under either one.
-  static splitRoles(roleText){
-    return String(roleText || '').split('/').map(part => part.trim()).filter(Boolean);
-  }
-
   // One option per role found in the entries. The value is the English
   // role, so a chosen filter survives a language switch; the label is
   // the role in the current language (the Chinese text is split the
@@ -27,8 +21,8 @@ class CharacterQuery {
   static getRoleOptions(entries){
     const labels = new Map();
     for (const entry of entries){
-      const roles = CharacterQuery.splitRoles(entry.data.role);
-      const shownRoles = CharacterQuery.splitRoles(getLocalizedField(entry.data, 'role'));
+      const roles = splitRoles(entry.data.role);
+      const shownRoles = splitRoles(getLocalizedField(entry.data, 'role'));
       roles.forEach((role, index) => {
         if (!labels.has(role)){
           labels.set(role, shownRoles.length === roles.length ? shownRoles[index] : role);
@@ -58,7 +52,7 @@ class CharacterQuery {
   // Whether any filter that applies to this mode is set. The awaken
   // filter only exists on the High Awaken list.
   hasFilters(mode){
-    return Boolean(this.role || this.tier || (mode === 'highAwaken' && this.awaken));
+    return Boolean(this.role || this.tier || (MODE_CONFIG[mode].hasAwakenLevels && this.awaken));
   }
 
   // Case-insensitive, part of a name is enough; matches the English and
@@ -72,11 +66,11 @@ class CharacterQuery {
   }
 
   matchesFilters(entry, mode){
-    if (this.role && !CharacterQuery.splitRoles(entry.data.role).includes(this.role)) return false;
+    if (this.role && !splitRoles(entry.data.role).includes(this.role)) return false;
     if (this.tier && entry.tier !== this.tier) return false;
     // Each High Awaken entry is one evaluation at one level, so "A2"
     // keeps a character's A2 row and leaves its other levels out.
-    if (mode === 'highAwaken' && this.awaken && String(entry.awakenLevel) !== this.awaken) return false;
+    if (MODE_CONFIG[mode].hasAwakenLevels && this.awaken && String(entry.awakenLevel) !== this.awaken) return false;
     return true;
   }
 
@@ -90,6 +84,6 @@ class CharacterQuery {
     this.search = '';
     this.role = '';
     this.tier = '';
-    if (mode === 'highAwaken') this.awaken = '';
+    if (MODE_CONFIG[mode].hasAwakenLevels) this.awaken = '';
   }
 }

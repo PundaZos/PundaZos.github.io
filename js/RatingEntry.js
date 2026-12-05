@@ -16,13 +16,13 @@ class RatingEntry {
 
   // Stable id for DOM lookups and expand state, e.g. "Masaki" or "Masaki|A2".
   get id(){
-    return this.mode === 'highAwaken'
+    return MODE_CONFIG[this.mode].hasAwakenLevels
       ? `${this.character.name}|A${this.data.awakenLevel}`
       : this.character.name;
   }
 
   get awakenLevel(){
-    return this.mode === 'highAwaken' ? this.data.awakenLevel : 0;
+    return MODE_CONFIG[this.mode].hasAwakenLevels ? this.data.awakenLevel : 0;
   }
 
   get awakenLabel(){

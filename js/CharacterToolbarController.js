@@ -64,7 +64,7 @@ class CharacterToolbarController {
   // that no longer exists on the list is dropped.
   refreshOptions(){
     const entries = this.characterRepository.getEntriesForMode(this.mode);
-    const tierLabelKey = this.mode === 'a0' ? 'col.a0Tier' : 'col.tier';
+    const config = MODE_CONFIG[this.mode];
 
     this.fillSelect(this.roleSelect, t('filter.allRoles'),
       CharacterQuery.getRoleOptions(entries));
@@ -72,18 +72,19 @@ class CharacterToolbarController {
       CharacterQuery.getTierOptions(entries).map(grade => ({
         value: grade, label: `${grade} · ${t(GRADE_MEANING_KEY[grade])}`
       })));
-    this.tierSelect.setAttribute('aria-label', t(tierLabelKey));
+    this.tierSelect.setAttribute('aria-label', t(config.tierColumnKey));
 
-    const isHighAwaken = this.mode === 'highAwaken';
-    this.awakenField.hidden = !isHighAwaken;
-    if (isHighAwaken){
+    // Only a list rated per awaken level has the awaken filter.
+    const hasAwakenLevels = config.hasAwakenLevels;
+    this.awakenField.hidden = !hasAwakenLevels;
+    if (hasAwakenLevels){
       this.fillSelect(this.awakenSelect, t('filter.allAwaken'),
         CharacterQuery.getAwakenOptions(entries).map(level => ({ value: String(level), label: `A${level}` })));
     }
 
     if (!this.hasOption(this.roleSelect, this.query.role)) this.query.role = '';
     if (!this.hasOption(this.tierSelect, this.query.tier)) this.query.tier = '';
-    if (isHighAwaken && !this.hasOption(this.awakenSelect, this.query.awaken)) this.query.awaken = '';
+    if (hasAwakenLevels && !this.hasOption(this.awakenSelect, this.query.awaken)) this.query.awaken = '';
     this.save();
     this.syncControls();
   }

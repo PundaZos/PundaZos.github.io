@@ -1,47 +1,64 @@
 // ============================================================
-// CharacterRepository — read-only access to the roster. Hands out
-// RatingEntry objects for a mode, already filtered by the visitor's
-// collab/future settings and sorted by name, then breakpoint.
+// CharacterRepository — read-only access to the roster, and the one
+// place that decides which characters are on the lists. Hands out
+// RatingEntry objects for a mode, sorted by name, then breakpoint:
+//   - collab characters only while the visitor shows them (settings)
+//   - characters marked isFutureCharacter never (there is no toggle
+//     for them; the flag is kept for future use)
+// The entries of each list are built once and reused until the
+// collab setting changes. The lists are frozen: views sort and filter
+// copies, never the shared list.
 // ============================================================
 class CharacterRepository {
   constructor(characters){
     this.characters = [...characters].sort((a, b) => a.name.localeCompare(b.name));
+    this.showCollab = false;
+    // mode → { entries, byId }
+    this.cache = new Map();
+  }
+
+  setCollabVisible(isVisible){
+    if (this.showCollab === Boolean(isVisible)) return;
+    this.showCollab = Boolean(isVisible);
+    this.cache.clear();
   }
 
   isShown(character){
-    if (character.isFutureCharacter && !showFutureCharacters) return false;
-    if (character.isCollab && !showCollabCharacters) return false;
+    if (character.isFutureCharacter) return false;
+    if (character.isCollab && !this.showCollab) return false;
     return true;
   }
 
+  // A list's data sits on the character under the mode's own key
+  // (character.a0, character.highAwaken). A list with awaken levels
+  // holds one evaluation per level, lowest first; A0 holds one, shown
+  // only while it is marked visible.
   buildEntries(character, mode){
-    if (mode === 'a0'){
-      return character.a0 && character.a0.visible ? [new RatingEntry(character, mode, character.a0)] : [];
+    const data = character[mode];
+    if (!data) return [];
+    if (MODE_CONFIG[mode].hasAwakenLevels){
+      return [...data]
+        .sort((a, b) => a.awakenLevel - b.awakenLevel)
+        .map(levelData => new RatingEntry(character, mode, levelData));
     }
-    return (character.highAwaken || [])
-      .slice()
-      .sort((a, b) => a.awakenLevel - b.awakenLevel)
-      .map(data => new RatingEntry(character, mode, data));
+    return data.visible ? [new RatingEntry(character, mode, data)] : [];
+  }
+
+  getList(mode){
+    if (!this.cache.has(mode)){
+      const entries = Object.freeze(this.characters
+        .filter(character => this.isShown(character))
+        .flatMap(character => this.buildEntries(character, mode)));
+      this.cache.set(mode, { entries, byId: new Map(entries.map(entry => [entry.id, entry])) });
+    }
+    return this.cache.get(mode);
   }
 
   getEntriesForMode(mode){
-    return this.characters
-      .filter(character => this.isShown(character))
-      .flatMap(character => this.buildEntries(character, mode));
+    return this.getList(mode).entries;
   }
 
   findEntry(mode, id){
-    return this.getEntriesForMode(mode).find(entry => entry.id === id) || null;
-  }
-
-  searchForMode(mode, query){
-    const trimmedQuery = query.trim();
-    const normalizedQuery = trimmedQuery.toLowerCase();
-    const entries = this.getEntriesForMode(mode);
-    if (!normalizedQuery) return entries;
-    return entries.filter(({ character }) =>
-      character.name.toLowerCase().includes(normalizedQuery) ||
-      (character.nameZh && character.nameZh.includes(trimmedQuery))
-    );
+    return this.getList(mode).byId.get(id) || null;
   }
 }
