@@ -36,8 +36,14 @@ class TierBoardView {
       : '';
     const isProvisional = entry.isProvisional;
     const provisionalBadge = isProvisional
-      ? `<span class="tier-card-provisional" title="${escapeHtml(t('shared.provisionalTitle'))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
+      ? `<span class="tier-card-provisional" title="${escapeHtml(t(MODE_CONFIG[this.mode].provisionalTitleKey))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
       : '';
+    // Both badges sit in the top-right corner, so a provisional High
+    // Awaken card stacks them: awaken level on top, "PROV." below.
+    const cornerBadges = breakpointBadge && provisionalBadge
+      ? `<span class="tier-card-badges">${breakpointBadge}${provisionalBadge}</span>`
+      : `${breakpointBadge}
+        ${provisionalBadge}`;
     const art = this.imageResolver.renderHalfBodyArt(character, {
       className: 'tier-card-img', fallbackClass: 'tier-card-fallback'
     });
@@ -47,8 +53,7 @@ class TierBoardView {
       <div class="tier-card${isProvisional ? ' is-provisional' : ''}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
         ${art}
         <span class="tier-card-grade"></span>
-        ${breakpointBadge}
-        ${provisionalBadge}
+        ${cornerBadges}
         ${EvaluationMarkup.collabMark(character, 'tier-card-collab')}
         <div class="tier-card-scrim"></div>
         <div class="tier-card-name">${escapeHtml(getDisplayName(character))}</div>

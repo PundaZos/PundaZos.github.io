@@ -102,6 +102,16 @@
 }
 .tier-card-breakpoint{ color: var(--awaken-ink); background: var(--awaken-bg); }
 .tier-card-provisional{ color: var(--plaque-ink); background: var(--s-vivid); cursor: default; }
+/* A provisional High Awaken card has both badges: they stack in the
+   same corner, awaken level on top, so neither covers the other. */
+.tier-card-badges{
+  position:absolute; z-index:2;
+  top: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+  right: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+  display:flex; flex-direction:column; align-items:flex-end; gap: 3px;
+}
+.tier-card-badges > .tier-card-breakpoint,
+.tier-card-badges > .tier-card-provisional{ position: static; }
 /* Collab mark: on the top line, just right of the tier diamond. */
 .tier-card-collab{
   position:absolute; z-index:2;

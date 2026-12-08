@@ -34,6 +34,8 @@ class RatingEntry {
   }
 
   get isProvisional(){
-    return this.mode === 'a0' && isA0TierProvisional(this.character);
+    return this.mode === 'a0'
+      ? isA0TierProvisional(this.character)
+      : isHighAwakenTierProvisional(this.data);
   }
 }

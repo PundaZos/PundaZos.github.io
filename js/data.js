@@ -26,6 +26,8 @@ const CHARACTER_IMAGE_CONFIG = {
 //     this list don't appear on the High Awaken list.
 //     awakenLevel : the breakpoint (2 = A2).
 //     tier        : the High Awaken Priority column of the spreadsheet.
+//     tierIsManual: optional; false marks this tier as provisional
+//                   (not yet a confirmed verdict). Left out = final.
 //     role / roleZh, review / reviewZh : per breakpoint.
 //     (the rating fields are documented next to
 //     HIGH_AWAKEN_RATING_FIELDS)
@@ -1447,6 +1449,71 @@ const CHARACTER_ROSTER = [
         cardCycling: 'B',
         review: 'A5 D-Ramis offers relatively poor investment value. A4 forces the generation of a 3-Cost Green Card, which is generally a net negative outside of its minor survivability benefits and synergy with HP-based teams. A5 can consistently provide a 40% Final DMG Boost to a linked teammate or a 60% Final DMG Boost to herself, depending on the [Symbiosis] setup. However, compared to other supports requiring a similar level of investment, A5 D-Ramis offers significantly less value and is not recommended.',
         reviewZh: '4觉强制生成3C绿卡除了少量生存收益以及生命体系的配合外纯负收益，5觉能提供稳定的40终伤或60自拐，于同价位辅助比性价比较低'
+      }
+    ]
+  },
+  {
+    name: 'Chen Shuxian',
+    nameZh: '陈书闲',
+    imageKey: 'Chenshuxian',
+    a0: {
+      visible: true,
+      tier: 'A',
+      tierIsManual: false,
+      role: 'Support',
+      roleZh: '辅助',
+      content: 'B',
+      versatility: 'B',
+      longevity: 'S',
+      priority: 'A',
+      contentNote: 'A0 Chen Shuxian is a rather peculiar pure damage amplifier with exceptionally high DMG Boost values. However, without suitable teammates, she is purely detrimental to the team\'s rotation efficiency. She requires a team with substantial Cost Regen capabilities to compensate for this drawback and fully utilize her damage amplification potential.',
+      contentNoteZh: '神秘纯增伤拐 超绝数值 0觉没队友那就是纯纯负循环 需要队伍里有大量回费手段',
+      versatilityNote: 'A0 Chen Shuxian is a rather peculiar pure damage amplifier with exceptionally high DMG Boost values. However, without suitable teammates, she is purely detrimental to the team\'s rotation efficiency. She requires a team with substantial Cost Regen capabilities to compensate for this drawback and fully utilize her damage amplification potential.',
+      versatilityNoteZh: '神秘纯增伤拐 超绝数值 0觉没队友那就是纯纯负循环 需要队伍里有大量回费手段',
+      longevityNote: 'A0 Chen Shuxian is a rather peculiar pure damage amplifier with exceptionally high DMG Boost values. However, without suitable teammates, she is purely detrimental to the team\'s rotation efficiency. She requires a team with substantial Cost Regen capabilities to compensate for this drawback and fully utilize her damage amplification potential.',
+      longevityNoteZh: '神秘纯增伤拐 超绝数值 0觉没队友那就是纯纯负循环 需要队伍里有大量回费手段',
+      review: 'A0 Chen Shuxian is a rather peculiar pure damage amplifier with exceptionally high DMG Boost values. However, without suitable teammates, she is purely detrimental to the team\'s rotation efficiency. She requires a team with substantial Cost Regen capabilities to compensate for this drawback and fully utilize her damage amplification potential.',
+      reviewZh: '神秘纯增伤拐 超绝数值 0觉没队友那就是纯纯负循环 需要队伍里有大量回费手段'
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'S',
+        tierIsManual: false,
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'D',
+        cardCycling: 'C',
+        review: 'A2 provides the Leader with additional Fire DMG multipliers and [Ignite], with higher attack frequencies resulting in greater benefits. Judging purely by Chen Shuxian\'s own mechanics, she certainly wouldn\'t qualify as an S-tier must-pull. However, her damage amplification capabilities in future team compositions are simply unmatched, leaving other supports far behind. She essentially becomes a universal damage amplifier that fits into almost any team.',
+        reviewZh: '2觉可以为队长提供额外的火伤倍率与点燃效果，队长的攻击频率越高，收益也就越大。单从陈书闲自身的机制来看，她并不足以成为S级的必抽角色。但架不住她在未来各大体系中的增伤表现几乎都是断档领先，泛用性极强，堪称万金油辅助。'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'B',
+        tierIsManual: false,
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'C',
+        cardCycling: 'C',
+        review: 'A4 provides some additional Cost Regen, but this amount is relatively insignificant to the team\'s overall rotation and is nowhere near enough to solve Chen Shuxian\'s own Cost issues. You\'ll still need either a dedicated Cost Regen support to feed her or multiple teammates capable of generating sufficient Cost to maintain a smooth rotation.',
+        reviewZh: '4觉补充了一定的回费能力，但对于队伍整体循环而言，这部分回费略显可有可无，并不足以解决陈书闲自身的费用压力。队伍仍然需要配置专门的回费角色，或依靠其他队友共同承担回费压力，才能保证循环的流畅性。'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'B',
+        tierIsManual: false,
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'D',
+        costRecovery: 'C',
+        cardCycling: 'B',
+        review: 'A5 further improves the team\'s overall rotation speed and damage amplification uptime. When paired with characters capable of dealing multiple instances of damage, her damage amplification potential theoretically has no upper limit. Her overall mechanics are essentially Hydroelectric Power Station PLUS, while her impact on future character design is similar to A5 Anfiya. She effectively sets a ceiling for the design of future multi-hit DPS characters. The only problem is that this ceiling is so ridiculously high that I genuinely can\'t take it seriously, lmao.',
+        reviewZh: '5觉进一步提高了队伍的整体转速与增伤覆盖率。在多段伤害联动下，其增伤收益理论上几乎没有上限，整体性质类似于水电站PLUS，对未来角色设计的影响则类似于安菲娅的5觉。本质上相当于给未来多段伤害角色的设计提前设定了一个天花板，只不过这个天花板实在是高得有点离谱，没绷住。'
       }
     ]
   }

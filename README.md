@@ -196,6 +196,7 @@ Switching lists with the A0 / High Awaken buttons adds a history entry.
   },
   highAwaken: [               // optional: one object per evaluated awaken level
     { awakenLevel: 2, tier: 'A', role: 'Support', roleZh: '辅助',
+      tierIsManual: false,    // optional: marks this tier as provisional
       damage: 'A', highDifficulty: 'B', costRecovery: 'S', cardCycling: 'A',
       review: '…', reviewZh: '…' }
   ]
@@ -209,6 +210,8 @@ Ratings are shown exactly as written:
 - Nothing is calculated from other ratings. The one exception is an A0 tier
   with `tierIsManual: false`: it shows the `priority` grade, marked as
   provisional, until the final tier is set.
+- A High Awaken evaluation with `tierIsManual: false` shows its own `tier`,
+  marked as provisional. Remove the line once the tier is confirmed.
 
 ### Add an awaken level to a character
 

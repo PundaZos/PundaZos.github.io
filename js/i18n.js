@@ -74,6 +74,7 @@ const TRANSLATIONS = {
     'shared.provisionalShort': 'PROV.',
     'shared.provisionalTitle': 'Provisional — inferred from the supporting ratings, not yet a confirmed editorial verdict.',
     'shared.provisionalSuffix': ' (provisional)',
+    'shared.provisionalTitleHighAwaken': 'Provisional — not yet a confirmed editorial verdict.',
     'shared.collabBadge': 'Collaboration character',
 
     'settings.title': 'Settings',
@@ -231,6 +232,7 @@ const TRANSLATIONS = {
     'shared.provisionalShort': '暂定',
     'shared.provisionalTitle': '暂定评级——由辅助评分自动推算，尚未经过人工最终确认。',
     'shared.provisionalSuffix': '（暂定）',
+    'shared.provisionalTitleHighAwaken': '暂定评级——尚未经过人工最终确认。',
     'shared.collabBadge': '联动角色',
 
     'settings.title': '设置',

@@ -37,7 +37,7 @@ class EvaluationMarkup {
       return `<span class="${classes.join(' ')} is-unrated" aria-hidden="true">–</span>`;
     }
     if (entry.isProvisional){
-      return `<span class="${classes.join(' ')} is-provisional" data-grade="${tier}" title="${escapeHtml(t('shared.provisionalTitle'))}">${tier}</span>`;
+      return `<span class="${classes.join(' ')} is-provisional" data-grade="${tier}" title="${escapeHtml(t(MODE_CONFIG[entry.mode].provisionalTitleKey))}">${tier}</span>`;
     }
     return `<span class="${classes.join(' ')}" data-grade="${tier}">${tier}</span>`;
   }
