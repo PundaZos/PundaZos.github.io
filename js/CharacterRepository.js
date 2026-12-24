@@ -2,7 +2,7 @@
 // CharacterRepository — read-only access to the roster, and the one
 // place that decides which characters are on the lists. Hands out
 // RatingEntry objects for a mode, sorted by name, then breakpoint:
-//   - collab characters only while the visitor shows them (settings)
+//   - collab characters unless the visitor hides them (settings)
 //   - characters marked isFutureCharacter never (there is no toggle
 //     for them; the flag is kept for future use)
 // The entries of each list are built once and reused until the
@@ -12,7 +12,7 @@
 class CharacterRepository {
   constructor(characters){
     this.characters = [...characters].sort((a, b) => a.name.localeCompare(b.name));
-    this.showCollab = false;
+    this.showCollab = true;
     // mode → { entries, byId }
     this.cache = new Map();
   }

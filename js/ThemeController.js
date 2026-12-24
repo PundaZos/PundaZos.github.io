@@ -34,8 +34,14 @@ class ThemeController {
 
   apply(){
     const isLight = this.currentTheme === 'light';
+    // Every colour changes in the same frame: the per-element colour
+    // fades (css/base.css) would otherwise run at different speeds,
+    // while gradients and icons switch at once.
+    this.htmlElement.classList.add('is-theme-switching');
     if (isLight) this.htmlElement.setAttribute('data-theme', 'light');
     else this.htmlElement.removeAttribute('data-theme');
+    void this.htmlElement.offsetHeight; // apply the new colours now, with fades off
+    requestAnimationFrame(() => this.htmlElement.classList.remove('is-theme-switching'));
     this.iconElement.classList.toggle('icon-sun', !isLight);
     this.iconElement.classList.toggle('icon-moon', isLight);
     const label = t(isLight ? 'theme.toDark' : 'theme.toLight');
@@ -47,6 +53,14 @@ class ThemeController {
     this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
     this.hasSavedChoice = true;
     this.preferenceStore.set('theme', this.currentTheme);
-    this.apply();
+    // One short cross-fade of the whole page where the browser can do
+    // it (and the visitor hasn't asked for less motion); elsewhere the
+    // theme simply switches.
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduceMotion){
+      document.startViewTransition(() => this.apply());
+    } else {
+      this.apply();
+    }
   }
 }

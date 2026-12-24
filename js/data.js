@@ -1459,7 +1459,7 @@ const CHARACTER_ROSTER = [
     a0: {
       visible: true,
       tier: 'A',
-      tierIsManual: false,
+      tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
       content: 'B',
@@ -1479,7 +1479,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 2,
         tier: 'S',
-        tierIsManual: false,
         role: 'Support',
         roleZh: '辅助',
         damage: 'A',
@@ -1492,7 +1491,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 4,
         tier: 'B',
-        tierIsManual: false,
         role: 'Support',
         roleZh: '辅助',
         damage: 'A',
@@ -1505,7 +1503,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 5,
         tier: 'B',
-        tierIsManual: false,
         role: 'Support',
         roleZh: '辅助',
         damage: 'A',
@@ -1514,6 +1511,69 @@ const CHARACTER_ROSTER = [
         cardCycling: 'B',
         review: 'A5 further improves the team\'s overall rotation speed and damage amplification uptime. When paired with characters capable of dealing multiple instances of damage, her damage amplification potential theoretically has no upper limit. Her overall mechanics are essentially Hydroelectric Power Station PLUS, while her impact on future character design is similar to A5 Anfiya. She effectively sets a ceiling for the design of future multi-hit DPS characters. The only problem is that this ceiling is so ridiculously high that I genuinely can\'t take it seriously, lmao.',
         reviewZh: '5觉进一步提高了队伍的整体转速与增伤覆盖率。在多段伤害联动下，其增伤收益理论上几乎没有上限，整体性质类似于水电站PLUS，对未来角色设计的影响则类似于安菲娅的5觉。本质上相当于给未来多段伤害角色的设计提前设定了一个天花板，只不过这个天花板实在是高得有点离谱，没绷住。'
+      }
+    ]
+  },
+  {
+    name: 'Hecate',
+    nameZh: '赫卡蒂',
+    imageKey: 'Hecate',
+    isCollab: true,
+    a0: {
+      visible: true,
+      tier: 'A',
+      tierIsManual: true,
+      role: 'DPS Carry',
+      roleZh: '输出',
+      content: 'B',
+      versatility: 'C',
+      longevity: 'A',
+      priority: 'B',
+      contentNote: 'A0 Hecate is a top-tier DPS Carry who relies on raw damage output. However, she requires strong supports to perform well, making her teams relatively expensive to build. With the right supports, she can easily dominate the meta until the next generation of top-tier DPS carries arrives.',
+      contentNoteZh: '天王级纯数值输出角色 想要用起来得有好辅助 造价挺高 有对的辅助可以直接横扫到下一个天王登场',
+      versatilityNote: 'A0 Hecate is a top-tier DPS Carry who relies on raw damage output. However, she requires strong supports to perform well, making her teams relatively expensive to build. With the right supports, she can easily dominate the meta until the next generation of top-tier DPS carries arrives.',
+      versatilityNoteZh: '天王级纯数值输出角色 想要用起来得有好辅助 造价挺高 有对的辅助可以直接横扫到下一个天王登场',
+      longevityNote: 'A0 Hecate is a top-tier DPS Carry who relies on raw damage output. However, she requires strong supports to perform well, making her teams relatively expensive to build. With the right supports, she can easily dominate the meta until the next generation of top-tier DPS carries arrives.',
+      longevityNoteZh: '天王级纯数值输出角色 想要用起来得有好辅助 造价挺高 有对的辅助可以直接横扫到下一个天王登场',
+      review: 'A0 Hecate is a top-tier DPS Carry who relies on raw damage output. However, she requires strong supports to perform well, making her teams relatively expensive to build. With the right supports, she can easily dominate the meta until the next generation of top-tier DPS carries arrives.',
+      reviewZh: '天王级纯数值输出角色 想要用起来得有好辅助 造价挺高 有对的辅助可以直接横扫到下一个天王登场'
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'B',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'A',
+        highDifficulty: 'C',
+        costRecovery: 'C',
+        cardCycling: 'B',
+        review: 'A2 Hecate becomes an absolute damage monster when paired with A2 Chen Shuxian, arguably making her the strongest DPS Carry in terms of raw damage output. With the right supports, Hecate will remain at the top of the DPS meta for a very long time, at least until the mysterious J&S and SP Fenia finally arrive to challenge her throne.',
+        reviewZh: '配合2觉陈书闲为最强数值怪，未来很长一段时间赫卡蒂就是天王 直到神秘J&S以及大帽子的到来'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'C',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'S',
+        highDifficulty: 'C',
+        costRecovery: 'C',
+        cardCycling: 'B',
+        review: 'A4 Hecate is purely a numerical damage upgrade without introducing any new mechanics or changing her playstyle. While it further increases her already ridiculous damage ceiling, there isn\'t much else to say about this awakening. Unless you\'re chasing maximum damage, A2 is already sufficient for most players.',
+        reviewZh: '4觉为纯数值提升 没必要说太多'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'D',
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'S',
+        highDifficulty: 'C',
+        costRecovery: 'C',
+        cardCycling: 'B',
+        review: 'A5 Hecate can also be considered a purely numerical damage upgrade. However, things get a little awkward here. While the 1-Cost reduction might sound like a good thing, it also means fewer meteors being generated. So you\'re essentially spending extra pulls to deal more damage per hit while dropping fewer meteors. Whether that\'s actually worth it is honestly hard to say.',
+        reviewZh: '5觉可以认为是纯数值提升 但是-1费代表着 陨石也少了 这个真不好说'
       }
     ]
   }

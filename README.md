@@ -110,7 +110,7 @@ flowchart LR
 **Data** (`data.js`) is never changed by the site. `CharacterRepository` turns
 it into `RatingEntry` objects for a list. On A0 that is one per character; on
 High Awaken it is one per evaluated awaken level. The repository also decides
-which characters are listed (collab characters only while the visitor shows
+which characters are listed (collab characters unless the visitor hides
 them). Views only see entries, never raw data.
 
 **Configuration** (`config.js`, `MODE_CONFIG`) holds everything that differs
