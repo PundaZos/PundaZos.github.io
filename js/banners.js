@@ -12,6 +12,7 @@
 // ============================================================
 const CURRENT_BANNERS = [
   { type: 'collab',  character: 'Hecate' },
+  { type: 'event',   character: 'Shizuru the Summer Chaser' },
   { type: 'event',   character: 'Chen Shuxian' },
   { type: 'event',   character: 'Eliade' },
   { type: 'regular', character: 'Reeva' },
