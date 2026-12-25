@@ -239,7 +239,7 @@ Ratings are shown exactly as written:
 ### Change the current banners
 
 Edit `CURRENT_BANNERS` in `js/banners.js`: one line per character, with the
-group (`'event'` or `'regular'`) and the character's `name` from `data.js`.
+group (`'collab'`, `'event'` or `'regular'`) and the character's `name` from `data.js`.
 The "Current Banners" strip above the tier board and every UP badge (cards,
 table, reviews, tooltip) follow that list. There are no dates: take a
 character out when the banner ends. An empty list hides it all.

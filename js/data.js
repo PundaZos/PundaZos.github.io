@@ -275,7 +275,33 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '有冻结减伤 日常能跨波 攻坚能抗压 蚀灭能深红 高难本先打开面板看看吃不吃冻结，吃冻结就不是高难',
       review: 'A0 Eliade can pretty much do everything. He reduces Final DMG Taken, and his damage can carry over between waves, which significantly reduces the time needed for daily battles. He also makes surviving high-difficulty content like Depth Calculus and BCRL Battle Plan much easier. Since he can inflict [Erode], you can equip [Crimson Prophecy] to further improve the team\'s survivability. And if the enemy can be affected by [Chill], high-difficulty content basically stops feeling like high difficulty.',
       reviewZh: '有冻结减伤 日常能跨波 攻坚能抗压 蚀灭能深红 高难本先打开面板看看吃不吃冻结，吃冻结就不是高难'
-    }
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'B',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'C',
+        costRecovery: 'B',
+        cardCycling: 'D',
+        review: 'A2 Eliade follows the typical DPS Carry awakening progression, with A1 providing ATK Boost and A2 offering additional damage amplification (not normal dmg amp, just do more dmg). While these awakenings are generally not worth chasing, A2 Eliade is still a solid option for tackling high-difficulty content.',
+        reviewZh: '正常主C 1觉的练功 以及2觉的增伤 一般不推荐抽取 拿来攻坚不错'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'D',
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'A',
+        costRecovery: 'B',
+        cardCycling: 'D',
+        review: 'A4 Eliade significantly improves his survivability, making him more reliable in high-difficulty content. However, if you\'re willing to invest in an A4 character specifically to tackle challenging content, you\'re much better off getting A4 Slokai instead.',
+        reviewZh: '不是很推荐抽4觉 抽4觉拿来攻坚不如抽4觉教皇'
+      }
+    ]
   },
   {
     name: 'Helena',

@@ -77,9 +77,11 @@ const TRANSLATIONS = {
     'shared.provisionalTitleHighAwaken': 'Provisional — not yet a confirmed editorial verdict.',
     'shared.collabBadge': 'Collaboration character',
     'banner.title': 'Current Banners',
+    'banner.collab': 'Collab',
     'banner.event': 'Event',
     'banner.regular': 'Regular',
     'banner.up': 'UP',
+    'banner.collabNow': 'On a collab banner now',
     'banner.eventNow': 'On an event banner now',
     'banner.regularNow': 'On a regular banner now',
 
@@ -246,9 +248,11 @@ const TRANSLATIONS = {
     'shared.provisionalTitleHighAwaken': '暂定评级——尚未经过人工最终确认。',
     'shared.collabBadge': '联动角色',
     'banner.title': '当前卡池',
+    'banner.collab': '联动',
     'banner.event': '活动',
     'banner.regular': '常规',
     'banner.up': 'UP',
+    'banner.collabNow': '联动卡池UP中',
     'banner.eventNow': '活动卡池UP中',
     'banner.regularNow': '常规卡池UP中',
 

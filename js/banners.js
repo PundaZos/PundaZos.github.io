@@ -3,14 +3,15 @@
 // list whenever the banners change: the "Current Banners" strip above
 // the tier board and every UP badge follow it.
 //
-//   type      : 'event' or 'regular', the game's two banner groups.
+//   type      : 'collab', 'event' or 'regular'. The game lists collab
+//               banners under Event; the site shows them on their own.
 //   character : the character's `name` in data.js, spelled the same.
 //
 // The strip shows each group in this order. An empty list ([]) hides
 // the strip and all the badges.
 // ============================================================
 const CURRENT_BANNERS = [
-  { type: 'event',   character: 'Hecate' },
+  { type: 'collab',  character: 'Hecate' },
   { type: 'event',   character: 'Chen Shuxian' },
   { type: 'event',   character: 'Eliade' },
   { type: 'regular', character: 'Reeva' },

@@ -134,9 +134,10 @@
 }
 .up-badge.char-name-up{ margin-left: 7px; vertical-align: 1px; }
 
-/* "Current Banners" above the tier board. The two groups sit side by
-   side when there is room and stack when there isn't. */
+/* "Current Banners" above the tier board. The groups sit side by side
+   when there is room and wrap when there isn't. */
 .banner-strip{
+  container-type: inline-size;
   margin: 0 0 16px; padding: 14px 16px 16px;
   border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface);
@@ -178,23 +179,35 @@ button.banner-chip:focus-visible{ outline: 2px solid var(--accent); outline-offs
 .banner-chip-name{
   font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height: 1.2;
 }
-.banner-chip-ratings{ display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.banner-chip-rating{ display: inline-flex; gap: 3px; }
-.banner-chip .awaken-badge, .banner-chip .overall-badge{
-  min-width: 0; width: auto; height: 20px; padding: 0 6px; border-radius: 4px;
-  font-size: var(--font-size-xs); line-height: 1;
+.banner-chip-ratings{ display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.banner-chip-rating{ display: inline-flex; align-items: center; gap: 5px; }
+.banner-chip-level{
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs); line-height: 1; color: var(--ink-dim);
+}
+.banner-chip .overall-badge{
+  width: 20px; height: 20px; border-radius: 4px; font-size: var(--font-size-xs);
 }
 .banner-chip-unrated{ font-size: var(--font-size-xs); line-height: 20px; color: var(--ink-dim); }
 @media (max-width: 520px){
-  /* Phones: three small tiles per line, picture on top. */
+  /* Phones: three small tiles per line, picture on top. Every tile is a
+     third of the strip, so small groups can share a line. */
   .banner-strip{ padding: 12px; }
-  .banner-groups{ flex-direction: column; flex-wrap: nowrap; gap: 12px; }
-  .banner-chips{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .banner-chips > li{ display: flex; min-width: 0; }
+  .banner-groups{ gap: 12px 6px; }
+  .banner-chips{ gap: 6px; }
+  .banner-chips > li{ display: flex; box-sizing: border-box; width: calc((100cqi - 12px) / 3 - .1px); }
   .banner-chip{ flex: 1; min-width: 0; flex-direction: column; gap: 5px; padding: 7px 3px; text-align: center; }
   .banner-chip-text{ align-items: center; gap: 4px; max-width: 100%; }
   .banner-chip-name{ font-size: var(--font-size-xs); overflow-wrap: anywhere; }
-  .banner-chip-ratings{ justify-content: center; }
+  /* Each awaken level above its tier, so all of them fit on one line. */
+  .banner-chip-ratings{ justify-content: center; gap: 4px 6px; }
+  .banner-chip-rating{ flex-direction: column; gap: 3px; }
+  .banner-chip-level{ font-size: var(--font-size-2xs); }
+}
+@media (max-width: 379px){
+  .banner-chip{ padding-left: 1px; padding-right: 1px; }
+  .banner-chip-ratings{ gap: 4px 3px; }
+  .banner-chip .overall-badge{ width: 18px; height: 18px; font-size: var(--font-size-2xs); }
 }
 
 /* Back to top: a floating button in the bottom-right corner, shown once

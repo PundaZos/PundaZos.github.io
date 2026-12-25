@@ -6,10 +6,10 @@
 class BannerSchedule {
   // The banner groups, in display order.
   static get types(){
-    return ['event', 'regular'];
+    return ['collab', 'event', 'regular'];
   }
 
-  // 'event', 'regular', or null when the character isn't up.
+  // 'collab', 'event', 'regular', or null when the character isn't up.
   static getType(character){
     const banner = CURRENT_BANNERS.find(item => item.character === character.name);
     return banner ? banner.type : null;

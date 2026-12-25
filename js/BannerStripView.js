@@ -1,7 +1,7 @@
 // ============================================================
 // BannerStripView — the "Current Banners" strip above the tier board:
-// the characters who are up now, grouped as in the game (Event,
-// Regular), each with their tier on the list being shown. Pressing one
+// the characters who are up now, in groups (Collab, Event, Regular),
+// each with their tier on the list being shown. Pressing one
 // calls onSelect(mode, entryId); the app opens that review.
 //   - On High Awaken a character shows every evaluated level, and
 //     pressing opens the lowest (its review links to the others).
@@ -33,9 +33,12 @@ class BannerStripView {
     if (entries.length === 0){
       return `<span class="banner-chip-unrated">${escapeHtml(t('shared.notRated'))}</span>`;
     }
+    // The awaken level is plain text here, not its usual coloured badge:
+    // next to several tiers, only the tier should carry colour.
     return entries.map(entry => {
-      const awaken = MODE_CONFIG[this.mode].hasAwakenLevels ? EvaluationMarkup.awakenBadge(entry) : '';
-      return `<span class="banner-chip-rating">${awaken}${EvaluationMarkup.verdictBadge(entry)}</span>`;
+      const level = MODE_CONFIG[this.mode].hasAwakenLevels
+        ? `<span class="banner-chip-level">${escapeHtml(entry.awakenLabel)}</span>` : '';
+      return `<span class="banner-chip-rating">${level}${EvaluationMarkup.verdictBadge(entry)}</span>`;
     }).join('');
   }
 
