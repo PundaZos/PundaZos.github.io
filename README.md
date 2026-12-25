@@ -86,11 +86,11 @@ flowchart LR
     table["CharacterTableView"]
     review["CharacterReviewView"]
     small["LegendView, ModeDefinitionsView,<br/>LastUpdatedView"]
-    markup["EvaluationMarkup<br/>CharacterImageResolver"]
+    markup["EvaluationMarkup<br/>CharacterImageResolver<br/>PageScroller, MotionPreference"]
   end
   subgraph Controllers
     app["GachaTierListApp (app.js)"]
-    ctrl["Tab, ModeSwitch, Language, Theme,<br/>CollabToggle, Settings, Toolbar,<br/>TableLayout, ImageFallback"]
+    ctrl["Tab, ModeSwitch, Language, Theme,<br/>CollabToggle, Settings, Toolbar,<br/>TableLayout, ImageFallback,<br/>TierCardActivation, BackToTop"]
   end
   url["URL hash<br/>(urlState.js)"]
 
@@ -163,6 +163,20 @@ The app listens for `hashchange` and shows the page the URL names:
   heading.
 
 Switching lists with the A0 / High Awaken buttons adds a history entry.
+
+Opening a card on the tier board (a click, Enter, or on a touch screen a
+second tap, since the first shows its tooltip) opens that evaluation's review
+on the Characters page, on the same list. If the search or filters there hide
+it, they are cleared. Back returns to the tier list.
+
+Each review ends with **View on Tier List**, which opens the tier list on the
+same list and brings that evaluation's card into view, ringed in its tier
+colour for a moment. Back returns to the review.
+
+Once a page is scrolled down, a back-to-top button appears in the bottom-right
+corner (`BackToTopController`). It closes any open character reviews and
+returns to the top of the page. The footer leaves room for it, so it never
+covers footer text.
 
 ---
 

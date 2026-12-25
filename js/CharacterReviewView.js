@@ -214,6 +214,18 @@ class CharacterReviewView {
       </section>`;
   }
 
+  // This evaluation's card on the tier board (same list). Visitors may
+  // not have come from the tier list, so it reads as a destination, not
+  // a way back.
+  renderTierListLink(entry){
+    return `
+      <div class="review-tier-list">
+        <button type="button" class="review-link" data-action="show-on-tier-list" data-target-mode="${entry.mode}" data-target-entry="${escapeHtml(entry.id)}">
+          <span>${escapeHtml(t('review.viewOnTierList'))}</span><span class="icon icon-arrow-right" aria-hidden="true"></span>
+        </button>
+      </div>`;
+  }
+
   // ---------- Whole panel ----------
 
   render(entry, isVisible, options){
@@ -227,6 +239,7 @@ class CharacterReviewView {
           ${this.renderRatings(entry)}
           ${this.renderReview(entry)}
           ${this.renderRelated(entry, isVisible)}
+          ${this.renderTierListLink(entry)}
         </article>
       </div>`;
   }

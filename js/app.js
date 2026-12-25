@@ -24,6 +24,10 @@ class GachaTierListApp {
   init(){
     const tierBoardElement = document.getElementById('tierBoard');
 
+    // Scrolling that allows for the sticky top bar (shared by the views
+    // and the back-to-top button).
+    this.pageScroller = new PageScroller(document.querySelector('.topbar'));
+
     // A character picture that can't load shows its initial instead.
     this.imageFallbackController = new ImageFallbackController(document);
 
@@ -65,6 +69,7 @@ class GachaTierListApp {
       },
       this.characterRepository, this.imageResolver, this.characterQuery,
       new CharacterReviewView(this.characterRepository, this.imageResolver),
+      this.pageScroller,
       () => this.characterToolbarController.reset()
     );
     // A review panel's "View A0 Evaluation" / High Awaken links switch
@@ -73,9 +78,16 @@ class GachaTierListApp {
       this.charactersModeSwitch.setMode(mode, { silent: true });
       this.setCharactersMode(mode);
     };
-    this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver);
+    // A review's "View on Tier List" shows that evaluation's card.
+    this.characterTableView.onTierListRequested = (mode, entryId) => this.showOnTierList(mode, entryId);
+    this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver, this.pageScroller);
     this.cardTooltipController = new CardTooltipController(
       document.getElementById('chipTooltip'), tierBoardElement, this.characterRepository, this.imageResolver
+    );
+    // Opening a tier card shows its review on the Characters page.
+    this.tierCardActivationController = new TierCardActivationController(
+      tierBoardElement, this.cardTooltipController,
+      entryId => this.openReview(this.tierListModeSwitch.mode, entryId)
     );
 
     this.tierListLegendView.render();
@@ -120,6 +132,11 @@ class GachaTierListApp {
     // ---------- Settings menu (holds collab and language) ----------
     this.settingsMenuController = new SettingsMenuController(
       document.getElementById('settingsButton'), document.getElementById('settingsPanel')
+    );
+
+    // ---------- Back to top (floating button) ----------
+    this.backToTopController = new BackToTopController(
+      document.getElementById('backToTop'), this.pageScroller, () => this.prepareReturnToTop()
     );
 
     // ---------- Theme ----------
@@ -233,6 +250,40 @@ class GachaTierListApp {
     }
     this.showPage(tab);
     this.syncUrl({ push: false });
+  }
+
+  // A tier card was opened: the Characters page, on the same list, with
+  // that evaluation's review open. Back returns to the tier list.
+  openReview(mode, entryId){
+    if (mode !== this.charactersModeSwitch.mode){
+      this.charactersModeSwitch.setMode(mode, { silent: true });
+      this.applyCharactersMode(mode);
+    }
+    this.showPage('characters-section');
+    this.syncUrl({ push: true });
+    this.characterTableView.showEvaluation(entryId);
+  }
+
+  // A review's "View on Tier List": the tier list on that list, with the
+  // evaluation's card brought into view. Back returns to the review.
+  showOnTierList(mode, entryId){
+    if (mode !== this.tierListModeSwitch.mode){
+      this.tierListModeSwitch.setMode(mode, { silent: true });
+      this.applyTierListMode(mode);
+    }
+    this.showPage('tier-list-section');
+    this.syncUrl({ push: true });
+    this.tierBoardView.revealCard(entryId);
+  }
+
+  // Before the back-to-top button scrolls up: any open character reviews
+  // close, and keyboard focus moves to the page heading.
+  prepareReturnToTop(){
+    this.cardTooltipController.hide();
+    this.characterTableView.collapseAll();
+    const panel = this.tabController.getActivePanel();
+    const heading = panel && panel.querySelector('h1');
+    if (heading) heading.focus({ preventScroll: true });
   }
 
   // ---------- The two lists ----------

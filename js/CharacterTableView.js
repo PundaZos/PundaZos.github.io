@@ -15,7 +15,7 @@
 // the search or filters hide it, the panel says so instead.
 // ============================================================
 class CharacterTableView {
-  constructor(elements, characterRepository, imageResolver, query, reviewView, onResetRequested){
+  constructor(elements, characterRepository, imageResolver, query, reviewView, pageScroller, onResetRequested){
     this.tableElement = elements.table;
     this.captionElement = elements.caption;
     this.theadElement = elements.thead;
@@ -25,10 +25,13 @@ class CharacterTableView {
     this.imageResolver = imageResolver;
     this.query = query;
     this.reviewView = reviewView;
+    this.pageScroller = pageScroller;
     this.onResetRequested = onResetRequested || function(){};
     this.onRendered = function(){};
     // Set by the app: switch the Characters page to the other list.
     this.onModeChangeRequested = function(){};
+    // Set by the app: show an evaluation's card on the tier list.
+    this.onTierListRequested = function(){};
     this.mode = 'a0';
     this.expandedEntryIds = new Set();
     // The panel opened by the latest action; only it plays the
@@ -178,6 +181,11 @@ class CharacterTableView {
       this.onResetRequested();
       return;
     }
+    const tierListLink = event.target.closest('[data-action="show-on-tier-list"]');
+    if (tierListLink){
+      this.onTierListRequested(tierListLink.dataset.targetMode, tierListLink.dataset.targetEntry);
+      return;
+    }
     const actionElement = event.target.closest('[data-action="open-evaluation"], [data-action="reset-and-open"]');
     if (actionElement){
       const { targetMode, targetEntry } = actionElement.dataset;
@@ -245,6 +253,22 @@ class CharacterTableView {
     if (this.isEntryVisible(mode, entryId)) this.revealEntry(entryId);
   }
 
+  // Closes every open review (the back-to-top button).
+  collapseAll(){
+    if (this.expandedEntryIds.size === 0) return;
+    this.expandedEntryIds.clear();
+    this.render();
+  }
+
+  // Shows one evaluation of this list, opened from another page (a tier
+  // card). The visitor asked for this character, so if the search or
+  // filters hide it, they are cleared first.
+  showEvaluation(entryId){
+    if (!this.characterRepository.findEntry(this.mode, entryId)) return;
+    if (!this.isEntryVisible(this.mode, entryId)) this.onResetRequested();
+    this.revealEntry(entryId);
+  }
+
   // Opens a row (others stay as they are), brings it under the sticky
   // headers and moves keyboard focus to it.
   revealEntry(entryId){
@@ -254,12 +278,8 @@ class CharacterTableView {
     const rowElement = [...this.tbodyElement.querySelectorAll('.char-row')]
       .find(row => row.dataset.entry === entryId);
     if (!rowElement) return;
-    const rootStyle = getComputedStyle(document.documentElement);
-    const topbarHeight = parseFloat(rootStyle.getPropertyValue('--topbar-height')) || 0;
     const stickyHeaderHeight = this.tableElement.closest('.table-wrap.fits') ? this.theadElement.offsetHeight : 0;
-    const top = rowElement.getBoundingClientRect().top + window.scrollY - topbarHeight - stickyHeaderHeight - 8;
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    this.pageScroller.bringBelowBar(rowElement, { gap: 8, extraOffset: stickyHeaderHeight });
     rowElement.focus({ preventScroll: true });
   }
 

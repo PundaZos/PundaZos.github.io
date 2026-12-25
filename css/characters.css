@@ -556,6 +556,8 @@ button.review-chip:hover, .review-link:hover{ border-color: var(--ink-faint); ba
 .review-chip.is-filtered, .review-link.is-filtered{ border-style: dashed; border-color: var(--ink-faint); }
 .review-link{ gap: 8px; padding: 0 12px; }
 .review-link .icon{ width: 14px; height: 14px; }
+/* "View on Tier List": the last thing in a review. */
+.review-tier-list{ margin-top: 20px; }
 
 .review-notice-body{
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;

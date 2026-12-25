@@ -69,6 +69,11 @@
   --z-table-header: 2;
   --z-table-corner: 3;
   --z-navigation: 100;
+  --z-floating: 50;
+  /* The back-to-top button: its size and its distance from the screen
+     corner. The footer leaves room for it (css/identity.css). */
+  --floating-button-size: 44px;
+  --floating-button-offset: 24px;
   --z-menu: 10;
   --z-tooltip: 200;
   --nav-transition: 150ms ease;
@@ -234,4 +239,7 @@
   --industrial-hero-grid-color: rgba(28,27,25,.035);
   --industrial-corner-opacity: .55;
   --industrial-divider-opacity: .75;
+}
+@media (max-width: 767px){
+  :root{ --floating-button-offset: 16px; }
 }

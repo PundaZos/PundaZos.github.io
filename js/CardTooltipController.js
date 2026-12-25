@@ -5,6 +5,9 @@
 //   1. identity: close-up icon, name, role, awaken level (High Awaken)
 //   2. the list's overall tier (the author's verdict), with its meaning
 //   3. the supporting ratings for that list
+//   4. how to open the character's full review, worded for the way the
+//      visitor reached the card (opening it is TierCardActivationController's
+//      job; isShowingFor() tells it whether a card's tooltip is open)
 // The top accent takes the overall tier's colour (data-tier).
 // ============================================================
 class CardTooltipController {
@@ -22,16 +25,33 @@ class CardTooltipController {
     this.closeDelay = 60;
     this.closeTimer = null;
     this.activeCard = null;
+    // How the visitor reached the card ('mouse', 'touch' or 'keyboard'),
+    // so the tooltip names the right action.
+    this.inputType = 'mouse';
 
     boardElement.addEventListener('mouseover', event => this.handlePointerEnter(event));
     boardElement.addEventListener('mousemove', event => this.handlePointerMove(event));
     boardElement.addEventListener('mouseout', event => this.handlePointerLeave(event));
     boardElement.addEventListener('focusin', event => this.handleFocusEnter(event));
     boardElement.addEventListener('focusout', event => this.handleFocusLeave(event));
+    boardElement.addEventListener('pointerover', event => this.noteInput(event));
+    boardElement.addEventListener('pointerdown', event => this.noteInput(event));
     // Escape dismisses the tooltip without moving focus.
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && this.isVisible()) this.hide();
     });
+    // On a touch screen the tooltip stays open after a tap (the browser
+    // reports the "mouse" leaving at once) until the next tap outside a
+    // card, or a scroll moves the card away from it.
+    document.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && this.isVisible() && !this.findCard(event.target)) this.hide();
+    });
+    // A keyboard-opened tooltip follows its card as the page scrolls.
+    window.addEventListener('scroll', () => {
+      if (!this.isVisible()) return;
+      if (this.inputType === 'touch') this.hide();
+      else if (this.inputType === 'keyboard' && this.activeCard) this.positionAtCard(this.activeCard);
+    }, { passive: true });
   }
 
   // A new list (or a re-render for a language change) replaces every
@@ -88,11 +108,20 @@ class CardTooltipController {
       </div>`;
   }
 
+  // The action that opens the full review, worded for how the visitor
+  // is using the board.
+  renderReviewHint(){
+    const key = { touch: 'tooltip.openReviewTap', keyboard: 'tooltip.openReviewKey' }[this.inputType] || 'tooltip.openReviewClick';
+    return `
+      <p class="tt-hint"><span>${escapeHtml(t(key))}</span><span class="icon icon-arrow-right" aria-hidden="true"></span></p>`;
+  }
+
   buildContent(cardElement){
     const entry = this.characterRepository.findEntry(this.mode, cardElement.dataset.entry);
     if (!entry) return false;
     this.tooltipElement.dataset.tier = GRADE_LETTERS.includes(entry.tier) ? entry.tier : 'none';
-    this.tooltipElement.innerHTML = this.renderHeader(entry) + this.renderVerdict(entry) + this.renderRatings(entry);
+    this.tooltipElement.innerHTML = this.renderHeader(entry) + this.renderVerdict(entry)
+      + this.renderRatings(entry) + this.renderReviewHint();
     return true;
   }
 
@@ -150,6 +179,11 @@ class CardTooltipController {
     return this.tooltipElement.style.display === 'block';
   }
 
+  // Whether the tooltip is open on this card.
+  isShowingFor(cardElement){
+    return Boolean(cardElement) && cardElement === this.activeCard && this.isVisible();
+  }
+
   // ---------- Positioning ----------
 
   // Places the tooltip below-right of (x, y), flipping to the other
@@ -161,11 +195,14 @@ class CardTooltipController {
   positionAt(x, y, aboveY = y){
     const offset = this.cursorOffset;
     const margin = this.viewportMargin;
-    const tooltipRect = this.tooltipElement.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
     const topbar = document.querySelector('.topbar');
     const minTop = (topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0) + margin;
+    // Never taller than the space under the bar (the CSS limit can only
+    // estimate the bar's height).
+    this.tooltipElement.style.maxHeight = Math.max(0, viewportHeight - minTop - margin) + 'px';
+    const tooltipRect = this.tooltipElement.getBoundingClientRect();
     let left = x + offset;
     let top = y + offset;
     if (left + tooltipRect.width > viewportWidth - margin) left = x - tooltipRect.width - offset;
@@ -191,6 +228,7 @@ class CardTooltipController {
   }
 
   handlePointerLeave(event){
+    if (this.inputType === 'touch') return;
     const cardElement = this.findCard(event.target);
     if (cardElement && !cardElement.contains(event.relatedTarget) && cardElement === this.activeCard){
       this.scheduleHide();
@@ -199,7 +237,17 @@ class CardTooltipController {
 
   handleFocusEnter(event){
     const cardElement = this.findCard(event.target);
-    if (!cardElement || !this.show(cardElement)) return;
+    // Only keyboard focus opens it: a click or tap has already opened it
+    // from the pointer, and a card focused by a script after a click
+    // (arriving from its review) is only marked, not described.
+    if (!cardElement || !cardElement.matches(':focus-visible')) return;
+    this.inputType = 'keyboard';
+    if (!this.show(cardElement)) return;
+    this.positionAtCard(cardElement);
+  }
+
+  // Below the card, or above it near the bottom of the screen.
+  positionAtCard(cardElement){
     const cardRect = cardElement.getBoundingClientRect();
     this.positionAt(cardRect.left, cardRect.bottom, cardRect.top);
   }
@@ -211,5 +259,11 @@ class CardTooltipController {
     if (!cardElement) return;
     if (this.findCard(event.relatedTarget)) return;
     this.hide();
+  }
+
+  // ---------- Input ----------
+
+  noteInput(event){
+    this.inputType = event.pointerType === 'touch' ? 'touch' : 'mouse';
   }
 }

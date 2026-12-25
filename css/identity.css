@@ -169,7 +169,10 @@ body::after{
 
 /* ---- Footer: track divider, the text brand, what the site is ---- */
 .site-footer{
-  max-width: 1300px; margin: 48px auto 0; padding: 0 0 36px;
+  max-width: 1300px; margin: 48px auto 0;
+  /* Scrolled to the very bottom, the footer text stays clear of the
+     back-to-top button in the corner. */
+  padding: 0 0 calc(var(--floating-button-offset) + var(--floating-button-size) + 12px);
   --brand-primary-size: var(--font-size-sm);
   --brand-secondary-size: 0.625rem; /* 10px */
 }
@@ -207,7 +210,7 @@ body::after{
     --industrial-code-spacing: 0.06em;
   }
   body::after{ opacity: .6; }
-  .site-footer{ margin-top: 36px; padding-bottom: 28px; }
+  .site-footer{ margin-top: 36px; }
 }
 @media (max-width: 520px){
   /* The hero's top padding is too short for its code; the track stays. */

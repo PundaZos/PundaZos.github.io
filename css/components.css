@@ -122,3 +122,25 @@
   cursor: default; line-height: 0;
 }
 .tier-card-collab .icon{ width:16px; height:10px; }
+
+/* Back to top: a floating button in the bottom-right corner, shown once
+   the page is scrolled. Hidden, it can't be reached with Tab either. */
+.back-to-top{
+  position: fixed; z-index: var(--z-floating);
+  right: max(var(--floating-button-offset), env(safe-area-inset-right));
+  bottom: max(var(--floating-button-offset), env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: center;
+  width: var(--floating-button-size); height: var(--floating-button-size); padding: 0;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .2s ease, visibility .2s, transform .2s ease,
+    background-color var(--nav-transition), border-color var(--nav-transition);
+}
+.back-to-top.is-visible{ opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover{ background: var(--surface-hover); border-color: var(--ink-faint); }
+.back-to-top:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.back-to-top .icon{ width: 18px; height: 18px; transform: rotate(-90deg); }
+[data-theme="light"] .back-to-top{ box-shadow: 0 6px 18px rgba(28,27,25,.14); }

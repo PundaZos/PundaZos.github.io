@@ -4,15 +4,33 @@
 // breakpoint (e.g. "A2") so visitors never confuse the two systems.
 // ============================================================
 class TierBoardView {
-  constructor(boardElement, characterRepository, imageResolver){
+  constructor(boardElement, characterRepository, imageResolver, pageScroller){
     this.boardElement = boardElement;
+    this.pageScroller = pageScroller;
     this.characterRepository = characterRepository;
     this.imageResolver = imageResolver;
     this.mode = 'a0';
+    this.revealTimer = null;
   }
 
   setMode(mode){
     this.mode = mode;
+  }
+
+  // Brings one card into view, centred under the bar, focuses it and
+  // marks it for a moment: the visitor arrived from its review.
+  revealCard(entryId){
+    const cardElement = [...this.boardElement.querySelectorAll('.tier-card')]
+      .find(card => card.dataset.entry === entryId);
+    if (!cardElement) return false;
+    this.pageScroller.bringBelowBar(cardElement, { center: true });
+    cardElement.focus({ preventScroll: true });
+    cardElement.classList.remove('is-revealed');
+    void cardElement.offsetWidth;
+    cardElement.classList.add('is-revealed');
+    clearTimeout(this.revealTimer);
+    this.revealTimer = setTimeout(() => cardElement.classList.remove('is-revealed'), 1600);
+    return true;
   }
 
   // Entries arrive sorted by name, then breakpoint; that order is kept
@@ -50,7 +68,7 @@ class TierBoardView {
     // The tier diamond takes its colour from the row (--card-tier-color
     // in css/tier-list.css), as does the card border.
     return `
-      <div class="tier-card${isProvisional ? ' is-provisional' : ''}" tabindex="0" data-entry="${escapeHtml(entry.id)}">
+      <div class="tier-card${isProvisional ? ' is-provisional' : ''}" role="link" tabindex="0" data-entry="${escapeHtml(entry.id)}">
         ${art}
         <span class="tier-card-grade"></span>
         ${cornerBadges}

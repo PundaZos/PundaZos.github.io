@@ -56,8 +56,7 @@ class ThemeController {
     // One short cross-fade of the whole page where the browser can do
     // it (and the visitor hasn't asked for less motion); elsewhere the
     // theme simply switches.
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !reduceMotion){
+    if (document.startViewTransition && !MotionPreference.isReduced()){
       document.startViewTransition(() => this.apply());
     } else {
       this.apply();

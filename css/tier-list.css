@@ -118,7 +118,8 @@
   border: var(--character-card-border-width) solid var(--line);
   border-color: color-mix(in srgb, var(--card-tier-color) var(--character-card-border-opacity), transparent);
   box-shadow: var(--character-card-shadow);
-  cursor: default;
+  /* Opening a card shows its full review. */
+  cursor: pointer;
   transition:
     transform var(--character-card-transition),
     border-color var(--character-card-transition),
@@ -144,6 +145,19 @@
   .tier-card:hover, .tier-card:focus-visible{ transform: none; }
 }
 .tier-card.is-provisional{ border-style: dashed; }
+/* Arriving from a review: the card is ringed in its tier colour for a
+   moment (held still for reduced motion), so it is easy to spot. */
+.tier-card.is-revealed{
+  outline: 3px solid var(--card-tier-color); outline-offset: 2px;
+  animation: card-revealed 1.6s ease-out forwards;
+}
+@keyframes card-revealed{
+  0%, 45%{ outline-color: var(--card-tier-color); }
+  100%{ outline-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce){
+  .tier-card.is-revealed{ animation: none; }
+}
 .tier-card-img{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit: cover; object-position: center 12%;
@@ -413,6 +427,23 @@
 .chip-tooltip .tt-grade{
   width: var(--tooltip-secondary-badge-width); height: var(--tooltip-secondary-badge-height);
   border-radius: var(--tooltip-secondary-badge-radius); font-size: var(--font-size-xs);
+}
+/* ---- 4. How to open the full review ---- */
+.chip-tooltip .tt-hint{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: var(--tooltip-section-gap); padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-weight: var(--font-weight-medium); font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight); color: var(--ink-dim);
+}
+.chip-tooltip .tt-hint .icon{ width: 14px; height: 14px; }
+/* A short screen (a phone held sideways): tighter spacing, so the
+   whole card, review line included, fits under the bar. */
+@media (max-height: 480px){
+  .chip-tooltip{ --tooltip-section-gap: 8px; --tooltip-row-gap: 3px; }
+  .chip-tooltip .tt-verdict{ padding-top: 7px; padding-bottom: 7px; }
+  .chip-tooltip .tt-list{ margin-top: 6px; }
+  .chip-tooltip .tt-hint{ padding-top: 7px; }
 }
 /* Day theme: the tier text colours a step darker on the white card. */
 [data-theme="light"] .chip-tooltip .tt-grade[data-grade]{
