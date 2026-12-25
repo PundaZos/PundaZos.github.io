@@ -83,12 +83,15 @@ body::before{
 
 /* Brand: the game's name, then what the site is. A text mark only, so
    nothing suggests an official logo. */
+/* Logo, then the two-line title. */
 .topbar-brand{
   justify-self: start; min-width: 0;
-  display: inline-flex; flex-direction: column; gap: 4px;
+  display: inline-flex; align-items: center; gap: 10px;
   padding: 4px 0; border-radius: 4px;
   color: var(--ink); text-decoration: none;
 }
+.brand-logo{ display: block; flex-shrink: 0; width: var(--brand-logo-size, 34px); height: var(--brand-logo-size, 34px); }
+.brand-text{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .brand-primary{
   font-family: var(--font-display); font-weight: var(--font-weight-bold);
   font-size: var(--brand-primary-size); line-height: 1.1;
@@ -169,24 +172,29 @@ body::before{
     --nav-item-padding-x: 10px;
     --brand-primary-size: 0.9375rem;   /* 15px */
     --brand-secondary-size: 0.625rem;  /* 10px */
+    --brand-logo-size: 30px;
   }
   .topbar-inner{
     padding: 10px 0 6px; gap: 8px 12px;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "brand controls" "tabs tabs";
   }
-  .topbar-brand{ grid-area: brand; }
+  .topbar-brand{ grid-area: brand; gap: 8px; }
   .topbar-controls{ grid-area: controls; }
   .topbar-tabs{ grid-area: tabs; justify-self: stretch; justify-content: space-between; }
   .topbar-tab{ flex: 1 1 0; }
   .brand-secondary{ letter-spacing: 0.16em; }
 }
 /* Very narrow phones: a smaller brand and controls so both fit on
-   the first line. */
+   the first line. Below 340px the logo makes way for the title. */
 @media (max-width: 379px){
-  .topbar{ --brand-primary-size: 0.8125rem; --nav-control-size: 36px; --nav-item-padding-x: 6px; }
+  .topbar{ --brand-primary-size: 0.8125rem; --brand-logo-size: 26px; --nav-control-size: 36px; --nav-item-padding-x: 6px; }
+  .topbar-brand{ gap: 7px; }
   .brand-primary{ letter-spacing: 0.04em; }
   .topbar-controls{ gap: 6px; }
+}
+@media (max-width: 339px){
+  .brand-logo{ display: none; }
 }
 
 .tab-panel{ display:none; }

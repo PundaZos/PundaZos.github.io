@@ -142,7 +142,7 @@ class GachaTierListApp {
     // ---------- Theme ----------
     this.themeController = new ThemeController(
       document.getElementById('themeToggle'), document.getElementById('themeIcon'),
-      this.persistentPreferences
+      document.getElementById('themeColor'), this.persistentPreferences
     );
     this.themeController.apply();
 

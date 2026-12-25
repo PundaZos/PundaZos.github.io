@@ -7,9 +7,10 @@
 // including when that setting changes.
 // ============================================================
 class ThemeController {
-  constructor(toggleButtonElement, iconElement, preferenceStore){
+  constructor(toggleButtonElement, iconElement, themeColorElement, preferenceStore){
     this.toggleButtonElement = toggleButtonElement;
     this.iconElement = iconElement;
+    this.themeColorElement = themeColorElement;
     this.preferenceStore = preferenceStore;
     this.htmlElement = document.documentElement;
     this.systemQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
@@ -42,6 +43,8 @@ class ThemeController {
     else this.htmlElement.removeAttribute('data-theme');
     void this.htmlElement.offsetHeight; // apply the new colours now, with fades off
     requestAnimationFrame(() => this.htmlElement.classList.remove('is-theme-switching'));
+    // Phone browsers colour their address bar to match the navigation bar.
+    this.themeColorElement.content = getComputedStyle(this.htmlElement).getPropertyValue('--panel').trim();
     this.iconElement.classList.toggle('icon-sun', !isLight);
     this.iconElement.classList.toggle('icon-moon', isLight);
     const label = t(isLight ? 'theme.toDark' : 'theme.toLight');

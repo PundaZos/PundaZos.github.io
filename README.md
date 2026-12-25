@@ -59,7 +59,14 @@ db/
   characters/ClosedUpIcon/  table, review and tooltip icons, one PNG per character
   icons/                    interface icons (SVG; brick.png for the "Bricked" rating)
   fonts/                    self-hosted fonts (WOFF2) and their licences
+  logo.svg                  the site logo (header) and browser-tab icon
+  logo-32.png               tab icon for browsers without SVG icons
+  apple-touch-icon.png      home-screen icon (180px, on the Night background)
+  link-preview.jpg          picture on the card Discord shows for a shared link
 ```
+
+The PNG icons are drawn from `logo.svg`: if the logo changes, redraw them
+too.
 
 The art folders also hold pictures of characters that are not on the lists
 yet. They are kept on purpose: adding such a character only needs data.
