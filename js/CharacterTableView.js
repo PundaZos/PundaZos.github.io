@@ -294,7 +294,7 @@ class CharacterTableView {
       return `<td class="${cellClass}"><div class="char-name">
         <span class="char-chevron">${CHEVRON_ICON}</span>
         ${icon}
-        <span class="char-name-text">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}</span>
+        <span class="char-name-text">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}${EvaluationMarkup.upBadge(character, 'char-name-up')}</span>
       </div></td>`;
     }
     if (column.kind === 'role'){

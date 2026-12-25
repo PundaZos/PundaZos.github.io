@@ -79,6 +79,10 @@
   --nav-transition: 150ms ease;
   --view-fade-duration: 150ms;
 
+  /* "On a banner now" (white text on it, both themes): a red no tier or
+     awaken level uses. */
+  --up: #D1344B;
+
   --s-vivid: #F2AD48;
   --a-vivid: #BC91E6;
   --b-vivid: #75B9E4;

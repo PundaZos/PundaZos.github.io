@@ -56,12 +56,11 @@ class TierBoardView {
     const provisionalBadge = isProvisional
       ? `<span class="tier-card-provisional" title="${escapeHtml(t(MODE_CONFIG[this.mode].provisionalTitleKey))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
       : '';
-    // Both badges sit in the top-right corner, so a provisional High
-    // Awaken card stacks them: awaken level on top, "PROV." below.
-    const cornerBadges = breakpointBadge && provisionalBadge
-      ? `<span class="tier-card-badges">${breakpointBadge}${provisionalBadge}</span>`
-      : `${breakpointBadge}
-        ${provisionalBadge}`;
+    // Every badge sits in the top-right corner, stacked when there are
+    // several: awaken level, then "PROV.", then "UP".
+    const badges = [breakpointBadge, provisionalBadge, EvaluationMarkup.upBadge(character, 'tier-card-up')].filter(Boolean);
+    const cornerBadges = badges.length > 0
+      ? `<span class="tier-card-badges">${badges.join('')}</span>` : '';
     const art = this.imageResolver.renderHalfBodyArt(character, {
       className: 'tier-card-img', fallbackClass: 'tier-card-fallback'
     });

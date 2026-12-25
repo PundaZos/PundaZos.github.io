@@ -89,10 +89,7 @@
 /* Badges on card art (awaken level on High Awaken, "PROV." on A0):
    same size, corner and position, a solid fill with a thin dark edge
    and a small shadow so they read on any artwork in both themes. */
-.tier-card-breakpoint, .tier-card-provisional{
-  position:absolute; z-index:2;
-  top: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
-  right: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
+.tier-card-breakpoint, .tier-card-provisional, .tier-card-up{
   font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
   font-size: var(--character-card-badge-size); line-height: 1;
   letter-spacing: var(--letter-spacing-badge);
@@ -102,16 +99,14 @@
 }
 .tier-card-breakpoint{ color: var(--awaken-ink); background: var(--awaken-bg); }
 .tier-card-provisional{ color: var(--plaque-ink); background: var(--s-vivid); cursor: default; }
-/* A provisional High Awaken card has both badges: they stack in the
-   same corner, awaken level on top, so neither covers the other. */
+/* The corner holds one badge or a stack (awaken level, "PROV.", "UP"),
+   so none covers another. */
 .tier-card-badges{
   position:absolute; z-index:2;
   top: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
   right: calc(var(--character-card-marker-inset) - var(--character-card-border-width));
   display:flex; flex-direction:column; align-items:flex-end; gap: 3px;
 }
-.tier-card-badges > .tier-card-breakpoint,
-.tier-card-badges > .tier-card-provisional{ position: static; }
 /* Collab mark: on the top line, just right of the tier diamond. */
 .tier-card-collab{
   position:absolute; z-index:2;
@@ -122,6 +117,85 @@
   cursor: default; line-height: 0;
 }
 .tier-card-collab .icon{ width:16px; height:10px; }
+
+/* ---- On a banner now ---- */
+/* "UP": on card art, after a name, and in the strip's heading. */
+.up-badge{
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--up); color: #FFFFFF; cursor: default;
+  font-family: var(--font-mono); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs); line-height: 1;
+  letter-spacing: var(--letter-spacing-badge);
+  padding: 3px 5px; border-radius: 4px;
+}
+.up-badge.tier-card-up{
+  font-size: var(--character-card-badge-size); padding: var(--character-card-badge-padding);
+  border-radius: var(--character-card-badge-radius);
+}
+.up-badge.char-name-up{ margin-left: 7px; vertical-align: 1px; }
+
+/* "Current Banners" above the tier board. The two groups sit side by
+   side when there is room and stack when there isn't. */
+.banner-strip{
+  margin: 0 0 16px; padding: 14px 16px 16px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface);
+}
+.banner-strip[hidden]{ display: none; }
+.banner-strip-title{
+  display: flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base); line-height: var(--line-height-heading); color: var(--ink);
+}
+.banner-groups{ display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.banner-group{ min-width: 0; max-width: 100%; }
+.banner-group-title{
+  margin: 0 0 6px;
+  font-family: var(--font-body); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs); line-height: var(--line-height-badge); color: var(--ink-dim);
+}
+.banner-chips{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.banner-chip{
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box;
+  min-height: 56px; padding: 7px 12px 7px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); text-align: left;
+  font-family: var(--font-body);
+}
+button.banner-chip{
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--nav-transition), border-color var(--nav-transition);
+}
+button.banner-chip:hover{ background: var(--surface-hover); border-color: var(--ink-faint); }
+button.banner-chip:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.banner-chip.is-unrated{ border-style: dashed; background: none; }
+.banner-chip-icon{
+  width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box;
+  border-radius: 6px; object-fit: cover; object-position: center 15%;
+  border: 1px solid var(--line); background: var(--bg);
+}
+.banner-chip-text{ display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.banner-chip-name{
+  font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height: 1.2;
+}
+.banner-chip-ratings{ display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.banner-chip-rating{ display: inline-flex; gap: 3px; }
+.banner-chip .awaken-badge, .banner-chip .overall-badge{
+  min-width: 0; width: auto; height: 20px; padding: 0 6px; border-radius: 4px;
+  font-size: var(--font-size-xs); line-height: 1;
+}
+.banner-chip-unrated{ font-size: var(--font-size-xs); line-height: 20px; color: var(--ink-dim); }
+@media (max-width: 520px){
+  /* Phones: three small tiles per line, picture on top. */
+  .banner-strip{ padding: 12px; }
+  .banner-groups{ flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+  .banner-chips{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .banner-chips > li{ display: flex; min-width: 0; }
+  .banner-chip{ flex: 1; min-width: 0; flex-direction: column; gap: 5px; padding: 7px 3px; text-align: center; }
+  .banner-chip-text{ align-items: center; gap: 4px; max-width: 100%; }
+  .banner-chip-name{ font-size: var(--font-size-xs); overflow-wrap: anywhere; }
+  .banner-chip-ratings{ justify-content: center; }
+}
 
 /* Back to top: a floating button in the bottom-right corner, shown once
    the page is scrolled. Hidden, it can't be reached with Tab either. */

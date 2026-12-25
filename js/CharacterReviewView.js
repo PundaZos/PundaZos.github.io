@@ -77,7 +77,7 @@ class CharacterReviewView {
       <header class="review-header">
         ${icon}
         <div class="review-identity">
-          <h2 class="review-name">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}</h2>
+          <h2 class="review-name">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.collabMark(character, 'char-name-collab')}${EvaluationMarkup.upBadge(character, 'char-name-up')}</h2>
           <p class="review-role">${EvaluationMarkup.roles(entry.data)}</p>
         </div>
         <div class="review-badges">${awaken}${this.renderVerdict(entry)}</div>

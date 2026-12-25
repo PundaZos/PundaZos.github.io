@@ -81,7 +81,7 @@ class CardTooltipController {
       <div class="tt-header">
         ${icon}
         <div class="tt-identity">
-          <p class="tt-name">${escapeHtml(getDisplayName(character))}</p>
+          <p class="tt-name">${escapeHtml(getDisplayName(character))}${EvaluationMarkup.upBadge(character, 'char-name-up')}</p>
           <p class="tt-role">${EvaluationMarkup.roles(entry.data)}</p>
         </div>
         ${awaken}

@@ -81,6 +81,11 @@ class GachaTierListApp {
     // A review's "View on Tier List" shows that evaluation's card.
     this.characterTableView.onTierListRequested = (mode, entryId) => this.showOnTierList(mode, entryId);
     this.tierBoardView = new TierBoardView(tierBoardElement, this.characterRepository, this.imageResolver, this.pageScroller);
+    // The characters on a banner now; pressing one opens its review.
+    this.bannerStripView = new BannerStripView(
+      document.getElementById('bannerStrip'), this.characterRepository, this.imageResolver,
+      (mode, entryId) => this.openReview(mode, entryId)
+    );
     this.cardTooltipController = new CardTooltipController(
       document.getElementById('chipTooltip'), tierBoardElement, this.characterRepository, this.imageResolver
     );
@@ -182,6 +187,7 @@ class GachaTierListApp {
   rerenderVisibleData(){
     // An open tooltip would describe a card that is about to be replaced.
     this.cardTooltipController.hide();
+    this.bannerStripView.render();
     this.tierBoardView.render();
     // The filter menus list only what's on the list, so they're rebuilt too.
     this.characterToolbarController.refreshOptions();
@@ -326,6 +332,8 @@ class GachaTierListApp {
     this.renderSectionCode('tierListSectionCode', config.tierListCodeKey, mode);
     this.tierListUpdatedView.render(mode);
     this.tierDefinitionsView.render(mode);
+    this.bannerStripView.setMode(mode);
+    this.bannerStripView.render();
     this.tierBoardView.setMode(mode);
     this.tierBoardView.render();
     this.cardTooltipController.setMode(mode);

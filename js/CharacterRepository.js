@@ -58,6 +58,11 @@ class CharacterRepository {
     return this.getList(mode).entries;
   }
 
+  // A character by name, or null if there is none or it is hidden.
+  findCharacter(name){
+    return this.characters.find(character => character.name === name && this.isShown(character)) || null;
+  }
+
   findEntry(mode, id){
     return this.getList(mode).byId.get(id) || null;
   }

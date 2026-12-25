@@ -197,7 +197,7 @@ const CHARACTER_ROSTER = [
     imageKey: 'Dorothy',
     a0: {
       visible: true,
-      tier: 'C',
+      tier: 'D',
       tierIsManual: true,
       role: 'DPS Carry',
       roleZh: '输出',
@@ -221,13 +221,13 @@ const CHARACTER_ROSTER = [
     imageKey: 'Dustin',
     a0: {
       visible: true,
-      tier: 'C',
+      tier: 'B',
       tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
       content: 'C',
       versatility: 'B',
-      longevity: 'B',
+      longevity: 'A',
       priority: 'C',
       contentNote: 'A0 Dustin can support Ikara without any problems, as his kit provides exactly what Ikara wants. However, in an Ikara team, you generally don\'t want to use Dustin\'s Ultimate unless you have A1 Dustin. He can also be used as a support in Dorothy teams, or he can form his own Discard-Explosive Team with Nayuta if you have the weapon [Retraction Bomb MK3].',
       contentNoteZh: '0觉可以和龙娘一队，但是最好1觉，进其他队的话有些疲软',
@@ -237,7 +237,21 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '0觉可以和龙娘一队，但是最好1觉，进其他队的话有些疲软',
       review: 'A0 Dustin can support Ikara without any problems, as his kit provides exactly what Ikara wants. However, in an Ikara team, you generally don\'t want to use Dustin\'s Ultimate unless you have A1 Dustin. He can also be used as a support in Dorothy teams, or he can form his own Discard-Explosive Team with Nayuta if you have the weapon [Retraction Bomb MK3].',
       reviewZh: '0觉可以和龙娘一队，但是最好1觉，进其他队的话有些疲软'
-    }
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'B',
+        costRecovery: 'B',
+        cardCycling: 'B',
+        review: 'A2 Dustin can be paired with Hecate, Ikara, Chen Shuxian, and Chloe to form arguably the strongest team in the current meta. When compared to other teams at equivalent Awakening levels, this lineup consistently outperforms the competition by a comfortable margin.',
+        reviewZh: '可以组最强一队 红炎陨'
+      }
+    ]
   },
   {
     name: 'Eliade',
@@ -464,7 +478,7 @@ const CHARACTER_ROSTER = [
       },
       {
         awakenLevel: 4,
-        tier: 'B',
+        tier: 'S',
         role: 'Support',
         roleZh: '辅助',
         damage: 'B',
@@ -567,12 +581,12 @@ const CHARACTER_ROSTER = [
     imageKey: 'Jalhay',
     a0: {
       visible: true,
-      tier: 'B',
+      tier: 'C',
       tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
-      content: 'A',
-      versatility: 'A',
+      content: 'B',
+      versatility: 'B',
       longevity: 'C',
       priority: 'B',
       contentNote: 'A0 Jalhay has a very solid kit, doing a decent job at reducing enemy ATK and shrinking the card pool to improve deck cycling, which makes her fairly versatile across different teams. On the other hand, she lacks meaningful DMG Boost utility, which limits her value compared to newer supports. Even though her kit has been changed to focus more on Psychic DMG, future Psychic DPS carries won\'t really need her, so this change doesn\'t do much to improve her long-term value.',
@@ -755,7 +769,7 @@ const CHARACTER_ROSTER = [
     highAwaken: [
       {
         awakenLevel: 2,
-        tier: 'A',
+        tier: 'B',
         role: 'DPS Carry/Support',
         roleZh: '输出/辅助',
         damage: 'A',
@@ -982,13 +996,13 @@ const CHARACTER_ROSTER = [
     imageKey: 'Paladi',
     a0: {
       visible: true,
-      tier: 'C',
+      tier: 'D',
       tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
-      content: 'B',
-      versatility: 'C',
-      longevity: 'D',
+      content: 'C',
+      versatility: 'D',
+      longevity: 'C',
       priority: 'C',
       contentNote: 'The only real reason to get A0 Paladi is probably for her Life Skill, which is useful for the Reforming Center. Outside of that, I honestly don\'t see any reason to spend your resources specifically pulling for her.',
       contentNoteZh: '其实查无此人 主流队伍也不带她 进冰男队吧 如果抽一个是不是有点太奢侈了',
@@ -1049,7 +1063,7 @@ const CHARACTER_ROSTER = [
       role: 'DPS Carry',
       roleZh: '输出',
       content: 'A',
-      versatility: 'B',
+      versatility: 'C',
       longevity: 'C',
       priority: 'B',
       contentNote: 'A0 Raziel has a similar role to A0 Ushana, but her main advantage is that she puts less pressure on card-draw supports and offers more flexibility in team building. This allows her to function as either a Main Carry or Sub Carry. In Margiela the Stargazer or Sommer-type teams, she can also be slotted in as a Follow-Up ATK unit, but she is usually more of a Plan B, only coming in when you’re running out of better options.',
@@ -1068,13 +1082,13 @@ const CHARACTER_ROSTER = [
     imageKey: 'Raziel The Reminisce',
     a0: {
       visible: true,
-      tier: 'B',
+      tier: 'C',
       tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
-      content: 'S',
-      versatility: 'A',
-      longevity: 'B',
+      content: 'A',
+      versatility: 'B',
+      longevity: 'C',
       priority: 'B',
       contentNote: 'Raziel the Reminisce is basically the core of the [Reverengy]-[Nova] System, with her main role being to support characters like Margiela the Stargazer and Ushana. However, the [Reverengy]-[Nova] System is starting to fall off from this point onward, which lowers her overall pull value. She is still recommended if you already have Margiela the Stargazer, Ushana, or even Anfiya, but otherwise, Raziel the Reminisce should be a lower priority.',
       contentNoteZh: '黑星体系运转核心，主要为星马和乌刹娜服务，但已经半年没新黑星角色了 有乌刹娜/星马/安菲娅可抽，否则优先级较低',
@@ -1178,13 +1192,13 @@ const CHARACTER_ROSTER = [
     imageKey: 'Shizuru The Summer Chaser',
     a0: {
       visible: true,
-      tier: 'B',
+      tier: 'C',
       tierIsManual: true,
       role: 'Support',
       roleZh: '辅助',
-      content: 'A',
+      content: 'B',
       versatility: 'B',
-      longevity: 'B',
+      longevity: 'C',
       priority: 'B',
       contentNote: 'Shizuru the Summer Chaser is a pure deck-cycling support who also provides Auto-Attack Boost, making her useful for characters like Shire, Ren, and other Auto-Attack-focused carries. She has plenty of yellow cards, allowing her to contribute to team cycling and maintain a smooth card flow. However, Shizuru is gradually falling out of the meta because she lacks meaningful DMG Boost utility, making her less competitive compared to newer supports.',
       contentNoteZh: '过牌工具人，多黄卡，普攻拐 因为拐力缺乏在逐渐退出历史舞台了。',
@@ -1194,7 +1208,21 @@ const CHARACTER_ROSTER = [
       longevityNoteZh: '过牌工具人，多黄卡，普攻拐 因为拐力缺乏在逐渐退出历史舞台了。',
       review: 'Shizuru the Summer Chaser is a pure deck-cycling support who also provides Auto-Attack Boost, making her useful for characters like Shire, Ren, and other Auto-Attack-focused carries. She has plenty of yellow cards, allowing her to contribute to team cycling and maintain a smooth card flow. However, Shizuru is gradually falling out of the meta because she lacks meaningful DMG Boost utility, making her less competitive compared to newer supports.',
       reviewZh: '过牌工具人，多黄卡，普攻拐 因为拐力缺乏在逐渐退出历史舞台了。'
-    }
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'C',
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'D',
+        highDifficulty: 'C',
+        costRecovery: 'D',
+        cardCycling: 'A',
+        review: 'A2 Shizuru the Summer Chaser is a somewhat outdated deck-cycling support. She still provides excellent deck cycling and a bit of healing, but without any direct DMG Boost, ATK stacking alone simply isn\'t enough in the current meta. She\'s worth considering if you lack deck-cycling supports, and her A2 provides team-wide [Berserk], which is a decent addition. But honestly, if you\'re willing to spend enough pulls to get her to A2, you might as well just get A2 Chloe instead.',
+        reviewZh: '过时的过牌角色 有点回血 没有增伤 现在只有练功还是太弱了 没有过牌了能抽 2觉全体狂暴也大差不差的 但是抽这个2觉我说实话不如抽2觉克洛伊'
+      }
+    ]
   },
   {
     name: 'Sommer',
@@ -1298,7 +1326,7 @@ const CHARACTER_ROSTER = [
     imageKey: 'Ushana',
     a0: {
       visible: true,
-      tier: 'A',
+      tier: 'B',
       tierIsManual: true,
       role: 'DPS Carry',
       roleZh: '输出',
@@ -1318,7 +1346,7 @@ const CHARACTER_ROSTER = [
     highAwaken: [
       {
         awakenLevel: 2,
-        tier: 'S',
+        tier: 'A',
         role: 'DPS Carry',
         roleZh: '输出',
         damage: 'S',
@@ -1541,7 +1569,7 @@ const CHARACTER_ROSTER = [
     highAwaken: [
       {
         awakenLevel: 2,
-        tier: 'B',
+        tier: 'A',
         role: 'DPS Carry',
         roleZh: '输出',
         damage: 'A',

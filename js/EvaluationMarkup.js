@@ -1,7 +1,7 @@
 // ============================================================
 // EvaluationMarkup — the small pieces every view draws the same way:
 // rating letters, the overall tier (the author's verdict), awaken
-// levels, roles and the collab mark. The table, the review panel, the
+// levels, roles, the collab mark and the UP badge. The table, the review panel, the
 // tier board and the tooltip all build them here, so a missing
 // rating, a provisional tier or a new awaken level looks and reads
 // the same everywhere. Static methods only: there is no state.
@@ -81,5 +81,13 @@ class EvaluationMarkup {
   static collabMark(character, className){
     if (!character.isCollab) return '';
     return `<span class="${className}" title="${escapeHtml(t('shared.collabBadge'))}">${COLLAB_ICON}</span>`;
+  }
+
+  // "UP": the character is on a banner now (banners.js).
+  static upBadge(character, className){
+    const type = BannerSchedule.getType(character);
+    if (!type) return '';
+    const label = escapeHtml(t(`banner.${type}Now`));
+    return `<span class="up-badge ${className}" title="${label}"><span aria-hidden="true">${escapeHtml(t('banner.up'))}</span><span class="visually-hidden">${label}</span></span>`;
   }
 }

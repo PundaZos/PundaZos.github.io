@@ -52,6 +52,7 @@ js/                         one class per file, plus a few plain data/helper fil
   i18n.js                   all interface text (English and Simplified Chinese) and t()
   config.js                 grading scale and MODE_CONFIG (everything that differs per list)
   data.js                   the roster: every character and every evaluation
+  banners.js                who is on a banner in the game right now
   utils.js                  escapeHtml, splitRoles, icon markup
   …                         classes, described below
 db/
@@ -80,6 +81,7 @@ flowchart LR
   subgraph Data["Data and configuration"]
     data["data.js<br/>CHARACTER_ROSTER"]
     config["config.js<br/>MODE_CONFIG, grades"]
+    banners["banners.js, BannerSchedule<br/>who is on a banner now"]
     i18n["i18n.js<br/>TRANSLATIONS, t()"]
   end
   subgraph Model
@@ -88,7 +90,7 @@ flowchart LR
     query["CharacterQuery<br/>search and filters"]
   end
   subgraph Views
-    board["TierBoardView"]
+    board["TierBoardView<br/>BannerStripView"]
     tooltip["CardTooltipController"]
     table["CharacterTableView"]
     review["CharacterReviewView"]
@@ -233,6 +235,14 @@ Ratings are shown exactly as written:
   provisional, until the final tier is set.
 - A High Awaken evaluation with `tierIsManual: false` shows its own `tier`,
   marked as provisional. Remove the line once the tier is confirmed.
+
+### Change the current banners
+
+Edit `CURRENT_BANNERS` in `js/banners.js`: one line per character, with the
+group (`'event'` or `'regular'`) and the character's `name` from `data.js`.
+The "Current Banners" strip above the tier board and every UP badge (cards,
+table, reviews, tooltip) follow that list. There are no dates: take a
+character out when the banner ends. An empty list hides it all.
 
 ### Add an awaken level to a character
 
