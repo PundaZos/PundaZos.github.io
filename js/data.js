@@ -920,13 +920,13 @@ const CHARACTER_ROSTER = [
       versatility: 'S',
       longevity: 'S',
       priority: 'S',
-      contentNote: 'Get Nayuta from the Day 3 Selector. Yes, this is highly recommended. Nayuta is so versatile and useful that you can genuinely keep using him until EOS, no joke.',
+      contentNote: 'A0 Nayuta is one of the most versatile supports in the game, offering exceptional deck cycling, increased Max Hand Size, and additional survivability. His [Mystic] and [Shuffle] combination allows him to draw up to 6 cards while triggering various Discard-related effects. Simply holding [Shuffle] also increases your Max Hand Size by 3. He fits into almost any team and remains useful from the early game all the way to the endgame. Get him from the Day 3 SSR Selector. Seriously, you can probably use this guy until EOS, no joke.',
       contentNoteZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？',
-      versatilityNote: 'Get Nayuta from the Day 3 Selector. Yes, this is highly recommended. Nayuta is so versatile and useful that you can genuinely keep using him until EOS, no joke.',
+      versatilityNote: 'A0 Nayuta is one of the most versatile supports in the game, offering exceptional deck cycling, increased Max Hand Size, and additional survivability. His [Mystic] and [Shuffle] combination allows him to draw up to 6 cards while triggering various Discard-related effects. Simply holding [Shuffle] also increases your Max Hand Size by 3. He fits into almost any team and remains useful from the early game all the way to the endgame. Get him from the Day 3 SSR Selector. Seriously, you can probably use this guy until EOS, no joke.',
       versatilityNoteZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？',
-      longevityNote: 'Get Nayuta from the Day 3 Selector. Yes, this is highly recommended. Nayuta is so versatile and useful that you can genuinely keep using him until EOS, no joke.',
+      longevityNote: 'A0 Nayuta is one of the most versatile supports in the game, offering exceptional deck cycling, increased Max Hand Size, and additional survivability. His [Mystic] and [Shuffle] combination allows him to draw up to 6 cards while triggering various Discard-related effects. Simply holding [Shuffle] also increases your Max Hand Size by 3. He fits into almost any team and remains useful from the early game all the way to the endgame. Get him from the Day 3 SSR Selector. Seriously, you can probably use this guy until EOS, no joke.',
       longevityNoteZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？',
-      review: 'Get Nayuta from the Day 3 Selector. Yes, this is highly recommended. Nayuta is so versatile and useful that you can genuinely keep using him until EOS, no joke.',
+      review: 'A0 Nayuta is one of the most versatile supports in the game, offering exceptional deck cycling, increased Max Hand Size, and additional survivability. His [Mystic] and [Shuffle] combination allows him to draw up to 6 cards while triggering various Discard-related effects. Simply holding [Shuffle] also increases your Max Hand Size by 3. He fits into almost any team and remains useful from the early game all the way to the endgame. Get him from the Day 3 SSR Selector. Seriously, you can probably use this guy until EOS, no joke.',
       reviewZh: '开局自选换，不用补觉醒 我说那由他用到关服你二多龙吗？'
     }
   },
@@ -1626,8 +1626,8 @@ const CHARACTER_ROSTER = [
         highDifficulty: 'C',
         costRecovery: 'C',
         cardCycling: 'B',
-        review: 'A5 Hecate can also be considered a purely numerical damage upgrade. However, things get a little awkward here. While the 1-Cost reduction might sound like a good thing, it also means fewer meteors being generated. So you\'re essentially spending extra pulls to deal more damage per hit while dropping fewer meteors. Whether that\'s actually worth it is honestly hard to say.',
-        reviewZh: '5觉可以认为是纯数值提升 但是-1费代表着 陨石也少了 这个真不好说'
+        review: 'A5 Hecate can essentially be considered a purely numerical upgrade, but its mechanics are a little questionable. Cards drawn through [Divine Oracle] cost 1 less for the remainder of the battle. While Hecate\'s meteor count is calculated based on the original Cost of each card and is unaffected by Cost Reduction, her Leader Skill requires a total of 15 Cost to be spent before activation. This means that in longer battles (typically 3 minutes), you\'ll need to play more cards to refresh her Leader Skill. Imagine spending more pulls just to potentially use your Leader Skill less frequently, lmao. For this reason, A5 is not recommended. Of course, if you\'re not using Hecate as your Leader, this downside doesn\'t apply.',
+        reviewZh: '5觉赫卡蒂可以视为纯数值提升，但其机制略显抽象。通过【神谕】抽取的卡牌在本场战斗中所需费用-1。虽然赫卡蒂的陨石数量是根据卡牌的原始费用计算的，不受减费效果影响，但如果赫卡蒂担任队长，其队长技需要累计消耗15点费用才能发动。这意味着在长线战斗中（通常为3分钟），减费反而会导致你需要打出更多的卡牌才能刷新队长技。花更多的抽数来降低自己的队长技释放频率，也是挺抽象的，因此不推荐抽取。当然，如果不使用赫卡蒂作为队长，则无需考虑这一缺点。'
       }
     ]
   }
