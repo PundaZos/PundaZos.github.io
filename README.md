@@ -99,7 +99,7 @@ flowchart LR
   end
   subgraph Controllers
     app["GachaTierListApp (app.js)"]
-    ctrl["Tab, ModeSwitch, Language, Theme,<br/>CollabToggle, Settings, Toolbar,<br/>TableLayout, ImageFallback,<br/>TierCardActivation, BackToTop"]
+    ctrl["Tab, ModeSwitch, Language, Theme,<br/>SettingToggle, Settings, Toolbar,<br/>TableLayout, ImageFallback,<br/>TierCardActivation, BackToTop"]
   end
   url["URL hash<br/>(urlState.js)"]
 
@@ -119,8 +119,8 @@ flowchart LR
 **Data** (`data.js`) is never changed by the site. `CharacterRepository` turns
 it into `RatingEntry` objects for a list. On A0 that is one per character; on
 High Awaken it is one per evaluated awaken level. The repository also decides
-which characters are listed (collab characters unless the visitor hides
-them). Views only see entries, never raw data.
+which evaluations are listed (collab characters and provisional ratings can
+be hidden in Settings). Views only see entries, never raw data.
 
 **Configuration** (`config.js`, `MODE_CONFIG`) holds everything that differs
 between the two lists:
@@ -152,7 +152,8 @@ reacts to changes.
 | Each page's list (A0 / High Awaken) | its `ModeSwitchController` | in the URL |
 | Language | `LanguageController` → `currentLanguage` | `localStorage` |
 | Theme | `ThemeController` | `localStorage` |
-| Collab characters shown | `CollabToggleController` → `CharacterRepository` | `localStorage` |
+| Collab characters, provisional ratings shown | a `SettingToggleController` each → `CharacterRepository` | `localStorage` |
+| Current banners shown | `SettingToggleController` → `BannerSchedule` | `localStorage` |
 | Search and filters | `CharacterQuery` (edited by `CharacterToolbarController`) | `sessionStorage` |
 | Table sort and open reviews | `CharacterTableView` | not kept |
 
@@ -242,7 +243,8 @@ Edit `CURRENT_BANNERS` in `js/banners.js`: one line per character, with the
 group (`'collab'`, `'event'` or `'regular'`) and the character's `name` from `data.js`.
 The "Current Banners" strip above the tier board and every UP badge (cards,
 table, reviews, tooltip) follow that list. There are no dates: take a
-character out when the banner ends. An empty list hides it all.
+character out when the banner ends. An empty list hides it all. Visitors can
+also hide it all for themselves in Settings.
 
 ### Add an awaken level to a character
 

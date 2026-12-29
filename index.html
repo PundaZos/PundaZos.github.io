@@ -67,13 +67,31 @@
         </button>
         <div class="settings-panel" id="settingsPanel" role="group" aria-labelledby="settingsTitle" hidden>
           <div class="settings-title" id="settingsTitle" data-i18n="settings.title">Settings</div>
-          <!-- Both controls share .settings-control: same size, text on
+          <!-- All controls share .settings-control: same size, text on
                the left, switch or arrow on the right. (The theme has its
                own button in the navigation bar.) -->
-          <label class="settings-row" id="collabToggleWrap">
-            <span class="settings-label" data-i18n="settings.collab">Show collab characters</span>
+          <label class="settings-row">
+            <span class="settings-label" data-i18n="settings.banners">Current banners</span>
+            <span class="settings-control switch-control">
+              <input type="checkbox" class="switch-input" id="bannersToggle">
+              <span class="switch-text switch-text-off" data-i18n="settings.off">Off</span>
+              <span class="switch-text switch-text-on" data-i18n="settings.on">On</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+          </label>
+          <label class="settings-row">
+            <span class="settings-label" data-i18n="settings.collab">Collab characters</span>
             <span class="settings-control switch-control">
               <input type="checkbox" class="switch-input" id="collabToggle">
+              <span class="switch-text switch-text-off" data-i18n="settings.off">Off</span>
+              <span class="switch-text switch-text-on" data-i18n="settings.on">On</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+          </label>
+          <label class="settings-row">
+            <span class="settings-label" data-i18n="settings.provisional">Provisional ratings</span>
+            <span class="settings-control switch-control">
+              <input type="checkbox" class="switch-input" id="provisionalToggle">
               <span class="switch-text switch-text-off" data-i18n="settings.off">Off</span>
               <span class="switch-text switch-text-on" data-i18n="settings.on">On</span>
               <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -293,7 +311,7 @@
 <script src="js/TabController.js"></script>
 <script src="js/ModeSwitchController.js"></script>
 <script src="js/LanguageController.js"></script>
-<script src="js/CollabToggleController.js"></script>
+<script src="js/SettingToggleController.js"></script>
 <script src="js/CharacterToolbarController.js"></script>
 <script src="js/TableLayoutController.js"></script>
 <script src="js/SettingsMenuController.js"></script>

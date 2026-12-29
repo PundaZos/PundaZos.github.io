@@ -1,18 +1,20 @@
 // ============================================================
 // CharacterRepository — read-only access to the roster, and the one
-// place that decides which characters are on the lists. Hands out
+// place that decides which evaluations are on the lists. Hands out
 // RatingEntry objects for a mode, sorted by name, then breakpoint:
 //   - collab characters unless the visitor hides them (settings)
+//   - provisional ratings unless the visitor hides them (settings)
 //   - characters marked isFutureCharacter never (there is no toggle
 //     for them; the flag is kept for future use)
 // The entries of each list are built once and reused until the
-// collab setting changes. The lists are frozen: views sort and filter
+// one of those settings changes. The lists are frozen: views sort and filter
 // copies, never the shared list.
 // ============================================================
 class CharacterRepository {
   constructor(characters){
     this.characters = [...characters].sort((a, b) => a.name.localeCompare(b.name));
     this.showCollab = true;
+    this.showProvisional = true;
     // mode → { entries, byId }
     this.cache = new Map();
   }
@@ -20,6 +22,12 @@ class CharacterRepository {
   setCollabVisible(isVisible){
     if (this.showCollab === Boolean(isVisible)) return;
     this.showCollab = Boolean(isVisible);
+    this.cache.clear();
+  }
+
+  setProvisionalVisible(isVisible){
+    if (this.showProvisional === Boolean(isVisible)) return;
+    this.showProvisional = Boolean(isVisible);
     this.cache.clear();
   }
 
@@ -48,7 +56,8 @@ class CharacterRepository {
     if (!this.cache.has(mode)){
       const entries = Object.freeze(this.characters
         .filter(character => this.isShown(character))
-        .flatMap(character => this.buildEntries(character, mode)));
+        .flatMap(character => this.buildEntries(character, mode))
+        .filter(entry => this.showProvisional || !entry.isProvisional));
       this.cache.set(mode, { entries, byId: new Map(entries.map(entry => [entry.id, entry])) });
     }
     return this.cache.get(mode);

@@ -1630,5 +1630,175 @@ const CHARACTER_ROSTER = [
         reviewZh: '5觉赫卡蒂可以视为纯数值提升，但其机制略显抽象。通过【神谕】抽取的卡牌在本场战斗中所需费用-1。虽然赫卡蒂的陨石数量是根据卡牌的原始费用计算的，不受减费效果影响，但如果赫卡蒂担任队长，其队长技需要累计消耗15点费用才能发动。这意味着在长线战斗中（通常为3分钟），减费反而会导致你需要打出更多的卡牌才能刷新队长技。花更多的抽数来降低自己的队长技释放频率，也是挺抽象的，因此不推荐抽取。当然，如果不使用赫卡蒂作为队长，则无需考虑这一缺点。'
       }
     ]
+  },
+  {
+    name: 'Vostok',
+    nameZh: '沃斯托克',
+    imageKey: 'Vostok',
+    a0: {
+      visible: true,
+      tier: 'C',
+      tierIsManual: false,
+      role: 'DPS Carry',
+      roleZh: '输出',
+      content: 'B',
+      versatility: 'B',
+      longevity: 'D',
+      priority: 'C',
+      contentNote: 'A0 Vostok is actually a pretty decent character for beginners. She provides team-wide lethal damage protection, 3 seconds of Invincibility, ATK, DEF and Max HP Boost, alongside decent deck cycling and considerable burst damage. She can also function as a Sub-DPS, accumulating [Skill 2] throughout the battle before dropping one massive rocket on the enemy. However, her expensive Skill Cards and 5-second damage delay make her somewhat awkward to use, especially on Auto. A decent character to have, but I wouldn\'t consider her in high priority.',
+      contentNoteZh: '兼顾全队免死、攻防血提升、过牌及高额单次爆发，开荒及高压环境下表现不错。缺点是自身卡牌费用较高，出伤延迟且需要一定手操，有一定泛用性但非必抽。',
+      versatilityNote: 'A0 Vostok is actually a pretty decent character for beginners. She provides team-wide lethal damage protection, 3 seconds of Invincibility, ATK, DEF and Max HP Boost, alongside decent deck cycling and considerable burst damage. She can also function as a Sub-DPS, accumulating [Skill 2] throughout the battle before dropping one massive rocket on the enemy. However, her expensive Skill Cards and 5-second damage delay make her somewhat awkward to use, especially on Auto. A decent character to have, but I wouldn\'t consider her in high priority.',
+      versatilityNoteZh: '兼顾全队免死、攻防血提升、过牌及高额单次爆发，开荒及高压环境下表现不错。缺点是自身卡牌费用较高，出伤延迟且需要一定手操，有一定泛用性但非必抽。',
+      longevityNote: 'A0 Vostok is actually a pretty decent character for beginners. She provides team-wide lethal damage protection, 3 seconds of Invincibility, ATK, DEF and Max HP Boost, alongside decent deck cycling and considerable burst damage. She can also function as a Sub-DPS, accumulating [Skill 2] throughout the battle before dropping one massive rocket on the enemy. However, her expensive Skill Cards and 5-second damage delay make her somewhat awkward to use, especially on Auto. A decent character to have, but I wouldn\'t consider her in high priority.',
+      longevityNoteZh: '兼顾全队免死、攻防血提升、过牌及高额单次爆发，开荒及高压环境下表现不错。缺点是自身卡牌费用较高，出伤延迟且需要一定手操，有一定泛用性但非必抽。',
+      review: 'A0 Vostok is actually a pretty decent character for beginners. She provides team-wide lethal damage protection, 3 seconds of Invincibility, ATK, DEF and Max HP Boost, alongside decent deck cycling and considerable burst damage. She can also function as a Sub-DPS, accumulating [Skill 2] throughout the battle before dropping one massive rocket on the enemy. However, her expensive Skill Cards and 5-second damage delay make her somewhat awkward to use, especially on Auto. A decent character to have, but I wouldn\'t consider her in high priority.',
+      reviewZh: '兼顾全队免死、攻防血提升、过牌及高额单次爆发，开荒及高压环境下表现不错。缺点是自身卡牌费用较高，出伤延迟且需要一定手操，有一定泛用性但非必抽。'
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'C',
+        tierIsManual: false,
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'B',
+        highDifficulty: 'B',
+        costRecovery: 'D',
+        cardCycling: 'B',
+        review: 'A2 Vostok increases the enemy\'s [Explosive] DMG Taken by 10% for every card played during her rocket\'s descent. With sufficient deck cycling, this can provide a considerable damage increase for both Vostok herself and other [Explosive] characters. However, the extremely short activation window limits her effectiveness as a dedicated damage amplifier.',
+        reviewZh: '火箭下落期间每使用一张牌叠加10%爆炸物易伤，转速越快收益越高，但受限于5秒的生效窗口，作为增伤辅助的泛用性有限'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'C',
+        tierIsManual: false,
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'A',
+        highDifficulty: 'B',
+        costRecovery: 'D',
+        cardCycling: 'B',
+        review: 'A4 Vostok doubles the effectiveness of each [Skill 2] stack, significantly increasing her rocket\'s damage potential. This is a Key Awaken for players who intend to use Vostok as their Main DPS Carry, particularly in teams capable of generating large amounts of [Skill 2] through summons. However, it does absolutely nothing to resolve her expensive rotation or delayed damage.',
+        reviewZh: '燃料收益翻倍，大幅提高单次爆发上限，属于主C玩法的关键觉醒，但依旧无法解决费用高及出伤延迟的问题'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'B',
+        tierIsManual: false,
+        role: 'DPS Carry',
+        roleZh: '输出',
+        damage: 'S',
+        highDifficulty: 'B',
+        costRecovery: 'D',
+        cardCycling: 'B',
+        review: 'A5 Vostok turns her already ridiculous rocket into three separate warheads, increasing the total number of damage instances from 4 to 10. This is a massive improvement to her burst damage and makes her particularly suitable for Boss Maxxing. If your entire goal is to spend half the battle preparing a rocket just to send the boss into another dimension, congratulations, this is the awakening you\'re looking for.',
+        reviewZh: '火箭分裂为三枚弹头，伤害段数由4段提升至10段，单次爆发能力大幅提升。如果你喜欢憋半天就为了打个大数字，那这觉醒就没毛'
+      }
+    ]
+  },
+  {
+    name: 'Carr',
+    nameZh: '嘉尔',
+    imageKey: 'Carr',
+    isCollab: true,
+    a0: {
+      visible: true,
+      tier: 'D',
+      tierIsManual: false,
+      role: 'Support',
+      roleZh: '辅助',
+      content: 'C',
+      versatility: 'D',
+      longevity: 'D',
+      priority: 'D',
+      contentNote: 'A0 Carr provides decent deck cycling, healing, cleansing, lethal damage protection and Max HP stacking. However, her kit is primarily designed around HP-scaling teams, and her damage amplification capabilities are rather underwhelming at A0. Outside of HP teams, Rina Von > Carr. Yes, an SR character. How does that make you feel? Since she\'s a collaboration character, you can always pull one copy for collection purposes.',
+      contentNoteZh: '具备一定的过牌、治疗、净化、免死及生命上限提升能力，但主要服务于生命体系，0觉增伤能力有限。生命队以外 冯里奈 > 嘉尔，有感觉吗？联动角色可以抽个开图鉴',
+      versatilityNote: 'A0 Carr provides decent deck cycling, healing, cleansing, lethal damage protection and Max HP stacking. However, her kit is primarily designed around HP-scaling teams, and her damage amplification capabilities are rather underwhelming at A0. Outside of HP teams, Rina Von > Carr. Yes, an SR character. How does that make you feel? Since she\'s a collaboration character, you can always pull one copy for collection purposes.',
+      versatilityNoteZh: '具备一定的过牌、治疗、净化、免死及生命上限提升能力，但主要服务于生命体系，0觉增伤能力有限。生命队以外 冯里奈 > 嘉尔，有感觉吗？联动角色可以抽个开图鉴',
+      longevityNote: 'A0 Carr provides decent deck cycling, healing, cleansing, lethal damage protection and Max HP stacking. However, her kit is primarily designed around HP-scaling teams, and her damage amplification capabilities are rather underwhelming at A0. Outside of HP teams, Rina Von > Carr. Yes, an SR character. How does that make you feel? Since she\'s a collaboration character, you can always pull one copy for collection purposes.',
+      longevityNoteZh: '具备一定的过牌、治疗、净化、免死及生命上限提升能力，但主要服务于生命体系，0觉增伤能力有限。生命队以外 冯里奈 > 嘉尔，有感觉吗？联动角色可以抽个开图鉴',
+      review: 'A0 Carr provides decent deck cycling, healing, cleansing, lethal damage protection and Max HP stacking. However, her kit is primarily designed around HP-scaling teams, and her damage amplification capabilities are rather underwhelming at A0. Outside of HP teams, Rina Von > Carr. Yes, an SR character. How does that make you feel? Since she\'s a collaboration character, you can always pull one copy for collection purposes.',
+      reviewZh: '具备一定的过牌、治疗、净化、免死及生命上限提升能力，但主要服务于生命体系，0觉增伤能力有限。生命队以外 冯里奈 > 嘉尔，有感觉吗？联动角色可以抽个开图鉴'
+    },
+    highAwaken: [
+      {
+        awakenLevel: 5,
+        tier: 'C',
+        tierIsManual: false,
+        role: 'Support',
+        roleZh: '辅助',
+        damage: 'A',
+        highDifficulty: 'S',
+        costRecovery: 'B',
+        cardCycling: 'B',
+        review: 'A5 Carr is her only Key Awaken. A2 provides additional card draw and [Feather] attacks whenever the deck is exhausted and reshuffled, while A4 provides Cost Regen based on the number of active [Feathers]. A5 finally unlocks her full damage amplification potential, providing 10% Final DMG Boost per [Feather], up to 100% for the corresponding target. She works particularly well with A5 Helena in HP-scaling teams. However, considering the amount of investment required and her limited versatility, I\'d only recommend chasing A5 if you\'re seriously committed to building an HP team.',
+        reviewZh: '2觉洗牌时额外过牌并触发羽栖追击，4觉根据场上羽栖数量回费。5觉为核心觉醒，每枚羽栖提供10%终伤，最高100%。配合5觉海伦娜在生命体系中表现优秀，但造价较高，非生命队玩家不建议追抽'
+      }
+    ]
+  },
+  {
+    name: 'Tistar',
+    nameZh: '蒂丝塔尔',
+    imageKey: 'Tistar',
+    a0: {
+      visible: true,
+      tier: 'S',
+      tierIsManual: false,
+      role: 'DPS Carry/Support',
+      roleZh: '输出/辅助',
+      content: 'A',
+      versatility: 'C',
+      longevity: 'S',
+      priority: 'S',
+      contentNote: 'A0 Tistar can cycle cards, deal significant damage, and amplify her teammates\' damage. She even provides that mysterious 100% DMG Boost to the next Leader Skill and cards in your hand, on top of her own damage amplification. What more could you possibly ask for? Just pull her already. If A0 isn\'t enough for you, you might as well go straight for A4. lol',
+      contentNoteZh: '有过牌 能输出 有拐力 抽就完了 0觉不够直接抽4觉（',
+      versatilityNote: 'A0 Tistar can cycle cards, deal significant damage, and amplify her teammates\' damage. She even provides that mysterious 100% DMG Boost to the next Leader Skill and cards in your hand, on top of her own damage amplification. What more could you possibly ask for? Just pull her already. If A0 isn\'t enough for you, you might as well go straight for A4. lol',
+      versatilityNoteZh: '有过牌 能输出 有拐力 抽就完了 0觉不够直接抽4觉（',
+      longevityNote: 'A0 Tistar can cycle cards, deal significant damage, and amplify her teammates\' damage. She even provides that mysterious 100% DMG Boost to the next Leader Skill and cards in your hand, on top of her own damage amplification. What more could you possibly ask for? Just pull her already. If A0 isn\'t enough for you, you might as well go straight for A4. lol',
+      longevityNoteZh: '有过牌 能输出 有拐力 抽就完了 0觉不够直接抽4觉（',
+      review: 'A0 Tistar can cycle cards, deal significant damage, and amplify her teammates\' damage. She even provides that mysterious 100% DMG Boost to the next Leader Skill and cards in your hand, on top of her own damage amplification. What more could you possibly ask for? Just pull her already. If A0 isn\'t enough for you, you might as well go straight for A4. lol',
+      reviewZh: '有过牌 能输出 有拐力 抽就完了 0觉不够直接抽4觉（'
+    },
+    highAwaken: [
+      {
+        awakenLevel: 2,
+        tier: 'A',
+        tierIsManual: false,
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'B',
+        highDifficulty: 'C',
+        costRecovery: 'A',
+        cardCycling: 'A',
+        review: 'A2 Tistar unlocks her Cost Regen capabilities, allowing her to contribute significantly more to the team\'s rotation. While A2 is already a solid improvement, you\'ll need A4 to fully maximize her Cost Regen potential.',
+        reviewZh: '2觉解锁回费，但要配合4觉才有最大发挥'
+      },
+      {
+        awakenLevel: 4,
+        tier: 'S',
+        tierIsManual: false,
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'B',
+        highDifficulty: 'C',
+        costRecovery: 'S',
+        cardCycling: 'A',
+        review: 'A4 Tistar is her true Key Awaken. Any damaging special effect, including DoT, can contribute towards triggering her A4 effect. Combined with A2, this turns Tistar into an absolute Cost Regen monster while retaining her damage output and deck cycling capabilities.',
+        reviewZh: '蒂丝真正的核心觉醒，任何伤害类型包含dot均可触发进度效果，回费效果极佳'
+      },
+      {
+        awakenLevel: 5,
+        tier: 'B',
+        tierIsManual: false,
+        role: 'DPS Carry/Support',
+        roleZh: '输出/辅助',
+        damage: 'A',
+        highDifficulty: 'C',
+        costRecovery: 'S',
+        cardCycling: 'A',
+        review: 'A5 Tistar provides up to 60% team-wide Physical and [Voidlight] DMG Boost. Currently, Tistar herself is the only character capable of dealing Lux DMG, which limits the full potential of this awakening. However, A5 has excellent future potential as more Lux characters are introduced (But theres not much Lux character in the future for a long time lol)',
+        reviewZh: '5觉加物理和虚光伤害，目前虚光只有蒂丝自己，未来可期'
+      }
+    ]
   }
 ];

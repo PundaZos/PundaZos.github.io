@@ -6,7 +6,9 @@
 //   each page's list       its ModeSwitchController (A0 / High Awaken)
 //   language               LanguageController → currentLanguage (i18n.js)
 //   theme                  ThemeController
-//   collab characters      CollabToggleController → CharacterRepository
+//   Settings switches      a SettingToggleController each →
+//     collab, provisional  CharacterRepository
+//     current banners      BannerSchedule
 //   search and filters     CharacterQuery (edited by the toolbar)
 //   sort and open reviews  CharacterTableView
 // The app reacts to changes and tells the views what to draw.
@@ -15,7 +17,7 @@ class GachaTierListApp {
   constructor(){
     this.characterRepository = new CharacterRepository(CHARACTER_ROSTER);
     this.imageResolver = new CharacterImageResolver(CHARACTER_IMAGE_CONFIG);
-    // Theme, language and collab are kept across visits; the Characters
+    // Theme, language and the Settings switches are kept across visits; the Characters
     // search and filters only while the tab is open.
     this.persistentPreferences = new PreferenceStore(() => window.localStorage, 'gachaTierList.');
     this.sessionPreferences = new PreferenceStore(() => window.sessionStorage, 'gachaTierList.');
@@ -39,15 +41,13 @@ class GachaTierListApp {
     currentLanguage = this.languageController.language;
     applyStaticTranslations();
 
-    // ---------- Collab visibility toggle ----------
-    this.collabToggleController = new CollabToggleController(
-      document.getElementById('collabToggle'), this.persistentPreferences,
-      isEnabled => {
-        this.characterRepository.setCollabVisible(isEnabled);
-        this.rerenderVisibleData();
-      }
-    );
-    this.characterRepository.setCollabVisible(this.collabToggleController.isEnabled);
+    // ---------- Settings switches ----------
+    this.bannersToggleController = this.createSettingToggle('bannersToggle', 'showBanners',
+      isEnabled => BannerSchedule.setVisible(isEnabled));
+    this.collabToggleController = this.createSettingToggle('collabToggle', 'showCollab',
+      isEnabled => this.characterRepository.setCollabVisible(isEnabled));
+    this.provisionalToggleController = this.createSettingToggle('provisionalToggle', 'showProvisional',
+      isEnabled => this.characterRepository.setProvisionalVisible(isEnabled));
 
     // ---------- Views ----------
     this.tierListLegendView = new LegendView(document.getElementById('tierListLegend'));
@@ -134,7 +134,7 @@ class GachaTierListApp {
     );
     this.characterTableView.onRendered = () => this.tableLayoutController.update();
 
-    // ---------- Settings menu (holds collab and language) ----------
+    // ---------- Settings menu (holds the switches and language) ----------
     this.settingsMenuController = new SettingsMenuController(
       document.getElementById('settingsButton'), document.getElementById('settingsPanel')
     );
@@ -171,6 +171,20 @@ class GachaTierListApp {
     window.addEventListener('hashchange', () => this.applyUrlHash());
   }
 
+  // A Settings switch: apply() runs now with the remembered choice, and
+  // again, followed by a redraw, whenever the visitor changes it.
+  createSettingToggle(elementId, preferenceKey, apply){
+    const toggle = new SettingToggleController(
+      document.getElementById(elementId), this.persistentPreferences, preferenceKey,
+      isEnabled => {
+        apply(isEnabled);
+        this.rerenderVisibleData();
+      }
+    );
+    apply(toggle.isEnabled);
+    return toggle;
+  }
+
   setLanguage(language){
     currentLanguage = language;
     applyStaticTranslations();
@@ -182,8 +196,8 @@ class GachaTierListApp {
     this.updateDocumentTitle();
   }
 
-  // Re-renders what depends on which characters are on the lists (the
-  // collab setting).
+  // Re-renders what depends on the Settings switches: which evaluations
+  // are on the lists, and whether current banners are marked.
   rerenderVisibleData(){
     // An open tooltip would describe a card that is about to be replaced.
     this.cardTooltipController.hide();

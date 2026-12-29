@@ -54,7 +54,7 @@ class TierBoardView {
       : '';
     const isProvisional = entry.isProvisional;
     const provisionalBadge = isProvisional
-      ? `<span class="tier-card-provisional" title="${escapeHtml(t(MODE_CONFIG[this.mode].provisionalTitleKey))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
+      ? `<span class="tier-card-provisional" title="${escapeHtml(t('shared.provisionalTitle'))}">${escapeHtml(t('shared.provisionalShort'))}</span>`
       : '';
     // Every badge sits in the top-right corner, stacked when there are
     // several: awaken level, then "PROV.", then "UP".

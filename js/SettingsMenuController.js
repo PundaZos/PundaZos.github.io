@@ -1,6 +1,6 @@
 // ============================================================
 // SettingsMenuController — the gear button in the topbar that
-// opens and closes the Settings panel (collab, theme, language).
+// opens and closes the Settings panel (the On/Off switches, language).
 // Only handles showing/hiding; the controls inside the panel keep
 // their own controllers. Closes on a click outside or on Escape.
 // ============================================================

@@ -128,7 +128,6 @@ const MODE_CONFIG = {
     fields: A0_RATING_FIELDS,
     reviewTitleKey: 'review.textA0',
     explainerKey: 'explainer.a0',
-    provisionalTitleKey: 'shared.provisionalTitle',
     tierListCodeKey: 'section.tierListA0',
     charactersCodeKey: 'section.charactersA0',
     pageTitleKeys: { tierList: 'pageTitle.tierListA0', characters: 'pageTitle.charactersA0' }
@@ -141,7 +140,6 @@ const MODE_CONFIG = {
     fields: HIGH_AWAKEN_RATING_FIELDS,
     reviewTitleKey: 'review.textHighAwaken',
     explainerKey: 'explainer.highAwaken',
-    provisionalTitleKey: 'shared.provisionalTitleHighAwaken',
     tierListCodeKey: 'section.tierListHighAwaken',
     charactersCodeKey: 'section.charactersHighAwaken',
     pageTitleKeys: { tierList: 'pageTitle.tierListHighAwaken', characters: 'pageTitle.charactersHighAwaken' }

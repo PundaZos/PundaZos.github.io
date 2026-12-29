@@ -7,7 +7,8 @@
 //     pressing opens the lowest (its review links to the others).
 //   - A character without an evaluation on this list is still named,
 //     marked "Not rated", and can't be pressed.
-//   - Characters hidden by the collab setting are left out.
+//   - Characters hidden by the collab setting are left out, and the
+//     visitor can hide the whole strip (settings).
 // With nobody to show, the strip is hidden.
 // ============================================================
 class BannerStripView {
