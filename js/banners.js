@@ -15,7 +15,10 @@ const CURRENT_BANNERS = [
   { type: 'event',   character: 'Shizuru the Summer Chaser' },
   { type: 'event',   character: 'Chen Shuxian' },
   { type: 'event',   character: 'Eliade' },
+  { type: 'event',   character: 'Vostok' },
+  { type: 'event',   character: 'Helena' },
   { type: 'regular', character: 'Reeva' },
   { type: 'regular', character: 'Stella' },
-  { type: 'regular', character: 'Charlotte' }
+  { type: 'regular', character: 'Sommer' },
+  { type: 'regular', character: 'Wensheng' }
 ];

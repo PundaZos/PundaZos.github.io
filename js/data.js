@@ -807,7 +807,7 @@ const CHARACTER_ROSTER = [
       },
       {
         awakenLevel: 4,
-        tier: 'B',
+        tier: 'C',
         role: 'DPS Carry/Support',
         roleZh: '输出/辅助',
         damage: 'A',
@@ -1638,7 +1638,7 @@ const CHARACTER_ROSTER = [
     a0: {
       visible: true,
       tier: 'B',
-      tierIsManual: false,
+      tierIsManual: true,
       role: 'DPS Carry/Support',
       roleZh: '输出/辅助',
       content: 'B',
@@ -1658,7 +1658,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 2,
         tier: 'C',
-        tierIsManual: false,
         role: 'DPS Carry/Support',
         roleZh: '输出/辅助',
         damage: 'B',
@@ -1671,7 +1670,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 4,
         tier: 'C',
-        tierIsManual: false,
         role: 'DPS Carry',
         roleZh: '输出',
         damage: 'A',
@@ -1684,7 +1682,6 @@ const CHARACTER_ROSTER = [
       {
         awakenLevel: 5,
         tier: 'B',
-        tierIsManual: false,
         role: 'DPS Carry',
         roleZh: '输出',
         damage: 'S',

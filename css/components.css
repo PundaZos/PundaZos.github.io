@@ -206,6 +206,7 @@ button.banner-chip:focus-visible{ outline: 2px solid var(--accent); outline-offs
 }
 @media (max-width: 379px){
   .banner-chip{ padding-left: 1px; padding-right: 1px; }
+  .banner-chip-name{ font-size: var(--font-size-2xs); }
   .banner-chip-ratings{ gap: 4px 3px; }
   .banner-chip .overall-badge{ width: 18px; height: 18px; font-size: var(--font-size-2xs); }
 }
