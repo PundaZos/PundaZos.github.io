@@ -188,8 +188,8 @@ h1.home-title{
     position: static; grid-column: 1; grid-row: 1;
     width: 100%; height: 100%; margin: 0;
     object-position: 50% 14%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 84%);
+            mask-image: linear-gradient(to bottom, #000 35%, transparent 84%);
   }
   .entry-card-body{ grid-column: 1; grid-row: 2; margin-top: -28px; padding: 0 18px 20px; }
   .panel.home-about{ padding: 22px 18px; }

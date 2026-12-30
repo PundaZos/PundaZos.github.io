@@ -64,6 +64,7 @@ db/
   logo-32.png               tab icon for browsers without SVG icons
   apple-touch-icon.png      home-screen icon (180px, on the Night background)
   link-preview.jpg          picture on the card Discord shows for a shared link
+                            (when it changes, raise the ?v= number on og:image in index.html)
 ```
 
 The PNG icons are drawn from `logo.svg`: if the logo changes, redraw them
