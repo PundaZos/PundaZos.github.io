@@ -182,11 +182,13 @@ h1.home-title{
   .home-hero{ padding: 12px 0 28px; }
   .home-tagline{ margin-top: 14px; }
   /* Phones: the artwork becomes a short banner across the top that
-     fades out behind the text, so the text gets the full card width. */
-  .entry-card{ grid-template-columns: 1fr; grid-template-rows: 136px auto; }
+     fades out behind the text, so the text gets the full card width.
+     Its height is a fixed length, not 100%: iPhone Safari measured the
+     percentage against the whole card and the art covered the text. */
+  .entry-card{ --entry-art-height: 136px; grid-template-columns: 1fr; grid-template-rows: var(--entry-art-height) auto; }
   .entry-card-art{
-    position: static; grid-column: 1; grid-row: 1;
-    width: 100%; height: 100%; margin: 0;
+    bottom: auto; left: 0;
+    width: 100%; height: var(--entry-art-height);
     object-position: 50% 14%;
     -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 84%);
             mask-image: linear-gradient(to bottom, #000 35%, transparent 84%);
